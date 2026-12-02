@@ -1,0 +1,20 @@
+{
+  "name": "Fillistorf",
+  "short_name": "Fillistorf",
+  "start_url": "/fillistorf/",
+  "display": "browser",
+  "background_color": "#F4F1EA",
+  "theme_color": "#171717",
+  "icons": [
+    {
+      "src": "/fillistorf/media/logo/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/fillistorf/media/logo/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

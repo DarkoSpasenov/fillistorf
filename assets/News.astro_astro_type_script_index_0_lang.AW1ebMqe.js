@@ -1,0 +1,1 @@
+const e=document.querySelector("[data-news]");if(e){const r=e.querySelectorAll("[data-c]");e.querySelectorAll("[data-cat]").forEach(a=>a.addEventListener("click",()=>{const c=a.dataset.cat;e.querySelectorAll("[data-cat]").forEach(t=>t.setAttribute("aria-pressed",String(t===a))),r.forEach(t=>{t.hidden=!!c&&t.dataset.c!==c})}))}
