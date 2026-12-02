@@ -1,0 +1,103 @@
+---
+/**
+ * Outil de visualisation de surface (mur, façade, métal, bois).
+ * Basé sur src/scripts/surfaces.ts : la teinte change, la lumière et les ombres de la scène restent.
+ */
+import SwatchPicker from '../SwatchPicker.astro';
+import { type Lang } from '../../lib/routes';
+import { t } from '../../lib/i18n';
+interface Props { lang: Lang; id: string; scenes: ('wall' | 'facade' | 'metal' | 'wood')[]; finishes: string[]; color?: string; groups?: string[]; dark?: boolean }
+const { lang, id, scenes, finishes, color = '#617465', groups, dark = false } = Astro.props;
+const d = t(lang);
+const isWood = scenes[0] === 'wood';
+const sceneLabel: Record<string, string> = { wall: d.tools.wall.wall, facade: d.tools.wall.facade, metal: d.colorlab.metal, wood: d.colorlab.wood };
+const finishLabel: Record<string, string> = {
+  matte: d.colorlab.matte, satin: d.colorlab.satin, gloss: d.colorlab.gloss,
+  brushed: d.tools.metal.brushed, painted: d.tools.metal.painted, texture: d.tools.metal.texture,
+  oil: d.tools.wood.oil, stain: d.tools.wood.stain,
+};
+const woodFinishLabel: Record<string, string> = { oil: d.tools.wood.oil, matte: d.tools.wood.matte, satin: d.tools.wood.satin, gloss: d.tools.wood.gloss, stain: d.tools.wood.stain };
+const labels = isWood ? woodFinishLabel : finishLabel;
+---
+<div class={`tool stool ${dark ? 'on-dark' : ''}`} data-stool data-scene={scenes[0]} data-finish={finishes[0]} data-wood={isWood ? 'true' : undefined}>
+  <div class="tool__stage stool__stage">
+    <canvas data-stool-canvas role="img" aria-label={`${sceneLabel[scenes[0]]} — ${d.colorlab.viewTitle}`}></canvas>
+    <div class="split" data-stool-split hidden={!isWood}>
+      <input class="split__range" type="range" min="0" max="100" value="50" aria-label={isWood ? d.tools.wood.drag : d.colorlab.compare} data-stool-range />
+      <span class="split__handle" aria-hidden="true"></span>
+      <span class="split__tag split__tag--a mono">{isWood ? d.tools.wood.before : 'A'}</span>
+      <span class="split__tag split__tag--b mono">{isWood ? d.tools.wood.after : 'B'}</span>
+    </div>
+    <noscript><p class="stool__noscript">{d.common.noJs}</p></noscript>
+  </div>
+  <div class="tool__panel">
+    {scenes.length > 1 && (
+      <div><span class="tool__label">{d.colorlab.surfaces}</span>
+        <div class="seg" role="group" aria-label={d.colorlab.surfaces} data-stool-scenes>
+          {scenes.map((s, i) => <button type="button" data-v={s} aria-pressed={i === 0 ? 'true' : 'false'}>{sceneLabel[s]}</button>)}
+        </div>
+      </div>
+    )}
+    {isWood && (
+      <div><span class="tool__label">{d.tools.wood.essence}</span>
+        <div class="seg" role="group" aria-label={d.tools.wood.essence} data-stool-wood>
+          <button type="button" data-v="oak" aria-pressed="true">{d.tools.wood.oak}</button>
+          <button type="button" data-v="walnut" aria-pressed="false">{d.tools.wood.walnut}</button>
+        </div>
+      </div>
+    )}
+    <div><span class="tool__label">{isWood ? d.tools.wood.finish : d.colorlab.finish}</span>
+      <div class="seg" role="group" aria-label={d.colorlab.finish} data-stool-finish>
+        {finishes.map((f, i) => <button type="button" data-v={f} aria-pressed={i === 0 ? 'true' : 'false'}>{labels[f]}</button>)}
+      </div>
+    </div>
+    <div class="stool__picker" data-stool-picker hidden={isWood}>
+      <SwatchPicker lang={lang} id={`${id}-sp`} value={color} groups={groups} />
+    </div>
+    {!isWood && (
+      <div class="cluster">
+        <button type="button" class="btn btn--sm btn--ghost" data-stool-compare aria-pressed="false">{d.colorlab.compare}</button>
+        <span class="stool__cmp-hint" data-stool-cmp-hint hidden>{d.colorlab.compareToolHint}</span>
+      </div>
+    )}
+    <p class="notice">{d.common.simulation}</p>
+  </div>
+</div>
+<style>
+  .stool__stage { aspect-ratio: 16 / 10; }
+  .stool__noscript { position: absolute; inset: auto 1rem 1rem; background: #fff; padding: .75rem; }
+  .stool__cmp-hint { font-size: .85rem; color: var(--ink-soft); }
+  .on-dark .stool__cmp-hint { color: #CFC8BD; }
+</style>
+<script>
+  import { renderSurface, fitCanvas, type Scene, type Finish } from '../../scripts/surfaces';
+  document.querySelectorAll<HTMLElement>('[data-stool]').forEach((root) => {
+    const cv = root.querySelector<HTMLCanvasElement>('[data-stool-canvas]')!;
+    const split = root.querySelector<HTMLElement>('[data-stool-split]')!;
+    const range = root.querySelector<HTMLInputElement>('[data-stool-range]')!;
+    const sp = root.querySelector<HTMLElement>('[data-swatch-picker]');
+    const pickerWrap = root.querySelector<HTMLElement>('[data-stool-picker]')!;
+    const isWood = root.dataset.wood === 'true';
+    const st = { scene: root.dataset.scene as Scene, finish: root.dataset.finish as Finish, color: sp?.dataset.value || '#617465', frozen: null as string | null, split: .5, wood: 'oak' as 'oak' | 'walnut' };
+    let pending = false, started = false;
+    const draw = () => { if (pending || !started) return; pending = true; requestAnimationFrame(async () => { pending = false; fitCanvas(cv, 1.5); await renderSurface(cv, { scene: st.scene, finish: st.finish, color: st.frozen ?? st.color, compare: st.frozen ? st.color : null, split: st.split, wood: st.wood }); }); };
+    const seg = (sel: string, cb: (v: string) => void) => root.querySelectorAll<HTMLButtonElement>(`${sel} button`).forEach((b) => b.addEventListener('click', () => {
+      root.querySelectorAll(`${sel} button`).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); cb(b.dataset.v!); draw();
+    }));
+    seg('[data-stool-scenes]', (v) => { st.scene = v as Scene; cv.setAttribute('aria-label', (root.querySelector(`[data-stool-scenes] [data-v="${v}"]`) as HTMLElement).textContent || ''); });
+    seg('[data-stool-finish]', (v) => { st.finish = v as Finish; if (isWood) pickerWrap.hidden = v !== 'stain'; });
+    seg('[data-stool-wood]', (v) => { st.wood = v as 'oak' | 'walnut'; });
+    sp?.addEventListener('color', (e) => { st.color = (e as CustomEvent).detail; draw(); });
+    range.addEventListener('input', () => { st.split = +range.value / 100; split.style.setProperty('--s', String(st.split)); draw(); });
+    const cmp = root.querySelector<HTMLButtonElement>('[data-stool-compare]');
+    const hint = root.querySelector<HTMLElement>('[data-stool-cmp-hint]');
+    cmp?.addEventListener('click', () => {
+      const on = cmp.getAttribute('aria-pressed') !== 'true'; cmp.setAttribute('aria-pressed', String(on));
+      // A = teinte figée (gauche), B = teinte choisie ensuite (droite)
+      st.frozen = on ? st.color : null; split.hidden = !on; if (hint) hint.hidden = !on;
+      draw();
+    });
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { started = true; o.disconnect(); draw(); } }, { rootMargin: '200px' }).observe(cv);
+    new ResizeObserver(() => draw()).observe(cv);
+  });
+</script>

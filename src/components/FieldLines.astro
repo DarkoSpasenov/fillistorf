@@ -1,0 +1,38 @@
+---
+/**
+ * Terrain de football vu du ciel (dimensions réglementaires 105 × 68 m).
+ * Les lignes se tracent selon la progression de défilement (--p, 0 → 1) fournie par field.ts.
+ * Sans JavaScript ou avec prefers-reduced-motion : terrain entièrement tracé.
+ */
+interface Props { class?: string; label: string }
+const { class: cls = '', label } = Astro.props;
+const S = 10; // 1 m = 10 unités
+const W = 105 * S, H = 68 * S, cx = W / 2, cy = H / 2;
+const pa = { w: 16.5 * S, h: 40.32 * S }, ga = { w: 5.5 * S, h: 18.32 * S };
+const r = 9.15 * S, spot = 11 * S;
+const arcDy = Math.sqrt(r * r - (pa.w - spot) ** 2);
+const lines = [
+  { d: `M0 0H${W}V${H}H0Z`, delay: 0 },
+  { d: `M${cx} 0V${H}`, delay: .12 },
+  { d: `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`, delay: .2 },
+  { d: `M0 ${cy - pa.h / 2}H${pa.w}V${cy + pa.h / 2}H0`, delay: .3 },
+  { d: `M${W} ${cy - pa.h / 2}H${W - pa.w}V${cy + pa.h / 2}H${W}`, delay: .3 },
+  { d: `M0 ${cy - ga.h / 2}H${ga.w}V${cy + ga.h / 2}H0`, delay: .42 },
+  { d: `M${W} ${cy - ga.h / 2}H${W - ga.w}V${cy + ga.h / 2}H${W}`, delay: .42 },
+  { d: `M${pa.w} ${cy - arcDy}A${r} ${r} 0 0 1 ${pa.w} ${cy + arcDy}`, delay: .5 },
+  { d: `M${W - pa.w} ${cy - arcDy}A${r} ${r} 0 0 0 ${W - pa.w} ${cy + arcDy}`, delay: .5 },
+  { d: `M0 ${S}A${S} ${S} 0 0 0 ${S} 0M${W - S} 0A${S} ${S} 0 0 0 ${W} ${S}M${W} ${H - S}A${S} ${S} 0 0 0 ${W - S} ${H}M${S} ${H}A${S} ${S} 0 0 0 0 ${H - S}`, delay: .58 },
+];
+const spots = [[cx, cy], [spot, cy], [W - spot, cy]];
+---
+<svg class={`field ${cls}`} viewBox={`-30 -30 ${W + 60} ${H + 60}`} role="img" aria-label={label} data-field>
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="butt" stroke-linejoin="miter">
+    {lines.map((l) => <path d={l.d} pathLength="1" style={`--d:${l.delay}`} />)}
+  </g>
+  <g fill="#FFFFFF">{spots.map(([x, y]) => <circle cx={x} cy={y} r="8" class="field__spot" />)}</g>
+</svg>
+<style>
+  .field { width: 100%; height: auto; overflow: visible; --p: 1; }
+  .field path { stroke-dasharray: 1 1; stroke-dashoffset: clamp(0, calc(1 - (var(--p) - var(--d)) * 2.2), 1); filter: drop-shadow(0 0 2px rgba(255,255,255,.35)); }
+  .field__spot { opacity: clamp(0, calc((var(--p) - .62) * 6), 1); }
+</style>

@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactPerson from '../components/ContactPerson.astro';
+import { type Lang, url } from '../lib/routes';
+import { t, L } from '../lib/i18n';
+import products from '../data/products.json';
+import brands from '../data/brands.json';
+import universes from '../data/universes.json';
+import team from '../data/team.json';
+interface Props { lang: Lang; param: string }
+const { lang, param } = Astro.props;
+const d = t(lang);
+const x = products.products.find((p) => p.slug === param)!;
+const name = lang === 'fr' ? x.name : x.nameDe;
+const brandMap = brands.brands as Record<string, { name: string; url?: string }>;
+const maker = brandMap[x.maker]?.name ?? x.maker;
+const surf = d.surfaces as Record<string, string>;
+const useLabel: Record<string, string> = { int: d.common.interior, ext: d.common.exterior };
+const us = universes.universes.filter((u) => x.universes.includes(u.id));
+const main = us[0];
+const related = products.products
+  .filter((p) => p.slug !== x.slug)
+  .map((p) => ({ p, score: (p.family === x.family ? 3 : 0) + p.universes.filter((u) => x.universes.includes(u)).length + p.surfaces.filter((s) => x.surfaces.includes(s)).length }))
+  .filter((r) => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 4).map((r) => r.p);
+const people = team.people.filter((p) => (p as any).universes?.some((u: string) => x.universes.includes(u)) && (p as any).publish !== false);
+const docs = us.flatMap((u) => ((u as any).documents ?? []) as { label: { fr: string; de: string }; url: string }[]).filter(() => x.maker !== 'fillistorf');
+const contactHref = `${url('contact', lang)}?type=produit&produit=${x.slug}#formulaire`;
+const SITE = Astro.site!.toString().replace(/\/$/, '');
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'Product', name, description: L(x.summary, lang), category: L(x.type, lang),
+  brand: { '@type': 'Brand', name: maker },
+  ...(x.maker === 'fillistorf' ? { manufacturer: { '@type': 'Organization', name: 'Fillistorf', url: SITE } } : {}),
+  url: `${SITE}${url('product', lang, x.slug)}`,
+};
+---
+<Base lang={lang} title={`${name} — ${L(x.type, lang)}`} description={L(x.summary, lang)} routeKey="product" routeParam={x.slug} jsonld={[jsonld]}>
+  <article class="pd" style={`--uc:${main?.color ?? '#D4CFC4'};--uink:${main?.ink ?? '#171717'}`}>
+    <header class="pd__head page-head wrap">
+      <Breadcrumbs lang={lang} items={[{ label: d.nav.products, href: url('products', lang) }, { label: name }]} />
+      <p class="mono pd__kicker">{L(x.type, lang)} · {x.maker === 'fillistorf' ? d.common.madeBy : `${d.common.distributed} — ${maker}`}</p>
+      <h1 class="pd__name">{name}</h1>
+    </header>
+
+    <div class="pd__grid wrap">
+      {x.image ? (
+        <figure class="pd__specimen pd__photo">
+          <picture>
+            <source type="image/avif" srcset={`${(x.image as any).src}.avif`} />
+            <source type="image/webp" srcset={`${(x.image as any).src}.webp`} />
+            <img src={`${(x.image as any).src}.jpg`} alt={name} width={(x.image as any).width} height={(x.image as any).height} loading="eager" />
+          </picture>
+        </figure>
+      ) : (
+      <figure class="pd__specimen" aria-label={d.products.noImage}>
+        <div class="pd__plate">
+          <span class="pd__plate-brand mono">{maker}</span>
+          <span class="pd__plate-name">{name}</span>
+          {x.colors ? <span class="pd__plate-colors">{x.colors.map((c) => <span style={`--c:${c}`}></span>)}</span> : <span class="pd__plate-bar"></span>}
+        </div>
+        <figcaption class="pd__cap mono">{d.products.noImage}</figcaption>
+      </figure>
+      )}
+
+      <div class="pd__info">
+        <p class="pd__sum">{L(x.summary, lang)}</p>
+        {x.verify && <p class="notice pd__verify"><strong>{d.common.toValidate}.</strong>{lang === 'fr' && <> {x.verify}</>}</p>}
+        <dl class="pd__facts">
+          <div><dt class="mono">{d.common.family}</dt><dd>{x.family.toUpperCase()}</dd></div>
+          <div><dt class="mono">{d.common.kind}</dt><dd>{L(x.type, lang)}</dd></div>
+          {x.surfaces.length > 0 && <div><dt class="mono">{d.common.surfaces}</dt><dd>{x.surfaces.map((s) => surf[s]).join(', ')}</dd></div>}
+          {x.use.length > 0 && <div><dt class="mono">{d.common.use}</dt><dd>{x.use.map((u) => useLabel[u]).join(' · ')}</dd></div>}
+          <div><dt class="mono">{d.nav.universes}</dt><dd>{us.map((u, i) => <>{i > 0 && ', '}<a href={url('universe', lang, u.id)}>{L(u.shortName ?? u.name, lang)}</a></>)}</dd></div>
+        </dl>
+        {(L(x.properties, lang) || []).length > 0 && (
+          <div class="pd__props">
+            <h2 class="mono">{d.common.properties}</h2>
+            <ul>{(L(x.properties, lang) || []).map((pr) => <li><Icon name="check" size={18} />{pr}</li>)}</ul>
+          </div>
+        )}
+        <div class="pd__docs">
+          <h2 class="mono">{d.common.documents}</h2>
+          {x.tds ? <a href={x.tds} class="link-arrow">{d.common.pdf}<Icon name="download" size={16} /></a> : <p>{d.common.noTds}</p>}
+          {docs.length > 0 && <ul>{docs.map((doc) => <li><a href={doc.url} rel="noopener noreferrer" target="_blank">{L(doc.label, lang)}<span class="sr-only"> {d.common.external}</span> <Icon name="external" size={14} /></a></li>)}</ul>}
+        </div>
+        <div class="pd__cta">
+          <a class="btn btn--red" href={contactHref}>{d.common.requestInfo}<Icon name="arrow" class="arrow" /></a>
+          <button type="button" class="btn btn--ghost" data-select-toggle data-type="product" data-id={x.slug} data-label={name} data-on={d.common.inSelection} data-off={d.common.addSelection} aria-pressed="false"><Icon name="plus" size={18} /><span data-label>{d.common.addSelection}</span></button>
+          <a class="btn btn--ghost" href={url('stores', lang)}><Icon name="pin" size={18} />{d.nav.stores}</a>
+        </div>
+      </div>
+    </div>
+
+    {people.length > 0 && (
+      <section class="section pd__people wrap" aria-labelledby="pd-people">
+        <h2 class="h3" id="pd-people">{d.common.specialists}</h2>
+        <div class="pd__people-grid">{people.map((p) => <ContactPerson lang={lang} person={p} />)}</div>
+      </section>
+    )}
+
+    {related.length > 0 && (
+      <section class="section section--stone" aria-labelledby="pd-rel">
+        <div class="wrap">
+          <h2 class="h2" id="pd-rel">{d.common.related}</h2>
+          <ul class="pd__rel">
+            {related.map((r) => (
+              <li><a href={url('product', lang, r.slug)}>
+                <span class="mono">{L(r.type, lang)}</span>
+                <span class="pd__rel-name">{lang === 'fr' ? r.name : r.nameDe}</span>
+                <span class="pd__rel-sum">{L(r.summary, lang)}</span>
+                <span class="link-arrow">{d.common.seeProduct}<Icon name="arrow" size={16} /></span>
+              </a></li>
+            ))}
+          </ul>
+          <a class="btn btn--ghost" href={url('products', lang)}>{d.common.allProducts}<Icon name="arrow" class="arrow" /></a>
+        </div>
+      </section>
+    )}
+  </article>
+</Base>
+
+<style>
+  .pd__kicker { color: var(--ink-mute); margin: 1.5rem 0 .6rem; }
+  .pd__name { font-size: clamp(2.6rem, 1rem + 7vw, 8rem); font-weight: 820; font-stretch: 64%; line-height: .86; letter-spacing: -.03em; overflow-wrap: anywhere; margin: 0 0 clamp(2rem, 1rem + 3vw, 4rem); }
+  .pd__grid { display: grid; gap: 2.5rem var(--gutter); padding-bottom: var(--section); }
+  @media (min-width: 1024px) { .pd__grid { grid-template-columns: 5fr 6fr; align-items: start; } .pd__specimen { position: sticky; top: 96px; } }
+  .pd__specimen { margin: 0; }
+  .pd__photo { background: var(--white); display: grid; place-items: center; padding: 2rem; }
+  .pd__photo img { max-height: 70vh; width: auto; object-fit: contain; }
+  .pd__plate { aspect-ratio: 4 / 5; background: var(--uc); color: var(--uink); display: grid; grid-template-rows: auto 1fr auto; padding: clamp(1.2rem, 1rem + 2vw, 2.5rem); overflow: hidden; position: relative; }
+  .pd__plate::after { content: ''; position: absolute; inset: auto -10% -18% 30%; height: 60%; background: rgba(255,255,255,.08); transform: skewY(-12deg); }
+  .pd__plate-name { align-self: end; font-size: clamp(2rem, 1rem + 4vw, 4.4rem); font-weight: 820; font-stretch: 62%; line-height: .85; text-transform: uppercase; overflow-wrap: anywhere; position: relative; z-index: 1; }
+  .pd__plate-bar { height: 10px; background: currentColor; margin-top: 1.5rem; width: 40%; }
+  .pd__plate-colors { display: flex; gap: 4px; margin-top: 1.5rem; position: relative; z-index: 1; }
+  .pd__plate-colors span { flex: 1; height: 40px; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
+  .pd__cap { margin-top: .7rem; color: var(--ink-mute); text-transform: none; letter-spacing: 0; }
+  .pd__sum { font-size: var(--fs-lead); line-height: 1.38; margin: 0 0 1.5rem; max-width: 46ch; }
+  .pd__verify { margin-bottom: 1.5rem; }
+  .pd__facts { margin: 0 0 2rem; border-top: 2px solid var(--carbon); }
+  .pd__facts div { display: grid; grid-template-columns: minmax(7rem, 30%) 1fr; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+  .pd__facts dt { color: var(--ink-mute); padding-top: .2rem; }
+  .pd__facts dd { margin: 0; font-weight: 600; }
+  .pd__props, .pd__docs { margin-bottom: 2rem; }
+  .pd__props h2, .pd__docs h2 { color: var(--ink-mute); margin: 0 0 .7rem; font-weight: 500; }
+  .pd__props ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+  .pd__props li { display: flex; gap: .6rem; align-items: center; font-size: 1.1rem; font-weight: 600; }
+  .pd__props li :global(svg) { color: var(--pigment); flex: none; }
+  .pd__docs ul { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .4rem; }
+  .pd__cta { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .pd__people-grid { display: grid; gap: 0 var(--gutter); margin-top: 1rem; }
+  @media (min-width: 768px) { .pd__people-grid { grid-template-columns: 1fr 1fr; } }
+  .pd__rel { list-style: none; padding: 0; margin: 2.5rem 0; display: grid; gap: 0 var(--gutter); }
+  @media (min-width: 768px) { .pd__rel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .pd__rel a { display: grid; gap: .4rem; padding: 1.3rem 0; border-top: 1px solid var(--carbon); text-decoration: none; }
+  .pd__rel-name { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.4rem); font-weight: 800; font-stretch: 70%; line-height: .95; }
+  .pd__rel a:hover .pd__rel-name { color: var(--pigment-deep); }
+  .pd__rel-sum { color: var(--ink-soft); font-size: .95rem; max-width: 52ch; }
+</style>

@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { type Lang, url } from '../lib/routes';
+import { t, L } from '../lib/i18n';
+import services from '../data/services.json';
+import stores from '../data/stores.json';
+import { inkOn } from '../lib/color';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const s = d.services;
+const where = (id: string) => stores.stores.filter((st) => (st.services as string[]).includes(id)).map((st) => st.name);
+---
+<Base lang={lang} title={s.title} description={s.description} routeKey="services">
+  <header class="page-head wrap">
+    <Breadcrumbs lang={lang} items={[{ label: d.nav.services }]} />
+    <h1 class="h1">{s.h1}</h1>
+    <p class="lead">{s.lead}</p>
+  </header>
+
+  <div class="svc wrap">
+    <nav class="svc__toc" aria-label={d.nav.services}>
+      <ol>
+        {services.services.map((v) => <li><a href={`#${v.id}`}><span class="mono">{v.index}</span>{L(v.title, lang)}</a></li>)}
+      </ol>
+    </nav>
+    <div class="svc__list">
+      {services.services.map((v) => (
+        <section class="svc__item" id={v.id} aria-labelledby={`svc-${v.id}`} style={`--c:${v.color};--ci:${inkOn(v.color)}`}>
+          <div class="svc__band"><span class="svc__n">{v.index}</span><span class="mono">{L(v.short, lang)}</span></div>
+          <div class="svc__body">
+            <h2 class="svc__t" id={`svc-${v.id}`}>{L(v.title, lang)}</h2>
+            <p class="svc__text">{L(v.text, lang)}</p>
+            <p class="svc__benefit"><span class="mono">{s.benefit}</span>{L(v.benefit, lang)}</p>
+            {where(v.id).length > 0 && <p class="svc__where mono">{d.stores.servicesNote} — {where(v.id).join(', ')}</p>}
+            {v.verify && <p class="svc__verify">{s.verify}</p>}
+            <div class="cluster">
+              {v.contact ? (
+                <>
+                  <a class="btn btn--sm" href={`tel:${v.contact.phone}`}><Icon name="phone" size={16} />{v.contact.phoneDisplay}</a>
+                  <a class="btn btn--sm btn--ghost" href={`mailto:${v.contact.email}`}><Icon name="mail" size={16} />{v.contact.email}</a>
+                </>
+              ) : (
+                <a class="btn btn--sm" href={`${url('contact', lang)}?type=${v.id === 'conseil' ? 'technique' : v.id === 'mesure' || v.id === 'melange' ? 'teinte' : 'general'}#formulaire`}>{d.common.write}<Icon name="arrow" class="arrow" size={16} /></a>
+              )}
+              <a class="btn btn--sm btn--ghost" href={url('stores', lang)}><Icon name="pin" size={16} />{d.nav.stores}</a>
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .svc { display: grid; gap: 2rem var(--gutter); padding-bottom: var(--section); }
+  @media (min-width: 1024px) { .svc { grid-template-columns: 3fr 9fr; } .svc__toc { position: sticky; top: 96px; align-self: start; } }
+  .svc__toc ol { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--carbon); }
+  .svc__toc a { display: flex; gap: .8rem; padding: .6rem 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 600; }
+  .svc__toc a:hover { color: var(--pigment-deep); }
+  .svc__toc .mono { color: var(--ink-mute); padding-top: .2rem; }
+  .svc__list { display: grid; gap: clamp(3rem, 2rem + 3vw, 6rem); }
+  .svc__item { display: grid; scroll-margin-top: 96px; }
+  .svc__band { background: var(--c); color: var(--ci); display: flex; justify-content: space-between; align-items: end; gap: 1rem; padding: 1rem 1.2rem; min-height: 9rem; }
+  .svc__band .mono { text-align: right; max-width: 24ch; }
+  .svc__n { font-size: clamp(4.5rem, 3rem + 5vw, 9rem); font-weight: 820; font-stretch: 62%; line-height: .78; }
+  .svc__body { display: grid; gap: 1rem; padding-top: 1.5rem; }
+  .svc__t { font-size: var(--fs-h2); font-weight: 780; font-stretch: 74%; line-height: .92; letter-spacing: -.02em; margin: 0; }
+  .svc__text { font-size: var(--fs-lead); line-height: 1.4; max-width: 52ch; margin: 0; }
+  .svc__benefit { display: grid; gap: .3rem; border-left: 4px solid var(--c); padding-left: 1rem; font-weight: 650; font-size: 1.1rem; margin: 0; }
+  .svc__benefit .mono { color: var(--ink-mute); font-weight: 500; }
+  .svc__where { color: var(--ink-soft); text-transform: none; letter-spacing: 0; }
+  .svc__verify { font-size: .85rem; color: var(--ink-mute); margin: 0; }
+  @media (min-width: 1200px) {
+    .svc__item { grid-template-columns: 4fr 8fr; gap: var(--gutter); }
+    .svc__band { flex-direction: column; align-items: start; justify-content: space-between; min-height: 100%; }
+    .svc__band .mono { text-align: left; }
+    .svc__body { padding-top: 0; }
+    .svc__item:nth-child(2n) .svc__band { order: 2; }
+  }
+</style>

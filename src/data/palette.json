@@ -1,0 +1,37 @@
+{
+  "_doc": "Palette ILLUSTRATIVE créée par Relief pour le Color Lab. Elle ne correspond à aucun nuancier officiel (RAL, NCS, Fillistorf ou fabricant). Les codes sont des valeurs écran HEX. À remplacer par un nuancier officiel si Fillistorf en autorise la diffusion.",
+  "groups": [
+    { "id": "mineraux", "name": { "fr": "Minéraux", "de": "Mineralisch" }, "colors": [
+      { "hex": "#F4F1EA", "name": { "fr": "Blanc minéral", "de": "Mineralweiss" } },
+      { "hex": "#E7E1D4", "name": { "fr": "Calcaire", "de": "Kalkstein" } },
+      { "hex": "#D4CFC4", "name": { "fr": "Gris minéral", "de": "Mineralgrau" } },
+      { "hex": "#B8AF9F", "name": { "fr": "Molasse", "de": "Molasse" } },
+      { "hex": "#8C8579", "name": { "fr": "Béton brut", "de": "Sichtbeton" } },
+      { "hex": "#4A4744", "name": { "fr": "Ardoise", "de": "Schiefer" } }
+    ]},
+    { "id": "pigments", "name": { "fr": "Pigments", "de": "Pigmente" }, "colors": [
+      { "hex": "#D10F1E", "name": { "fr": "Rouge pigment", "de": "Pigmentrot" } },
+      { "hex": "#8E0F1B", "name": { "fr": "Grenat", "de": "Granat" } },
+      { "hex": "#D9601F", "name": { "fr": "Orange industriel", "de": "Industrieorange" } },
+      { "hex": "#EABF38", "name": { "fr": "Jaune pigment", "de": "Pigmentgelb" } },
+      { "hex": "#173E98", "name": { "fr": "Bleu cobalt", "de": "Kobaltblau" } },
+      { "hex": "#0F2347", "name": { "fr": "Bleu nuit", "de": "Nachtblau" } }
+    ]},
+    { "id": "nature", "name": { "fr": "Paysage", "de": "Landschaft" }, "colors": [
+      { "hex": "#617465", "name": { "fr": "Vert minéral", "de": "Mineralgrün" } },
+      { "hex": "#2F6B3A", "name": { "fr": "Gazon", "de": "Rasen" } },
+      { "hex": "#A7B5A0", "name": { "fr": "Sauge", "de": "Salbei" } },
+      { "hex": "#7A5236", "name": { "fr": "Brun naturel", "de": "Naturbraun" } },
+      { "hex": "#C49A6C", "name": { "fr": "Chêne clair", "de": "Helle Eiche" } },
+      { "hex": "#9DB4CC", "name": { "fr": "Ciel d'hiver", "de": "Winterhimmel" } }
+    ]},
+    { "id": "profonds", "name": { "fr": "Profonds", "de": "Tief" }, "colors": [
+      { "hex": "#171717", "name": { "fr": "Noir carbone", "de": "Carbonschwarz" } },
+      { "hex": "#2B2F33", "name": { "fr": "Anthracite", "de": "Anthrazit" } },
+      { "hex": "#3E2617", "name": { "fr": "Noyer", "de": "Nussbaum" } },
+      { "hex": "#33403A", "name": { "fr": "Forêt", "de": "Wald" } },
+      { "hex": "#5E6670", "name": { "fr": "Acier", "de": "Stahl" } },
+      { "hex": "#5B2333", "name": { "fr": "Bordeaux", "de": "Bordeaux" } }
+    ]}
+  ]
+}

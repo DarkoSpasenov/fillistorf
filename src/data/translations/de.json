@@ -1,0 +1,564 @@
+{
+  "meta": {
+    "siteName": "Fillistorf Farben AG",
+    "defaultDescription": "Schweizer Farbenhersteller in Tentlingen (FR). Baufarben, Carrosserielacke, Industrielacke, Holzlacke, Künstlerbedarf und FILLSPORT-Markierfarben. Fünf Standorte zwischen Freiburg und Lausanne."
+  },
+  "nav": {
+    "universes": "Branchen",
+    "products": "Produkte",
+    "colorlab": "Color Lab",
+    "fabrication": "Schweizer Produktion",
+    "services": "Dienstleistungen",
+    "stores": "Filialen",
+    "news": "Aktuelles",
+    "contact": "Kontakt",
+    "careers": "Karriere",
+    "menu": "Menü",
+    "close": "Schliessen",
+    "search": "Suchen",
+    "searchLabel": "Produkt, Marke oder Filiale suchen",
+    "searchPlaceholder": "FILLACRYL, Lack, Bulle, Mipa…",
+    "searchEmpty": "Keine Treffer. Versuchen Sie einen anderen Begriff oder kontaktieren Sie eine Filiale.",
+    "searchHint": "Produkte, Marken, Branchen und Filialen",
+    "skip": "Zum Inhalt",
+    "home": "Startseite",
+    "langSwitch": "Français",
+    "langCurrent": "Deutsch",
+    "primary": "Hauptnavigation",
+    "megaIntro": "Sechs Branchen, ein gemeinsamer Anspruch an die Farbe.",
+    "allUniverses": "Alle Branchen"
+  },
+  "common": {
+    "discover": "Entdecken",
+    "call": "Anrufen",
+    "directions": "Route",
+    "contactStore": "Kontaktieren",
+    "write": "Schreiben",
+    "phone": "Telefon",
+    "mobile": "Mobile",
+    "email": "E-Mail",
+    "fax": "Fax",
+    "address": "Adresse",
+    "hours": "Öffnungszeiten",
+    "winter": "Winteröffnungszeiten",
+    "summer": "Sommeröffnungszeiten",
+    "allYear": "Ganzjährig",
+    "closed": "Geschlossen",
+    "days": [
+      "Sonntag",
+      "Montag",
+      "Dienstag",
+      "Mittwoch",
+      "Donnerstag",
+      "Freitag",
+      "Samstag"
+    ],
+    "daysShort": [
+      "So",
+      "Mo",
+      "Di",
+      "Mi",
+      "Do",
+      "Fr",
+      "Sa"
+    ],
+    "seasonNote": "Die Daten für den Wechsel zwischen Sommer- und Winteröffnungszeiten erfahren Sie in der Filiale.",
+    "readMore": "Artikel lesen",
+    "back": "Zurück",
+    "allNews": "Alle Meldungen",
+    "allProducts": "Ganzer Katalog",
+    "seeProduct": "Zum Produkt",
+    "requestInfo": "Informationen anfragen",
+    "addSelection": "Zur Auswahl hinzufügen",
+    "inSelection": "In meiner Auswahl",
+    "selection": "Meine Auswahl",
+    "selectionEmpty": "Ihre Auswahl ist leer.",
+    "sendSelection": "An eine Filiale senden",
+    "clearSelection": "Leeren",
+    "specialist": "Spezialist",
+    "specialists": "Ihre Ansprechpersonen",
+    "availableIn": "Verfügbar in",
+    "allStores": "Alle Filialen",
+    "brands": "Marken",
+    "related": "Verwandte Produkte",
+    "interior": "Innen",
+    "exterior": "Aussen",
+    "documents": "Dokumente",
+    "noTds": "Technisches Merkblatt und Sicherheitsdatenblatt auf Anfrage in unseren Filialen erhältlich.",
+    "madeBy": "Hergestellt von Fillistorf",
+    "distributed": "Vertriebene Marke",
+    "toValidate": "Angabe wird geprüft",
+    "generatedVisual": "Grafisches Materialbild — Fotografie von Relief folgt",
+    "photoToCome": "Authentische Fotografie folgt",
+    "simulation": "Unverbindliche Simulation. Die tatsächliche Wirkung hängt von Untergrund, Finish, Beleuchtung und Bildschirm ab. Lassen Sie Ihren Farbton in der Filiale bestätigen.",
+    "illustrativePalette": "Illustrative Palette von Relief — entspricht keiner offiziellen Farbkarte (RAL, NCS oder Hersteller).",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "remove": "Entfernen",
+    "save": "Speichern",
+    "breadcrumb": "Brotkrümelnavigation",
+    "openMap": "Auf der Karte zeigen",
+    "date": "Veröffentlicht am",
+    "dateUnknown": "Datum wird bestätigt",
+    "official": "Quelle",
+    "external": "(externe Website)",
+    "pdf": "PDF",
+    "and": "und",
+    "kind": "Typ",
+    "use": "Einsatz",
+    "surfaces": "Untergründe",
+    "family": "Linie",
+    "properties": "Veröffentlichte Eigenschaften",
+    "noJs": "Diese interaktive Funktion benötigt JavaScript. Alle Informationen finden Sie weiter unten.",
+    "today": "Heute"
+  },
+  "surfaces": {
+    "mur-interieur": "Innenwände",
+    "facade": "Fassaden",
+    "beton": "Beton und Mauerwerk",
+    "support-poreux": "Saugende Untergründe",
+    "crepi": "Putze",
+    "terrain": "Sportplätze",
+    "carrosserie": "Carrosserie",
+    "bois": "Holz"
+  },
+  "home": {
+    "title": "Fillistorf — Farbe. Ohne Grenzen.",
+    "description": "Schweizer Produktion in Tentlingen, professionelle Farben und massgeschneiderte Farblösungen für jeden Untergrund und jedes Handwerk. Fünf Standorte zwischen Freiburg und Lausanne.",
+    "hero": {
+      "l1": "Farbe.",
+      "l2": "Ohne",
+      "l3": "Grenzen.",
+      "sub": "Schweizer Produktion, professionelle Farben und massgeschneiderte Farblösungen für jeden Untergrund und jedes Handwerk.",
+      "cta1": "Branchen entdecken",
+      "cta2": "Filiale finden",
+      "coords": "46°46′ N · 7°12′ E — Tentlingen FR",
+      "sceneLabel": "Animation: Zwei flüssige Farben, Rot und Kobaltblau, vermischen sich langsam auf glänzend schwarzem Grund. Die Materie reagiert auf die Bewegung des Mauszeigers.",
+      "scroll": "Scrollen",
+      "pause": "Animation pausieren",
+      "play": "Animation fortsetzen"
+    },
+    "company": {
+      "index": "01 — Das Unternehmen",
+      "title": "Farbenhersteller seit fünf Jahrzehnten, im Herzen des Kantons Freiburg.",
+      "text": "Fillistorf entwickelt, produziert und vertreibt Farben, Lacke und Beschichtungen für Profis aus Bau, Carrosserie, Industrie, Holz und Kunst. In der Fabrik in Tentlingen stellt das Unternehmen eigene Farben und Dispersionen her; in den Filialen wird jeder Farbton gemischt und jedes Handwerk beraten.",
+      "facts": [
+        {
+          "k": "50+",
+          "l": "Jahre Know-how",
+          "d": "Laut Unternehmen"
+        },
+        {
+          "k": "05",
+          "l": "Standorte",
+          "d": "Tentlingen, Freiburg, Bulle, Payerne, Lausanne"
+        },
+        {
+          "k": "CH",
+          "l": "Produktion in Tentlingen",
+          "d": "Farben und Dispersionen"
+        },
+        {
+          "k": "06",
+          "l": "Branchen",
+          "d": "Von der Wand bis zum Sportplatz"
+        }
+      ],
+      "cta": "Die Fabrik in Tentlingen"
+    },
+    "universes": {
+      "index": "02 — Branchen",
+      "title": "Sechs Handwerke. Eine Wissenschaft der Farbe.",
+      "hint": "Branchen überfahren oder durchblättern"
+    },
+    "lab": {
+      "index": "03 — Color Lab",
+      "title": "Farbe wählen. An der Wand sehen.",
+      "text": "Ein Vorgeschmack auf das Fillistorf Color Lab: Wählen Sie einen Farbton oder geben Sie einen HEX-Code ein – die Fläche wird mit Licht und Schatten aktualisiert.",
+      "cta": "Ganzes Color Lab öffnen",
+      "hexLabel": "HEX-Code",
+      "surface": "Innenwand, Tageslicht"
+    },
+    "products": {
+      "index": "04 — Produkte",
+      "title": "Entwickelt und hergestellt in Tentlingen.",
+      "text": "Sechzehn Produkte von Fillistorf, von den FILLACRYL-Dispersionen bis zu den FILLSPORT-Markierfarben. Die offiziellen Verpackungsfotos werden nach Freigabe integriert.",
+      "cta": "Ganzen Katalog ansehen"
+    },
+    "fab": {
+      "index": "05 — Schweizer Produktion",
+      "title": "Vom Rohstoff zur Oberfläche.",
+      "text": "Eine Erzählung in sechs Schritten, von Relief vorgeschlagen, um die Farbe zu erzählen. Sie illustriert den Geist der Produktion und ist keine zertifizierte Beschreibung des industriellen Verfahrens von Fillistorf.",
+      "cta": "Die Fabrik betreten"
+    },
+    "services": {
+      "index": "06 — Dienstleistungen",
+      "title": "Was wir tun – über den Farbtopf hinaus.",
+      "cta": "Alle Dienstleistungen"
+    },
+    "sport": {
+      "index": "07 — FILLSPORT",
+      "title": "Das Spielfeld, mit Farbe gezeichnet.",
+      "text": "FILLSPORT GOLD, CLASSIC und LINE V-08: drei Markierfarben von Fillistorf. Laut Unternehmen wird die Linie in der obersten Schweizer Fussball-Liga eingesetzt.",
+      "cta": "FILLSPORT entdecken"
+    },
+    "stores": {
+      "index": "08 — Standorte",
+      "title": "Fünf Adressen zwischen Sense und Genfersee.",
+      "cta": "Alle Filialen und Öffnungszeiten"
+    },
+    "news": {
+      "index": "09 — Aktuelles",
+      "title": "Journal",
+      "cta": "Alle Meldungen"
+    },
+    "contact": {
+      "index": "10 — Kontakt",
+      "title": "Reden wir über Farbe.",
+      "text": "Ein Projekt, ein Farbton, ein passendes System: Unsere Spezialisten und Filialen sind für Sie da.",
+      "cta1": "Spezialist kontaktieren",
+      "cta2": "Filiale finden",
+      "cta3": "Farbton vorbereiten"
+    }
+  },
+  "universes": {
+    "title": "Branchen — Sechs Handwerke der Farbe",
+    "description": "Bau, Carrosserie, Industrie, Holz, Künstlerbedarf und Sportplatzmarkierung: die sechs Branchen von Fillistorf.",
+    "h1": "Sechs Branchen.",
+    "lead": "Jedes Handwerk hat eigene Untergründe, Anforderungen und Finishes. Fillistorf begleitet sie mit Produkten aus Tentlingen und einer Auswahl grosser Marken.",
+    "applications": "Anwendungen und Produkte",
+    "experience": "Interaktives Erlebnis",
+    "brandsTitle": "Marken dieser Branche",
+    "storesTitle": "Wo Sie diese Branche finden",
+    "next": "Nächste Branche",
+    "productsTitle": "Fillistorf-Produkte",
+    "brandsNote": "Nicht alle Marken sind in allen Filialen erhältlich. Fragen Sie in Ihrer Filiale nach.",
+    "specialistText": "Für eine technische Beratung kontaktieren Sie direkt unseren Spezialisten."
+  },
+  "tools": {
+    "wall": {
+      "title": "Farbe einer Wand oder Fassade ändern",
+      "wall": "Innenwand",
+      "facade": "Fassade",
+      "hint": "Licht und Schatten bleiben erhalten: Nur der Farbton ändert sich."
+    },
+    "car": {
+      "title": "Carrosserie-Konfigurator",
+      "rotate": "Ziehen, um das Fahrzeug zu drehen",
+      "finish": "Finish",
+      "gloss": "Glänzend",
+      "matte": "Matt",
+      "metallic": "Metallic",
+      "pearl": "Perlmutt",
+      "compare": "Vergleichen",
+      "compareHint": "Speichern Sie eine Konfiguration und vergleichen Sie sie mit der aktuellen.",
+      "memorize": "A speichern",
+      "showA": "A zeigen",
+      "showB": "B zeigen",
+      "resetView": "Ansicht zurücksetzen",
+      "model": "Generisches Fahrzeug, von Relief modelliert, ohne Bezug zu einer Marke.",
+      "fallback": "Ihr Gerät zeigt kein 3D an. Hier die Finishes in der 2D-Vorschau.",
+      "load": "3D-Szene laden",
+      "loading": "Szene wird geladen…"
+    },
+    "metal": {
+      "title": "Finishes auf Metall",
+      "brushed": "Gebürsteter Stahl",
+      "painted": "Lackiert",
+      "texture": "Strukturiert",
+      "satin": "Seidenmatt",
+      "gloss": "Glänzend"
+    },
+    "wood": {
+      "title": "Vergleich der Holz-Finishes",
+      "before": "Rohholz",
+      "after": "Mit Finish",
+      "essence": "Holzart",
+      "oak": "Eiche",
+      "walnut": "Nussbaum",
+      "finish": "Finish",
+      "oil": "Öl",
+      "matte": "Lack matt",
+      "satin": "Lack seidenmatt",
+      "gloss": "Lack glänzend",
+      "stain": "Farbige Lasur",
+      "drag": "Ziehen zum Vergleichen"
+    },
+    "studio": {
+      "title": "Pigment-Atelier",
+      "text": "Malen Sie auf die Leinwand: Die Pigmente mischen sich wie auf einer Palette.",
+      "clear": "Neue Leinwand",
+      "brush": "Pigment"
+    },
+    "field": {
+      "title": "Markierung, Linie für Linie",
+      "text": "Scrollen Sie: Die Linien des Spielfelds entstehen wie unter der Markiermaschine."
+    }
+  },
+  "products": {
+    "title": "Produktkatalog — Farben, Dispersionen, Markierung",
+    "description": "Fillistorf-Katalog: FILLACRYL- und FILLAQUA-Dispersionen, Putze, Grundierungen und FILLSPORT-Markierfarben aus Tentlingen sowie vertriebene Marken.",
+    "h1": "Katalog.",
+    "lead": "Produkte von Fillistorf und eine Auswahl vertriebener Marken. Kein Onlineshop: Stellen Sie Ihre Auswahl zusammen, unsere Filialen beraten Sie.",
+    "search": "Im Katalog suchen",
+    "filters": "Filter",
+    "fUniverse": "Branche",
+    "fBrand": "Hersteller",
+    "fSurface": "Untergrund",
+    "fUse": "Einsatz",
+    "all": "Alle",
+    "results": "Produkte",
+    "reset": "Zurücksetzen",
+    "none": "Kein Produkt entspricht den Filtern. Versuchen Sie, sie zu lockern.",
+    "brandsH": "Vertriebene Marken",
+    "brandsLead": "Nach Branchen geordnet, gemäss den von Fillistorf veröffentlichten Angaben. Die Verfügbarkeit variiert je nach Filiale.",
+    "own": "Hergestellt von Fillistorf",
+    "brandStores": "Erwähnt für",
+    "noImage": "Offizielles Verpackungsfoto folgt nach Freigabe. Um Verwechslungen zu vermeiden, wird keine Verpackung dargestellt."
+  },
+  "colorlab": {
+    "title": "Fillistorf Color Lab — Farbe visualisieren und vorbereiten",
+    "description": "Farblabor: Farbton wählen, vergleichen, auf Wand, Fassade, Carrosserie, Metall oder Holz visualisieren und eine Beratungsanfrage an eine Fillistorf-Filiale vorbereiten.",
+    "h1": "Color Lab.",
+    "lead": "Testen Sie eine Farbe auf verschiedenen Oberflächen, stellen Sie eine Palette zusammen und lassen Sie sie in der Filiale mischen.",
+    "surfaces": "Oberfläche",
+    "wall": "Wand",
+    "facade": "Fassade",
+    "car": "Carrosserie",
+    "metal": "Metall",
+    "wood": "Holz",
+    "finish": "Finish",
+    "matte": "Matt",
+    "satin": "Seidenmatt",
+    "gloss": "Glänzend",
+    "picker": "Freie Farbwahl",
+    "hex": "HEX-Code",
+    "hexInvalid": "Geben Sie einen 6-stelligen Code ein, z. B. #C71928.",
+    "palette": "Farbfächer",
+    "myPalette": "Meine Palette",
+    "addPalette": "Zur Palette hinzufügen",
+    "paletteEmpty": "Fügen Sie bis zu 8 Farbtöne zum Vergleichen hinzu.",
+    "paletteFull": "Palette voll (8 Farbtöne).",
+    "compare": "Vorher / Nachher",
+    "compareA": "Farbton A",
+    "compareB": "Farbton B",
+    "compareHint": "Wählen Sie zwei Farbtöne aus Ihrer Palette.",
+    "photo": "Farben aus einem Foto extrahieren",
+    "photoHint": "Das Bild wird ausschliesslich in Ihrem Browser analysiert und nie an einen Server gesendet.",
+    "photoBtn": "Foto wählen",
+    "photoResult": "Dominante Farben",
+    "refs": "Angezeigte Referenzen",
+    "copyHex": "HEX kopieren",
+    "copyRgb": "RGB kopieren",
+    "copyAll": "Palette kopieren",
+    "saved": "Palette auf diesem Gerät gespeichert",
+    "request": "Beratungsanfrage vorbereiten",
+    "requestText": "Ihre Palette wird dem Kontaktformular beigefügt. Wählen Sie dann die Filiale, die Ihre Farbtöne mischt.",
+    "noRal": "Ein HEX-Wert erlaubt keine exakte Bestimmung einer RAL- oder NCS-Referenz. Der Farbton wird in der Filiale gemessen und bestätigt.",
+    "panels": "Bedienelemente",
+    "openPanel": "Bedienelemente anzeigen",
+    "closePanel": "Bedienelemente ausblenden",
+    "viewTitle": "Visualisierung",
+    "compareToolHint": "Farbton A bleibt links fixiert. Wählen Sie einen neuen Farbton: Er erscheint rechts (B)."
+  },
+  "fabrication": {
+    "title": "Schweizer Produktion — Die Fabrik in Tentlingen",
+    "description": "In Tentlingen (FR) stellt Fillistorf wasserbasierte Farben, Dispersionen, Putze und Isolierfarben her. Fabrik, Logistik, Verkaufsstelle, Rahmenatelier und Outlet.",
+    "h1": "Hier gemacht.",
+    "lead": "In Tentlingen im Sensebezirk vereint Fillistorf Farbenfabrik, Administration, Logistik, Verkaufsstelle, Rahmenatelier und eine Outlet-Ecke.",
+    "videoSlot": "Videoplatz — Produktionsfilm von Relief (stumme Schleife). Bis zu den Dreharbeiten werden keine Bilder der Fabrik gezeigt.",
+    "narrative": "Farbe in sechs Schritten",
+    "narrativeNote": "Redaktionelle Erzählung von Relief. Sie beschreibt das industrielle Verfahren von Fillistorf nicht zertifiziert.",
+    "steps": [
+      {
+        "n": "01",
+        "t": "Der Rohstoff",
+        "d": "Bindemittel, Füllstoffe, Wasser: Alles beginnt mit Rohstoffen, die für ihre Beständigkeit gewählt werden."
+      },
+      {
+        "n": "02",
+        "t": "Das Pigment",
+        "d": "Das Pigment bringt Farbe und Deckkraft. Seine Feinheit bestimmt die Leuchtkraft."
+      },
+      {
+        "n": "03",
+        "t": "Die Rezeptur",
+        "d": "Jede Rezeptur balanciert Deckkraft, Beständigkeit und Verarbeitung je nach Einsatz."
+      },
+      {
+        "n": "04",
+        "t": "Die Mischung",
+        "d": "Die Dispergierung macht die Farbe homogen – vom ersten bis zum letzten Liter."
+      },
+      {
+        "n": "05",
+        "t": "Der Farbton",
+        "d": "In der Filiale wird der Farbton auf Wunsch gemischt, gemessen und angepasst."
+      },
+      {
+        "n": "06",
+        "t": "Die Oberfläche",
+        "d": "Auf Wand, Carrosserie oder Holz wird die Farbe endlich, was sie sein soll: eine Oberfläche."
+      }
+    ],
+    "productionTitle": "Was in Tentlingen hergestellt wird",
+    "production": [
+      "Wasserbasierte Farben",
+      "Dispersionen",
+      "Putze",
+      "Isolierfarben"
+    ],
+    "productionNote": "Gemäss den von Fillistorf veröffentlichten Angaben. Details der Produktion werden bestätigt.",
+    "siteTitle": "Ein Standort, sechs Funktionen",
+    "visit": "Fabrik besuchen"
+  },
+  "services": {
+    "title": "Dienstleistungen — Beratung, Mischen, Messen, Spraydosen, Rahmen, Lieferung",
+    "description": "Technische Beratung, Farbmischungen, Farbmessung, Spraydosen nach Mass, Bilderrahmen und Lieferservice: die Dienstleistungen von Fillistorf.",
+    "h1": "Dienstleistungen.",
+    "lead": "Den richtigen Farbton mischen, wiederfinden, in die Spraydose füllen, einrahmen oder liefern: Leistungen rund um unsere Produkte.",
+    "benefit": "Ihr Vorteil",
+    "verify": "Bedingungen in der Filiale bestätigen lassen."
+  },
+  "stores": {
+    "title": "Filialen — Tentlingen, Freiburg, Bulle, Payerne, Lausanne",
+    "description": "Adressen, Sommer- und Winteröffnungszeiten, Telefonnummern und Routen der fünf Fillistorf-Standorte: Tentlingen, Freiburg, Bulle, Payerne und Lausanne (Vercol).",
+    "h1": "Filialen.",
+    "lead": "Eine Fabrik und vier Filialen zwischen Freiburg, Greyerzerland, Broye und Lausanne.",
+    "map": "Schematische Karte der Standorte",
+    "mapNote": "Schematische Karte ohne Kartendienst von Drittanbietern. Die Route öffnet sich in der App Ihrer Wahl.",
+    "list": "Liste der Filialen",
+    "seeStore": "Zur Filiale",
+    "functions": "An diesem Standort",
+    "expertise": "Unsere Berater helfen Ihnen bei",
+    "servicesNote": "Fillistorf-Dienstleistungen: Verfügbarkeit bitte bei dieser Filiale erfragen.",
+    "gallery": "Fotografien",
+    "galleryNote": "Die Fotografien der Filiale werden von Relief realisiert.",
+    "closures": "Ausserordentliche Schliessungen",
+    "noClosures": "Keine ausserordentlichen Schliessungen angekündigt.",
+    "otherStores": "Weitere Standorte"
+  },
+  "news": {
+    "title": "Aktuelles — Fillistorf Journal",
+    "description": "Produktneuheiten, Anlässe und Neuigkeiten aus dem Unternehmen Fillistorf.",
+    "h1": "Journal.",
+    "lead": "Produkte, Anlässe und Unternehmen.",
+    "filter": "Kategorie",
+    "all": "Alle",
+    "originalNote": "Artikel auf Grundlage der Originalveröffentlichung auf fillistorf.ch neu verfasst."
+  },
+  "careers": {
+    "title": "Karriere — Arbeiten bei Fillistorf",
+    "description": "Bei Fillistorf arbeiten: Berufe in Produktion, Beratung, Verkauf und Logistik. Spontanbewerbung.",
+    "h1": "Mit Farbe arbeiten.",
+    "lead": "Produktion, technische Beratung, Verkauf, Logistik, Rahmenatelier: Bei Fillistorf entsteht Farbe in vielen Händen.",
+    "jobsTitle": "Offene Stellen",
+    "noJobs": "Auf dieser Website sind derzeit keine Stellen ausgeschrieben. Stellen erscheinen hier nach ihrer Freigabe.",
+    "trades": "Unsere Berufe",
+    "tradesList": [
+      {
+        "t": "Produktion",
+        "d": "Herstellung von Farben und Dispersionen in Tentlingen."
+      },
+      {
+        "t": "Technische Beratung",
+        "d": "Profis bei der Wahl der Systeme begleiten."
+      },
+      {
+        "t": "Verkauf in der Filiale",
+        "d": "Farbtöne mischen und Kundschaft beraten."
+      },
+      {
+        "t": "Logistik",
+        "d": "Bestellungen vorbereiten und Lieferungen organisieren."
+      },
+      {
+        "t": "Rahmenatelier",
+        "d": "Bilderrahmen nach Mass in Tentlingen."
+      }
+    ],
+    "formTitle": "Spontanbewerbung",
+    "formLead": "Senden Sie uns Ihre Unterlagen: Sie werden vertraulich behandelt."
+  },
+  "contact": {
+    "title": "Kontakt — Fillistorf schreiben",
+    "description": "Kontaktieren Sie einen Spezialisten oder eine Fillistorf-Filiale: technische Beratung, Farbtonsuche, Produktanfrage oder Anfrage für Profis.",
+    "h1": "Kontakt.",
+    "lead": "Sagen Sie uns, was Sie brauchen: Ihre Anfrage wird an die zuständige Filiale oder den Spezialisten weitergeleitet.",
+    "direct": "Direkter Kontakt"
+  },
+  "form": {
+    "type": "Art der Anfrage",
+    "types": {
+      "general": "Allgemeine Anfrage",
+      "technique": "Technische Beratung",
+      "produit": "Produktanfrage",
+      "teinte": "Farbtonsuche",
+      "pro": "Anfrage für Profis",
+      "magasin": "Anfrage zu einer Filiale",
+      "colorlab": "Auswahl aus dem Color Lab"
+    },
+    "domain": "Bereich",
+    "domainAny": "Keine Präferenz",
+    "store": "Filiale",
+    "storeAny": "Nächstgelegene / egal",
+    "firstname": "Vorname",
+    "lastname": "Name",
+    "company": "Firma (optional)",
+    "email": "E-Mail",
+    "phone": "Telefon (optional)",
+    "message": "Ihre Nachricht",
+    "selection": "Beigefügte Auswahl",
+    "selectionNone": "Keine Auswahl beigefügt.",
+    "consent": "Ich bin einverstanden, dass meine Daten zur Bearbeitung meiner Anfrage gemäss Datenschutzerklärung verwendet werden.",
+    "required": "Pflichtfeld",
+    "submit": "Anfrage senden",
+    "sending": "Wird gesendet…",
+    "success": "Vielen Dank, Ihre Anfrage wurde übermittelt. Bei gültiger Adresse erhalten Sie eine Bestätigung per E-Mail.",
+    "disabled": "Demoversion: Der Formularversand ist deaktiviert. Es wurde keine Nachricht übermittelt. Kontaktieren Sie die Filiale direkt per Telefon oder E-Mail.",
+    "error": "Die Anfrage konnte nicht gesendet werden. Prüfen Sie Ihre Verbindung oder rufen Sie direkt eine Filiale an.",
+    "rate": "Zu viele Anfragen in kurzer Zeit. Bitte versuchen Sie es in einigen Minuten erneut.",
+    "invalid": "Einige Felder sind zu korrigieren.",
+    "errRequired": "Dieses Feld ist erforderlich.",
+    "errEmail": "Geben Sie eine gültige E-Mail-Adresse ein.",
+    "errConsent": "Ihre Zustimmung ist zur Bearbeitung erforderlich.",
+    "cv": "Lebenslauf und Brief (PDF, max. 5 MB)",
+    "cvHint": "Eine einzige PDF-Datei. Sie wird ausserhalb des öffentlichen Serverbereichs gespeichert.",
+    "position": "Gewünschte Stelle oder Bereich",
+    "errFile": "Fügen Sie eine PDF-Datei von maximal 5 MB bei.",
+    "hp": "Dieses Feld nicht ausfüllen",
+    "attention": "Zuhanden von",
+    "product": "Betroffenes Produkt",
+    "successApply": "Vielen Dank, Ihre Bewerbung wurde übermittelt. Sie wird vertraulich behandelt.",
+    "privacyLink": "Datenschutzerklärung",
+    "requiredNote": "Mit * markierte Felder sind Pflichtfelder.",
+    "removeSel": "Aus der Auswahl entfernen"
+  },
+  "legal": {
+    "title": "Impressum",
+    "description": "Impressum der Website von Fillistorf.",
+    "h1": "Impressum."
+  },
+  "privacy": {
+    "title": "Datenschutz",
+    "description": "Datenschutzerklärung der Website von Fillistorf.",
+    "h1": "Datenschutz."
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "h1": "Diesen Farbton gibt es nicht.",
+    "text": "Die gesuchte Seite wurde nicht gefunden. Sie wurde beim Relaunch der Website möglicherweise verschoben.",
+    "home": "Zur Startseite"
+  },
+  "footer": {
+    "tagline": "Farbe. Ohne Grenzen.",
+    "nav": "Navigation",
+    "stores": "Filialen",
+    "legal": "Informationen",
+    "follow": "Fillistorf folgen",
+    "rights": "Alle Rechte vorbehalten.",
+    "credits": "Konzept und Entwicklung: Relief, Studio für digitale Gestaltung.",
+    "emergency": "Vergiftungsnotfall: Tox Info Suisse, 145",
+    "demo": "Demoversion — nicht indexiert"
+  }
+}

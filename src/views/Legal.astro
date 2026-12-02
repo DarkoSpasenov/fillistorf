@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { type Lang, url } from '../lib/routes';
+import { t, L } from '../lib/i18n';
+import company from '../data/company.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const hq = company.headquarters;
+const fr = lang === 'fr';
+---
+<Base lang={lang} title={d.legal.title} description={d.legal.description} routeKey="legal">
+  <header class="page-head wrap">
+    <Breadcrumbs lang={lang} items={[{ label: d.legal.h1.replace('.', '') }]} />
+    <h1 class="h1">{d.legal.h1}</h1>
+  </header>
+  <div class="wrap legal prose">
+    <p class="notice">{fr ? 'Texte préparé par Relief à partir des informations publiques de l’entreprise. À faire valider par Fillistorf (numéro IDE, raison sociale exacte, responsables) avant la mise en ligne.' : 'Von Relief auf Grundlage öffentlicher Unternehmensangaben vorbereitet. Vor der Veröffentlichung von Fillistorf zu prüfen (UID-Nummer, genaue Firmenbezeichnung, Verantwortliche).'}</p>
+    <h2>{fr ? 'Éditeur du site' : 'Herausgeberin der Website'}</h2>
+    <p>{company.name.fr} / {company.name.de}<br />{hq.street}<br />{hq.zip} {hq.city} ({hq.canton}), {fr ? 'Suisse' : 'Schweiz'}<br />
+      {d.common.phone} <a href={`tel:${company.phone}`}>{company.phoneDisplay}</a><br />{d.common.email} <a href={`mailto:${company.email}`}>{company.email}</a></p>
+    <p>{fr ? 'Numéro IDE / registre du commerce : à compléter.' : 'UID-Nummer / Handelsregister: zu ergänzen.'}</p>
+    <p>{fr ? `Vercol Vernis-Couleurs (Lausanne) : ${L(company.subsidiary.note, 'fr')}.` : `Vercol Vernis-Couleurs (Lausanne): ${L(company.subsidiary.note, 'de')}.`}</p>
+    <h2>{fr ? 'Conception et réalisation' : 'Konzept und Umsetzung'}</h2>
+    <p>Relief, {fr ? 'studio de création digitale' : 'Studio für digitale Gestaltung'}.</p>
+    <h2>{fr ? 'Hébergement' : 'Hosting'}</h2>
+    <p>Infomaniak Network SA, {fr ? 'Genève, Suisse' : 'Genf, Schweiz'}.</p>
+    <h2>{fr ? 'Propriété intellectuelle' : 'Urheberrecht'}</h2>
+    <p>{fr ? 'Les textes, le logo, les visuels et le code de ce site sont protégés. Toute reproduction nécessite l’accord préalable de Fillistorf. Les marques citées appartiennent à leurs titulaires respectifs ; aucune affiliation n’est sous-entendue au-delà de la distribution de leurs produits.' : 'Texte, Logo, Visuals und Code dieser Website sind geschützt. Jede Vervielfältigung bedarf der vorherigen Zustimmung von Fillistorf. Erwähnte Marken gehören ihren jeweiligen Inhabern; über den Vertrieb ihrer Produkte hinaus wird keine Verbindung behauptet.'}</p>
+    <h2>{fr ? 'Visuels' : 'Bildmaterial'}</h2>
+    <p>{fr ? 'Les visuels de matières sont des créations graphiques signalées comme telles ; ils ne représentent ni les magasins, ni l’usine, ni les collaborateurs. Les simulations de couleurs sont indicatives.' : 'Die Material-Visuals sind als solche gekennzeichnete grafische Darstellungen; sie zeigen weder Filialen noch Fabrik noch Mitarbeitende. Farbsimulationen sind unverbindlich.'}</p>
+    <h2>{fr ? 'Responsabilité' : 'Haftung'}</h2>
+    <p>{fr ? 'Les informations publiées le sont avec soin mais sans garantie d’exhaustivité. Les données techniques des produits font foi uniquement dans les fiches techniques et fiches de données de sécurité officielles, disponibles en magasin. Les liens externes sont fournis à titre indicatif ; Fillistorf n’est pas responsable de leur contenu.' : 'Die Angaben werden sorgfältig, aber ohne Gewähr für Vollständigkeit veröffentlicht. Massgebend für technische Produktdaten sind ausschliesslich die offiziellen technischen Merkblätter und Sicherheitsdatenblätter, erhältlich in den Filialen. Externe Links dienen der Information; Fillistorf ist für deren Inhalt nicht verantwortlich.'}</p>
+    <h2>{fr ? 'Urgence toxicologique' : 'Vergiftungsnotfall'}</h2>
+    <p>Tox Info Suisse : <a href="tel:145">145</a> — <a href={company.safety.toxinfo.url} rel="noopener noreferrer" target="_blank">toxinfo.ch<span class="sr-only"> {d.common.external}</span></a></p>
+    <p><a href={url('privacy', lang)}>{d.privacy.h1.replace('.', '')}</a></p>
+  </div>
+</Base>
+<style>
+  .legal { max-width: 860px; margin-inline: 0; padding-bottom: var(--section); }
+  @media (min-width: 1024px) { .legal { margin-left: max(var(--margin), calc((100vw - var(--maxw)) / 2 + var(--margin))); padding-inline: 0; } }
+  .legal .notice { margin-bottom: 2rem; }
+</style>

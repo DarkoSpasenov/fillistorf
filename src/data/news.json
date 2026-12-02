@@ -1,0 +1,105 @@
+{
+  "_doc": "Actualités. Textes réécrits à partir de fillistorf.ch/action-et-news/ et des articles (consultés le 2026-12-02). Dates = date de publication d'origine (meta published_time). 'dateNote' signale une date à confirmer. Pour ajouter un article : copier un objet, choisir un slug FR et DE uniques, renseigner la date ISO. 'image' : null = visuel matière par défaut ; 'officialImage' = photo d'origine à importer après accord.",
+  "categories": {
+    "nouveautes": { "fr": "Nouveautés", "de": "Neuheiten" },
+    "produits": { "fr": "Produits", "de": "Produkte" },
+    "conseils": { "fr": "Conseils techniques", "de": "Technische Tipps" },
+    "evenements": { "fr": "Événements", "de": "Anlässe" },
+    "entreprise": { "fr": "Vie de l'entreprise", "de": "Unternehmen" },
+    "promotions": { "fr": "Promotions", "de": "Aktionen" },
+    "recrutement": { "fr": "Recrutement", "de": "Stellen" }
+  },
+  "articles": [
+    {
+      "id": "sortie-50-ans", "date": "2025-11-03", "category": "entreprise", "texture": "peinture-liquide",
+      "slug": { "fr": "sortie-50-ans-alsace", "de": "ausflug-50-jahre-elsass" },
+      "title": { "fr": "50 ans : l'équipe Fillistorf en Alsace", "de": "50 Jahre: das Fillistorf-Team im Elsass" },
+      "excerpt": { "fr": "Pour marquer ses 50 ans, Fillistorf Couleurs SA a réuni ses collaboratrices et collaborateurs le temps d'un week-end en Alsace.", "de": "Zum 50-jährigen Bestehen hat die Fillistorf Farben AG ihre Mitarbeitenden zu einem Wochenende im Elsass eingeladen." },
+      "body": {
+        "fr": ["Cinquante ans de savoir-faire, cela se fête d'abord avec celles et ceux qui le font vivre. Pour son anniversaire, Fillistorf Couleurs SA a organisé une sortie d'entreprise en Alsace.", "L'entreprise remercie l'ensemble de ses équipes pour ce week-end de partage."],
+        "de": ["50 Jahre Know-how feiert man zuerst mit den Menschen, die es täglich leben. Zum Jubiläum hat die Fillistorf Farben AG einen Firmenausflug ins Elsass organisiert.", "Das Unternehmen dankt allen Mitarbeitenden für dieses gemeinsame Wochenende."]
+      },
+      "officialUrl": "https://fillistorf.ch/sortie-50-ans-fillistorf-couleurs-sa/"
+    },
+    {
+      "id": "seislermaess-2025", "date": "2025-06-06", "category": "evenements", "texture": "pigments-poudre",
+      "slug": { "fr": "seislermaess-2025", "de": "seislermaess-2025" },
+      "title": { "fr": "Seislermäss 2025", "de": "Seislermäss 2025" },
+      "excerpt": { "fr": "Fillistorf était présent au Comptoir singinois, du 14 au 18 mai 2025.", "de": "Fillistorf war vom 14. bis 18. Mai 2025 an der Seislermäss dabei." },
+      "body": {
+        "fr": ["Du 14 au 18 mai 2025, Fillistorf a pris part à la Seislermäss, le comptoir de la Singine.", "Merci à toutes les visiteuses et à tous les visiteurs venus à notre rencontre."],
+        "de": ["Vom 14. bis 18. Mai 2025 war Fillistorf an der Seislermäss, der Gewerbeausstellung des Sensebezirks, präsent.", "Herzlichen Dank allen Besucherinnen und Besuchern für ihren Besuch."]
+      },
+      "officialUrl": "https://fillistorf.ch/seilsermass-2025/"
+    },
+    {
+      "id": "label-seisler-swiss", "date": "2025-02-26", "dateNote": "Article daté du 23.07.2024 sur l'ancien site, modifié le 26.02.2025 ; le label date de février 2025. Date à confirmer.", "category": "entreprise", "texture": "beton-mineral",
+      "slug": { "fr": "label-seisler-swiss", "de": "label-seisler-swiss" },
+      "title": { "fr": "Fillistorf reçoit le label seisler.swiss", "de": "Fillistorf erhält das Label seisler.swiss" },
+      "excerpt": { "fr": "Depuis février 2025, Fillistorf porte le label seisler.swiss, qui valorise les entreprises ancrées en Singine.", "de": "Seit Februar 2025 trägt Fillistorf das Label seisler.swiss für im Sensebezirk verankerte Unternehmen." },
+      "body": {
+        "fr": ["Depuis février 2025, Fillistorf est titulaire du label seisler.swiss. L'association qui le décerne veut faire connaître la Singine comme une marque régionale forte.", "Active en Singine depuis sa fondation il y a 50 ans, avec son siège principal à Tentlingen, l'entreprise voit dans ce label un engagement envers l'authenticité, la régionalité et la qualité."],
+        "de": ["Seit Februar 2025 trägt Fillistorf das Label seisler.swiss. Der Verein dahinter will den Sensebezirk als starke regionale Marke bekannt machen.", "Seit der Gründung vor 50 Jahren im Sensebezirk tätig und mit Hauptsitz in Tentlingen, versteht das Unternehmen das Label als Bekenntnis zu Authentizität, Regionalität und Qualität."]
+      },
+      "officialUrl": "https://fillistorf.ch/bcf-arena-2/"
+    },
+    {
+      "id": "bcf-arena", "date": "2025-02-03", "category": "nouveautes", "texture": "pigments-poudre",
+      "slug": { "fr": "oeuvre-bcf-arena", "de": "kunstwerk-bcf-arena" },
+      "title": { "fr": "Une nouvelle œuvre à la BCF Arena", "de": "Ein neues Kunstwerk in der BCF Arena" },
+      "excerpt": { "fr": "Une œuvre réalisée par un client de Fillistorf avec le produit Rucosil Solar orne désormais la BCF Arena.", "de": "Ein Kunstwerk, das ein Fillistorf-Kunde mit Rucosil Solar realisiert hat, ziert neu die BCF Arena." },
+      "body": {
+        "fr": ["Une nouvelle œuvre a pris place à la BCF Arena de Fribourg. Elle a été réalisée par un client de Fillistorf avec le produit Rucosil Solar."],
+        "de": ["In der BCF Arena in Freiburg ist ein neues Kunstwerk entstanden. Realisiert hat es ein Kunde von Fillistorf mit dem Produkt Rucosil Solar."]
+      },
+      "officialUrl": "https://fillistorf.ch/fkb-arena/"
+    },
+    {
+      "id": "carrosseries-mipa", "date": "2024-11-14", "category": "produits", "texture": "carrosserie-metal",
+      "slug": { "fr": "peintures-carrosserie-mipa", "de": "carrosserielacke-mipa" },
+      "title": { "fr": "Peintures carrosserie : un spécialiste dédié", "de": "Carrosserielacke: ein eigener Spezialist" },
+      "excerpt": { "fr": "Pierre Leuba accompagne les carrossiers avec l'ensemble de la gamme Mipa, des mastics aux vernis.", "de": "Pierre Leuba begleitet Carrossiers mit dem gesamten Mipa-Sortiment, von der Spachtelmasse bis zum Klarlack." },
+      "body": {
+        "fr": ["Pour les professionnels de la carrosserie, Fillistorf dispose d'un technico-commercial dédié : Pierre Leuba.", "La gamme Mipa couvre mastics, primaires 1K et 2K, finitions OC, bases aqueuses WBC, système PUR HS pour véhicules lourds et vernis, complétés par les produits non-peinture de la marque."],
+        "de": ["Für Carrosseriebetriebe steht bei Fillistorf ein eigener technischer Berater zur Verfügung: Pierre Leuba.", "Das Mipa-Sortiment umfasst Spachtelmassen, 1K- und 2K-Grundierungen, OC-Decklacke, WBC-Wasserbasislacke, das PUR-HS-System für Nutzfahrzeuge und Klarlacke, ergänzt durch die Nicht-Lack-Produkte der Marke."]
+      },
+      "officialUrl": "https://fillistorf.ch/vernis-industriels-metal-et-bois/"
+    },
+    {
+      "id": "rosner-monoprotect", "date": "2023-09-21", "category": "produits", "texture": "bois-noyer",
+      "slug": { "fr": "rosner-naturexpert-monoprotect", "de": "rosner-naturexpert-monoprotect" },
+      "title": { "fr": "Rosner NaturExpert Monoprotect", "de": "Rosner NaturExpert Monoprotect" },
+      "excerpt": { "fr": "Une huile-cire dure appliquée en une seule couche, pour meubles, escaliers, parquets et plans de travail.", "de": "Ein Hartwachsöl für den Einschichtauftrag – für Möbel, Treppen, Böden und Arbeitsplatten." },
+      "body": {
+        "fr": ["Monoprotect, de la gamme Rosner NaturExpert, est une huile-cire dure qui s'applique en une seule couche.", "Elle convient aux meubles, escaliers, planchers, plans de travail et plateaux de table, ainsi qu'aux cuisines et salles de bain. Plusieurs teintes sont disponibles et peuvent être mélangées entre elles ; l'ajout d'un durcisseur renforce la résistance."],
+        "de": ["Monoprotect aus der Linie Rosner NaturExpert ist ein Hartwachsöl für den Einschichtauftrag.", "Es eignet sich für Möbel, Treppen, Holzböden, Arbeits- und Tischplatten sowie für Küchen und Bäder. Mehrere Farbtöne sind erhältlich und untereinander mischbar; mit Härter lässt sich die Beständigkeit erhöhen."]
+      },
+      "product": "rosner-naturexpert-monoprotect",
+      "officialUrl": "https://fillistorf.ch/rosner-naturexpert-monoprotect-2/"
+    },
+    {
+      "id": "mipa-cc9", "date": null, "dateNote": "Article d'origine non consultable lors de la collecte (image datée 2023/09). Date à confirmer.", "category": "produits", "texture": "carrosserie-metal",
+      "slug": { "fr": "mipa-2k-hs-vernis-cc9", "de": "mipa-2k-hs-klarlack-cc9" },
+      "title": { "fr": "Mipa 2K-HS-Vernis CC9", "de": "Mipa 2K-HS-Klarlack CC9" },
+      "excerpt": { "fr": "Un vernis acrylique bicomposant haut extrait sec de la gamme Mipa.", "de": "Ein Zweikomponenten-Acryl-Klarlack mit hohem Festkörper aus dem Mipa-Sortiment." },
+      "body": {
+        "fr": ["Le Mipa 2K-HS-Vernis CC9 est un vernis acrylique bicomposant de la gamme Mipa, disponible auprès de nos magasins proposant l'univers carrosserie.", "Pour ses caractéristiques et sa mise en œuvre, adressez-vous à notre spécialiste carrosserie."],
+        "de": ["Der Mipa 2K-HS-Klarlack CC9 ist ein Zweikomponenten-Acryl-Klarlack aus dem Mipa-Sortiment, erhältlich in unseren Filialen mit Carrosserie-Angebot.", "Für Eigenschaften und Verarbeitung wenden Sie sich an unseren Carrosserie-Spezialisten."]
+      },
+      "product": "mipa-2k-hs-vernis-cc9",
+      "officialUrl": "https://fillistorf.ch/mipa-2k-hs-vernis-cc9/"
+    },
+    {
+      "id": "fillsport-classic", "date": null, "dateNote": "Article d'origine non consultable lors de la collecte (image datée 2023/09). Date à confirmer.", "category": "produits", "texture": "gazon",
+      "slug": { "fr": "fillsport-classic", "de": "fillsport-classic" },
+      "title": { "fr": "FILLSPORT CLASSIC, la peinture de marquage", "de": "FILLSPORT CLASSIC, die Markierfarbe" },
+      "excerpt": { "fr": "Diluable à l'eau, disponible en plusieurs couleurs, fabriquée par Fillistorf.", "de": "Wasserverdünnbar, in mehreren Farben, hergestellt von Fillistorf." },
+      "body": {
+        "fr": ["FILLSPORT CLASSIC est une peinture de marquage diluable à l'eau, fabriquée par Fillistorf pour les terrains de sport.", "Elle est proposée en blanc, bleu, rouge, jaune et noir."],
+        "de": ["FILLSPORT CLASSIC ist eine wasserverdünnbare Markierfarbe, die Fillistorf für Sportplätze herstellt.", "Sie ist in Weiss, Blau, Rot, Gelb und Schwarz erhältlich."]
+      },
+      "product": "fillsport-classic",
+      "officialUrl": "https://fillistorf.ch/fillsport-classic/"
+    }
+  ]
+}

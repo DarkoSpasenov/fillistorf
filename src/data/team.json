@@ -1,0 +1,12 @@
+{
+  "_doc": "Interlocuteurs publiés sur fillistorf.ch (2026-12-02). Aucune photo de collaborateur n'est utilisée sans accord écrit. 'verify': true = à confirmer avant publication.",
+  "people": [
+    { "id": "pierre-leuba", "name": "Pierre Leuba", "role": { "fr": "Technico-commercial peinture carrosserie", "de": "Technischer Berater Carrosserielacke" }, "mobile": "+41775124120", "mobileDisplay": "077 512 41 20", "phone": "+41269137575", "phoneDisplay": "026 913 75 75", "email": "pierre.leuba@fillistorf.ch", "stores": ["bulle", "fribourg", "payerne"], "universes": ["carrosserie"], "verify": true },
+    { "id": "michel-mayeux", "name": "Michel Mayeux", "role": { "fr": "Spécialiste vernis industriels métal et bois", "de": "Spezialist Industrielacke Metall und Holz" }, "mobile": "+41764989922", "mobileDisplay": "076 498 99 22", "phone": "+41269137575", "phoneDisplay": "026 913 75 75", "email": "michel.mayeux@fillistorf.ch", "stores": ["tentlingen", "fribourg", "bulle", "payerne", "lausanne"], "universes": ["industrie", "bois"], "verify": true },
+    { "id": "bruno-egger", "name": "Bruno Egger", "role": { "fr": "Responsable commercial", "de": "Geschäftsführer Filiale" }, "mobile": "+41798863326", "mobileDisplay": "079 886 33 26", "stores": ["fribourg"], "verify": true },
+    { "id": "thomas-koestinger", "name": "Thomas Köstinger", "role": { "fr": "Responsable commercial", "de": "Geschäftsführer Filiale" }, "mobile": "+41797813552", "mobileDisplay": "079 781 35 52", "stores": ["bulle"], "verify": true },
+    { "id": "jean-michel-bardet", "name": "Jean-Michel Bardet", "role": { "fr": "Responsable commercial", "de": "Geschäftsführer Filiale" }, "mobile": "+41791029973", "mobileDisplay": "079 102 99 73", "stores": ["payerne"], "verify": true },
+    { "id": "johann-mettraux", "name": "Johann Mettraux", "role": { "fr": "Représentant carrosserie et industrie", "de": "Vertreter Carrosserie und Industrie" }, "stores": ["payerne"], "universes": ["carrosserie", "industrie"], "verify": true },
+    { "id": "andreia-lacour", "name": "Andreia Lacour", "role": { "fr": "Vercol Lausanne", "de": "Vercol Lausanne" }, "mobile": "+41775204433", "mobileDisplay": "077 520 44 33", "stores": ["lausanne"], "verify": true, "publish": false, "_note": "Mentionnée uniquement sur /contact/ FR, fonction non précisée : non publiée tant que non confirmée." }
+  ]
+}

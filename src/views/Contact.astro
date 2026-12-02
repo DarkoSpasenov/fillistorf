@@ -1,0 +1,174 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { type Lang, url } from '../lib/routes';
+import { t, L } from '../lib/i18n';
+import stores from '../data/stores.json';
+import universes from '../data/universes.json';
+import team from '../data/team.json';
+import products from '../data/products.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const f = d.form;
+const msg = { errRequired: f.errRequired, errEmail: f.errEmail, errConsent: f.errConsent, errFile: f.errFile, invalid: f.invalid, sending: f.sending, success: f.success, disabled: f.disabled, error: f.error, rate: f.rate };
+const people = team.people.filter((p) => (p as any).publish !== false);
+const prodNames = Object.fromEntries(products.products.map((p) => [p.slug, lang === 'fr' ? p.name : p.nameDe]));
+---
+<Base lang={lang} title={d.contact.title} description={d.contact.description} routeKey="contact">
+  <header class="page-head wrap">
+    <Breadcrumbs lang={lang} items={[{ label: d.nav.contact }]} />
+    <h1 class="h1">{d.contact.h1}</h1>
+    <p class="lead">{d.contact.lead}</p>
+  </header>
+
+  <div class="wrap ct">
+    <form class="ct__form" id="formulaire" action="/api/contact.php" method="post" data-form data-contact data-msg={JSON.stringify(msg)} data-people={JSON.stringify(Object.fromEntries(people.map((p) => [p.id, p.name])))} data-products={JSON.stringify(prodNames)} data-attn-label={`${f.attention} : `} data-rm={f.removeSel}>
+      <input type="hidden" name="lang" value={lang} />
+      <input type="hidden" name="ts" value="" />
+      <input type="hidden" name="person" value="" data-person />
+      <input type="hidden" name="product" value="" data-product />
+      <div class="hp" aria-hidden="true"><label>{f.hp}<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+      <fieldset class="ct__types">
+        <legend class="tool__label">{f.type} <span class="req" aria-hidden="true">*</span></legend>
+        <div class="ct__type-grid">
+          {Object.entries(f.types).map(([k, v], i) => (
+            <label class="ct__type"><input type="radio" name="type" value={k} checked={i === 0} required /><span>{v}</span></label>
+          ))}
+        </div>
+      </fieldset>
+
+      <p class="ct__attn" data-attn hidden><Icon name="mail" size={16} /> <span data-attn-text></span></p>
+
+      <div class="form-grid">
+        <label class="field"><span>{f.domain}</span>
+          <select class="select" name="domain" data-domain>
+            <option value="">{f.domainAny}</option>
+            {universes.universes.map((u) => <option value={u.id}>{L(u.shortName ?? u.name, lang)}</option>)}
+          </select>
+        </label>
+        <label class="field"><span>{f.store}</span>
+          <select class="select" name="store" data-store>
+            <option value="">{f.storeAny}</option>
+            {stores.stores.map((s) => <option value={s.id}>{s.shortName ?? s.name} — {s.zip} {s.city}</option>)}
+          </select>
+        </label>
+        <div class="field"><label for="c-fn">{f.firstname} <span class="req" aria-hidden="true">*</span></label><input class="input" id="c-fn" name="firstname" required autocomplete="given-name" maxlength="80" /><p class="error" data-err-for="firstname" hidden></p></div>
+        <div class="field"><label for="c-ln">{f.lastname} <span class="req" aria-hidden="true">*</span></label><input class="input" id="c-ln" name="lastname" required autocomplete="family-name" maxlength="80" /><p class="error" data-err-for="lastname" hidden></p></div>
+        <div class="field"><label for="c-em">{f.email} <span class="req" aria-hidden="true">*</span></label><input class="input" id="c-em" name="email" type="email" required autocomplete="email" maxlength="160" /><p class="error" data-err-for="email" hidden></p></div>
+        <div class="field"><label for="c-ph">{f.phone}</label><input class="input" id="c-ph" name="phone" type="tel" autocomplete="tel" maxlength="40" /></div>
+        <div class="field span-2"><label for="c-co">{f.company}</label><input class="input" id="c-co" name="company" autocomplete="organization" maxlength="120" /></div>
+        <div class="field span-2"><label for="c-msg">{f.message} <span class="req" aria-hidden="true">*</span></label><textarea class="textarea" id="c-msg" name="message" required maxlength="5000"></textarea><p class="error" data-err-for="message" hidden></p></div>
+      </div>
+
+      <section class="ct__sel" id="selection" aria-labelledby="ct-sel-h">
+        <h2 class="tool__label" id="ct-sel-h">{f.selection}</h2>
+        <ul class="ct__sel-list" data-sel-list></ul>
+        <p class="ct__sel-none" data-sel-none>{f.selectionNone}</p>
+        <textarea name="selection" hidden data-sel-field></textarea>
+      </section>
+
+      <div class="field">
+        <label class="check"><input type="checkbox" name="consent" value="1" required /><span>{f.consent} <a href={url('privacy', lang)}>{f.privacyLink}</a> <span class="req" aria-hidden="true">*</span></span></label>
+        <p class="error" data-err-for="consent" hidden></p>
+      </div>
+      <p class="ct__note">{f.requiredNote}</p>
+      <div class="form-status" data-form-status role="status" aria-live="polite" tabindex="-1" hidden></div>
+      <button type="submit" class="btn btn--red ct__submit">{f.submit}<Icon name="arrow" class="arrow" /></button>
+    </form>
+
+    <aside class="ct__side" aria-labelledby="ct-direct">
+      <h2 class="mono ct__side-h" id="ct-direct">{d.contact.direct}</h2>
+      <ul class="ct__stores">
+        {stores.stores.map((s) => (
+          <li style={`--c:${s.color}`}>
+            <a class="ct__s-name" href={url('store', lang, s.id)}>{s.shortName ?? s.name}</a>
+            <a href={`tel:${s.phone}`}><Icon name="phone" size={15} />{s.phoneDisplay}</a>
+            <a href={`mailto:${s.email}`}><Icon name="mail" size={15} />{s.email}</a>
+          </li>
+        ))}
+      </ul>
+      <h2 class="mono ct__side-h">{d.common.specialists}</h2>
+      <ul class="ct__people">
+        {people.map((p) => (
+          <li><span class="ct__p-name">{p.name}</span><span class="ct__p-role">{L(p.role, lang)}</span>
+            {p.email && <a href={`mailto:${p.email}`}>{p.email}</a>}
+          </li>
+        ))}
+      </ul>
+    </aside>
+  </div>
+</Base>
+<style>
+  .ct { display: grid; gap: 3rem var(--gutter); padding-bottom: var(--section); }
+  @media (min-width: 1024px) { .ct { grid-template-columns: 8fr 4fr; } .ct__side { position: sticky; top: 96px; align-self: start; } }
+  .ct__form { display: grid; gap: 1.8rem; scroll-margin-top: 96px; min-width: 0; }
+  .ct__types { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .ct__types legend { margin-bottom: .8rem; }
+  .ct__type-grid { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .ct__type { position: relative; }
+  .ct__type input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .ct__type span { display: inline-flex; min-height: 44px; align-items: center; padding: .5rem 1rem; border: 1px solid var(--carbon); font-weight: 600; font-size: .92rem; }
+  .ct__type input:checked + span { background: var(--carbon); color: var(--white); }
+  .ct__type input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .ct__attn { display: flex; gap: .5rem; align-items: center; background: var(--white); padding: .8rem 1rem; border-left: 4px solid var(--pigment); margin: 0; font-weight: 600; }
+  .ct__sel { border-top: 2px solid var(--carbon); padding-top: 1rem; scroll-margin-top: 96px; }
+  .ct__sel-list { list-style: none; padding: 0; margin: .8rem 0 0; display: grid; gap: 4px; }
+  .ct__sel-list:empty { display: none; }
+  .ct__sel-list li { display: flex; align-items: center; gap: .8rem; background: var(--white); padding: .5rem .5rem .5rem .8rem; }
+  .ct__sel-sw { width: 28px; height: 28px; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); flex: none; }
+  .ct__sel-list .mono { color: var(--ink-mute); }
+  .ct__sel-list button { margin-left: auto; min-width: 40px; min-height: 40px; border: 0; background: none; }
+  .ct__sel-none { color: var(--ink-mute); font-size: .9rem; margin: .5rem 0 0; }
+  .ct__note { font-size: .82rem; color: var(--ink-mute); margin: 0; }
+  .ct__submit { justify-self: start; }
+  .ct__side-h { color: var(--ink-mute); margin: 0 0 .8rem; font-weight: 500; }
+  .ct__side-h:not(:first-child) { margin-top: 2.5rem; }
+  .ct__stores, .ct__people { list-style: none; padding: 0; margin: 0; }
+  .ct__stores li { display: grid; gap: .2rem; padding: .8rem 0 .8rem .9rem; border-left: 4px solid var(--c); margin-bottom: .5rem; font-size: .92rem; }
+  .ct__stores a { display: inline-flex; gap: .4rem; align-items: center; text-decoration: none; overflow-wrap: anywhere; }
+  .ct__stores a:hover { text-decoration: underline; }
+  .ct__s-name { font-weight: 750; font-size: 1.15rem; }
+  .ct__people li { display: grid; gap: .1rem; padding: .7rem 0; border-top: 1px solid var(--line); font-size: .9rem; }
+  .ct__p-name { font-weight: 700; }
+  .ct__p-role { color: var(--ink-soft); }
+  .ct__people a { overflow-wrap: anywhere; }
+</style>
+<script>
+  import { initForm } from '../scripts/forms';
+  import { getSelection, removeItem } from '../scripts/selection';
+  const form = document.querySelector<HTMLFormElement>('[data-contact]');
+  if (form) {
+    initForm(form);
+    const p = new URLSearchParams(location.search);
+    const people: Record<string, string> = JSON.parse(form.dataset.people || '{}');
+    const prods: Record<string, string> = JSON.parse(form.dataset.products || '{}');
+    const type = p.get('type'); const map: Record<string, string> = { technique: 'technique', produit: 'produit', teinte: 'teinte', pro: 'pro', magasin: 'magasin', colorlab: 'colorlab', general: 'general' };
+    if (type && map[type]) { const r = form.querySelector<HTMLInputElement>(`input[name="type"][value="${map[type]}"]`); if (r) r.checked = true; }
+    const dom = p.get('domaine'); const ds = form.querySelector<HTMLSelectElement>('[data-domain]')!; if (dom && [...ds.options].some((o) => o.value === dom)) ds.value = dom;
+    const mag = p.get('magasin'); const ss = form.querySelector<HTMLSelectElement>('[data-store]')!; if (mag && [...ss.options].some((o) => o.value === mag)) ss.value = mag;
+    const attn: string[] = [];
+    const who = p.get('interlocuteur'); if (who && people[who]) { form.querySelector<HTMLInputElement>('[data-person]')!.value = who; attn.push(`${(form.dataset.attnLabel || '')}${people[who]}`); }
+    const pr = p.get('produit'); if (pr && prods[pr]) { form.querySelector<HTMLInputElement>('[data-product]')!.value = pr; attn.push(prods[pr]); }
+    if (attn.length) { const a = form.querySelector<HTMLElement>('[data-attn]')!; a.hidden = false; a.querySelector('[data-attn-text]')!.textContent = attn.join(' · '); }
+
+    const list = form.querySelector<HTMLElement>('[data-sel-list]')!, none = form.querySelector<HTMLElement>('[data-sel-none]')!, field = form.querySelector<HTMLTextAreaElement>('[data-sel-field]')!;
+    const render = () => {
+      const items = getSelection(); list.innerHTML = '';
+      for (const it of items) {
+        const li = document.createElement('li');
+        if (it.type === 'color') { const sw = document.createElement('span'); sw.className = 'ct__sel-sw'; sw.style.setProperty('--c', it.id); li.append(sw); }
+        const t = document.createElement('span'); t.textContent = it.label; li.append(t);
+        if (it.meta) { const m = document.createElement('span'); m.className = 'mono'; m.textContent = it.meta; li.append(m); }
+        const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `${form.dataset.rm} ${it.label}`); b.textContent = '×';
+        b.addEventListener('click', () => { removeItem(it.type, it.id); render(); });
+        li.append(b); list.append(li);
+      }
+      none.hidden = items.length > 0;
+      field.value = items.map((i) => `${i.type === 'color' ? 'Teinte/Farbton' : 'Produit/Produkt'}: ${i.label}${i.meta ? ' (' + i.meta + ')' : ''}`).join('\n');
+    };
+    render(); document.addEventListener('selection:change', render);
+  }
+</script>

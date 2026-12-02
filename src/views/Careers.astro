@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Texture from '../components/Texture.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { type Lang, url } from '../lib/routes';
+import { t } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const c = d.careers;
+const f = d.form;
+const msg = { errRequired: f.errRequired, errEmail: f.errEmail, errConsent: f.errConsent, errFile: f.errFile, invalid: f.invalid, sending: f.sending, success: f.successApply, disabled: f.disabled, error: f.error, rate: f.rate };
+const tex = ['peinture-liquide', 'pigments-poudre', 'beton-mineral', 'carrosserie-metal', 'toile-lin'];
+---
+<Base lang={lang} title={c.title} description={c.description} routeKey="careers">
+  <header class="page-head wrap">
+    <Breadcrumbs lang={lang} items={[{ label: d.nav.careers }]} />
+    <h1 class="h1 car-h">{c.h1}</h1>
+    <p class="lead">{c.lead}</p>
+  </header>
+
+  <section class="section section--dark" aria-labelledby="jobs-h">
+    <div class="wrap jobs">
+      <h2 class="h2" id="jobs-h">{c.jobsTitle}</h2>
+      <p class="jobs__none">{c.noJobs}</p>
+      <a class="btn btn--light" href="#candidature">{c.formTitle}<Icon name="arrow-down" class="arrow" /></a>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="trades-h">
+    <h2 class="h2" id="trades-h">{c.trades}</h2>
+    <ol class="trades">
+      {c.tradesList.map((tr, i) => (
+        <li class="trade">
+          <span class="trade__media media-slot"><Texture name={tex[i % tex.length]} sizes="(min-width: 1024px) 20vw, 50vw" /></span>
+          <span class="mono">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="trade__t">{tr.t}</h3>
+          <p>{tr.d}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="mono trades__note">{d.common.generatedVisual}</p>
+  </section>
+
+  <section class="section section--stone" id="candidature" aria-labelledby="apply-h">
+    <div class="wrap apply">
+      <div>
+        <h2 class="h2" id="apply-h">{c.formTitle}</h2>
+        <p class="lead">{c.formLead}</p>
+      </div>
+      <form action="/api/apply.php" method="post" enctype="multipart/form-data" data-form data-apply data-msg={JSON.stringify(msg)} class="apply__form">
+        <input type="hidden" name="lang" value={lang} />
+        <input type="hidden" name="ts" value="" />
+        <div class="hp" aria-hidden="true"><label>{f.hp}<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <div class="form-grid">
+          <div class="field span-2"><label for="a-pos">{f.position} <span class="req" aria-hidden="true">*</span></label><input class="input" id="a-pos" name="position" required maxlength="120" /><p class="error" data-err-for="position" hidden></p></div>
+          <div class="field"><label for="a-fn">{f.firstname} <span class="req" aria-hidden="true">*</span></label><input class="input" id="a-fn" name="firstname" required autocomplete="given-name" maxlength="80" /><p class="error" data-err-for="firstname" hidden></p></div>
+          <div class="field"><label for="a-ln">{f.lastname} <span class="req" aria-hidden="true">*</span></label><input class="input" id="a-ln" name="lastname" required autocomplete="family-name" maxlength="80" /><p class="error" data-err-for="lastname" hidden></p></div>
+          <div class="field"><label for="a-em">{f.email} <span class="req" aria-hidden="true">*</span></label><input class="input" id="a-em" name="email" type="email" required autocomplete="email" maxlength="160" /><p class="error" data-err-for="email" hidden></p></div>
+          <div class="field"><label for="a-ph">{f.phone}</label><input class="input" id="a-ph" name="phone" type="tel" autocomplete="tel" maxlength="40" /></div>
+          <div class="field span-2"><label for="a-msg">{f.message}</label><textarea class="textarea" id="a-msg" name="message" maxlength="5000"></textarea></div>
+          <div class="field span-2"><label for="a-cv">{f.cv} <span class="req" aria-hidden="true">*</span></label><input class="input" id="a-cv" name="cv" type="file" accept="application/pdf,.pdf" required aria-describedby="a-cv-hint" /><p class="hint" id="a-cv-hint">{f.cvHint}</p><p class="error" data-err-for="cv" hidden></p></div>
+        </div>
+        <div class="field">
+          <label class="check"><input type="checkbox" name="consent" value="1" required /><span>{f.consent} <a href={url('privacy', lang)}>{f.privacyLink}</a> <span class="req" aria-hidden="true">*</span></span></label>
+          <p class="error" data-err-for="consent" hidden></p>
+        </div>
+        <p class="apply__note">{f.requiredNote}</p>
+        <div class="form-status" data-form-status role="status" aria-live="polite" tabindex="-1" hidden></div>
+        <button type="submit" class="btn btn--red">{f.submit}<Icon name="upload" class="arrow" /></button>
+      </form>
+    </div>
+  </section>
+</Base>
+<style>
+  .car-h { max-width: 12ch; }
+  .jobs { display: grid; gap: 1.5rem; justify-items: start; }
+  .jobs__none { font-size: var(--fs-lead); max-width: 50ch; color: #DDD6CC; }
+  .trades { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 2rem var(--gutter); }
+  @media (min-width: 640px) { .trades { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1200px) { .trades { grid-template-columns: 2fr 1fr 1fr 1fr 1fr; } .trade:first-child .trade__media { aspect-ratio: 4 / 3; } }
+  .trade { display: grid; gap: .5rem; align-content: start; border-top: 2px solid var(--carbon); padding-top: .8rem; }
+  .trade__media { aspect-ratio: 1; order: -1; margin-bottom: .5rem; }
+  .trade .mono { color: var(--ink-mute); }
+  .trade__t { font-size: 1.6rem; font-weight: 800; font-stretch: 70%; line-height: 1; margin: 0; }
+  .trade p { color: var(--ink-soft); margin: 0; }
+  .trades__note { margin-top: 1.5rem; color: var(--ink-mute); text-transform: none; letter-spacing: 0; }
+  .apply { display: grid; gap: 2.5rem var(--gutter); }
+  @media (min-width: 1024px) { .apply { grid-template-columns: 5fr 7fr; } }
+  .apply__form { display: grid; gap: 1.5rem; min-width: 0; }
+  .apply__form input[type='file'] { padding: .6rem; background: var(--white); }
+  .apply__note { font-size: .82rem; color: var(--ink-soft); margin: 0; }
+  .apply__form .btn { justify-self: start; }
+</style>
+<script>
+  import { initForm } from '../scripts/forms';
+  const f = document.querySelector<HTMLFormElement>('[data-apply]');
+  if (f) initForm(f);
+</script>

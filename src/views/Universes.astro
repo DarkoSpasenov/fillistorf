@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Texture from '../components/Texture.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { type Lang, url } from '../lib/routes';
+import { t, L } from '../lib/i18n';
+import universes from '../data/universes.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+---
+<Base lang={lang} title={d.universes.title} description={d.universes.description} routeKey="universes">
+  <header class="page-head wrap">
+    <Breadcrumbs lang={lang} items={[{ label: d.nav.universes }]} />
+    <h1 class="h1">{d.universes.h1}</h1>
+    <p class="lead">{d.universes.lead}</p>
+  </header>
+  <ol class="ulist">
+    {universes.universes.map((u, i) => (
+      <li class={`ulist__item ${i % 2 ? 'is-alt' : ''} ${u.ink === '#FFFFFF' ? 'on-dark' : ''}`} style={`--u:${u.color};--uink:${u.ink}`}>
+        <a href={url('universe', lang, u.id)} class="ulist__link">
+          <span class="ulist__media"><Texture name={u.texture} sizes="(min-width: 1024px) 50vw, 100vw" /></span>
+          <span class="ulist__body">
+            <span class="mono">{u.index} — {L(u.kicker, lang)}</span>
+            <span class="ulist__name">{L(u.shortName ?? u.name, lang)}</span>
+            <span class="ulist__head">{L(u.headline, lang)}</span>
+            <span class="ulist__apps">{(L(u.applications, lang) || []).slice(0, 6).join(' · ')}</span>
+            <span class="ulist__cta">{d.common.discover}<Icon name="arrow" size={18} /></span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ol>
+  <p class="wrap mono ulist__note">{d.common.generatedVisual}</p>
+</Base>
+<style>
+  .ulist { display: grid; gap: 2px; }
+  .ulist__link { display: grid; background: var(--u); color: var(--uink); text-decoration: none; overflow: hidden; }
+  .ulist__media { display: block; aspect-ratio: 16 / 9; overflow: hidden; }
+  .ulist__media :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease-out); }
+  .ulist__link:hover .ulist__media :global(img) { transform: scale(1.05); }
+  .ulist__body { display: grid; gap: .9rem; align-content: center; padding: clamp(1.5rem, 1rem + 3vw, 4rem) var(--margin); }
+  .ulist__name { font-size: clamp(3rem, 1rem + 7vw, 8.5rem); font-weight: 820; font-stretch: 66%; line-height: .85; text-transform: uppercase; letter-spacing: -.03em; overflow-wrap: anywhere; }
+  .ulist__head { font-size: var(--fs-h3); font-weight: 650; font-stretch: 90%; line-height: 1.1; max-width: 22ch; }
+  .ulist__apps { font-size: .9rem; max-width: 52ch; }
+  .ulist__cta { display: inline-flex; gap: .5rem; align-items: center; font-weight: 650; border-bottom: 1px solid currentColor; justify-self: start; padding-bottom: 2px; }
+  @media (min-width: 1024px) {
+    .ulist__link { grid-template-columns: 1fr 1fr; min-height: 70vh; }
+    .ulist__media { aspect-ratio: auto; height: 100%; }
+    .is-alt .ulist__media { order: 2; }
+  }
+  .ulist__note { margin: 1rem auto 3rem; color: var(--ink-mute); }
+</style>

@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Texture from '../components/Texture.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { type Lang, url } from '../lib/routes';
+import { t, L } from '../lib/i18n';
+import stores from '../data/stores.json';
+import company from '../data/company.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const f = d.fabrication;
+const tent = stores.stores.find((s) => s.id === 'tentlingen')!;
+const tex = ['beton-mineral', 'pigments-poudre', 'toile-lin', 'peinture-liquide', 'carrosserie-metal', 'bois-chene'];
+---
+<Base lang={lang} title={f.title} description={f.description} routeKey="fabrication">
+  <header class="page-head wrap fab-head">
+    <Breadcrumbs lang={lang} items={[{ label: d.nav.fabrication }]} />
+    <h1 class="mega fab-head__t">{f.h1}</h1>
+    <div class="fab-head__row">
+      <p class="lead">{f.lead}</p>
+      <p class="mono fab-head__claim">{L(company.experienceClaim, lang)} · {tent.street}, {tent.zip} {tent.city}</p>
+    </div>
+  </header>
+
+  <section class="fab-video" aria-label={f.videoSlot}>
+    <div class="media-slot fab-video__slot">
+      <Texture name="pigments-poudre" sizes="100vw" />
+      <span class="fab-video__play" aria-hidden="true"><Icon name="play" size={34} /></span>
+      <span class="media-slot__label">{f.videoSlot}</span>
+    </div>
+  </section>
+
+  <section class="section wrap fab-site" aria-labelledby="fab-site">
+    <div class="fab-site__head">
+      <p class="index"><span>01</span><span>Tentlingen</span></p>
+      <h2 class="h2" id="fab-site">{f.siteTitle}</h2>
+    </div>
+    <ol class="fab-site__list">
+      {(L(tent.functions, lang) || []).map((fn, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span>{fn}</li>)}
+    </ol>
+  </section>
+
+  <section class="section section--dark fab-prod" aria-labelledby="fab-prod">
+    <div class="wrap fab-prod__in">
+      <div>
+        <p class="index"><span>02</span><span>{d.nav.fabrication}</span></p>
+        <h2 class="h2" id="fab-prod">{f.productionTitle}</h2>
+        <p class="muted fab-prod__note">{f.productionNote}</p>
+      </div>
+      <ul class="fab-prod__list">
+        {f.production.map((p) => <li>{p}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section fab-steps" aria-labelledby="fab-steps">
+    <div class="wrap">
+      <p class="index"><span>03</span><span>{f.narrative}</span></p>
+      <h2 class="h2" id="fab-steps">{f.narrative}</h2>
+      <p class="notice fab-steps__note">{f.narrativeNote}</p>
+    </div>
+    <ol class="fab-steps__list">
+      {f.steps.map((s, i) => (
+        <li class="fstep" data-reveal>
+          <div class="fstep__media media-slot"><Texture name={tex[i]} sizes="(min-width: 1024px) 50vw, 100vw" /><span class="media-slot__label">{d.common.generatedVisual}</span></div>
+          <div class="fstep__body">
+            <span class="fstep__n">{s.n}</span>
+            <h3 class="h3">{s.t}</h3>
+            <p>{s.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section section--stone">
+    <div class="wrap fab-visit">
+      <h2 class="h2">{f.visit}</h2>
+      <address class="fab-visit__addr">{L(company.name, lang)}<br />{tent.street}<br />{tent.zip} {tent.city}</address>
+      <div class="cluster">
+        <a class="btn btn--red" href={url('store', lang, 'tentlingen')}>{d.stores.seeStore}<Icon name="arrow" class="arrow" /></a>
+        <a class="btn btn--ghost" href={`tel:${tent.phone}`}><Icon name="phone" size={18} />{tent.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .fab-head__t { margin-top: 1.5rem; }
+  .fab-head__row { display: grid; gap: 1rem 3rem; margin-top: 2rem; align-items: end; }
+  @media (min-width: 1024px) { .fab-head__row { grid-template-columns: 1fr auto; } }
+  .fab-head__claim { color: var(--ink-mute); }
+  .fab-video__slot { aspect-ratio: 21 / 9; min-height: 280px; background: var(--carbon); }
+  .fab-video__slot :global(img) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.2) contrast(1.05); }
+  .fab-video__play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 88px; height: 88px; display: grid; place-items: center; background: var(--white); color: var(--carbon); border-radius: 50%; opacity: .92; }
+  .fab-site { display: grid; gap: 2rem var(--gutter); }
+  @media (min-width: 1024px) { .fab-site { grid-template-columns: 5fr 7fr; } }
+  .fab-site__list { list-style: none; margin: 0; padding: 0; counter-reset: x; }
+  .fab-site__list li { display: flex; gap: 1.2rem; align-items: baseline; padding: .9rem 0; border-top: 1px solid var(--carbon); font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.6rem); font-weight: 750; font-stretch: 72%; line-height: 1; }
+  .fab-site__list .mono { color: var(--pigment-deep); min-width: 2rem; }
+  .fab-prod__in { display: grid; gap: 2rem var(--gutter); }
+  @media (min-width: 1024px) { .fab-prod__in { grid-template-columns: 1fr 1fr; align-items: end; } }
+  .fab-prod__note { margin-top: 1.2rem; max-width: 46ch; }
+  .fab-prod__list { list-style: none; margin: 0; padding: 0; }
+  .fab-prod__list li { font-size: clamp(2rem, 1.2rem + 3.6vw, 5rem); font-weight: 820; font-stretch: 64%; line-height: .95; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,.16); padding: .3rem 0; overflow-wrap: anywhere; }
+  .fab-prod__list li:nth-child(2n) { color: transparent; -webkit-text-stroke: 1px var(--mineral); }
+  .fab-steps__note { margin-top: 1.5rem; max-width: 70ch; }
+  .fab-steps__list { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; gap: 2px; }
+  .fstep { display: grid; background: var(--white); }
+  .fstep__media { aspect-ratio: 16 / 9; }
+  .fstep__body { padding: clamp(1.5rem, 1rem + 3vw, 4rem) var(--margin); display: grid; align-content: center; gap: .8rem; }
+  .fstep__body p { max-width: 42ch; color: var(--ink-soft); font-size: var(--fs-lead); line-height: 1.38; }
+  .fstep__n { font-size: clamp(4rem, 2rem + 8vw, 11rem); font-weight: 820; font-stretch: 62%; line-height: .8; color: var(--pigment); }
+  @media (min-width: 1024px) {
+    .fstep { grid-template-columns: 1fr 1fr; min-height: 60vh; }
+    .fstep__media { aspect-ratio: auto; }
+    .fstep:nth-child(2n) .fstep__media { order: 2; }
+  }
+  .fab-visit { display: grid; gap: 1.5rem; }
+  .fab-visit__addr { font-style: normal; font-size: var(--fs-lead); line-height: 1.4; }
+</style>

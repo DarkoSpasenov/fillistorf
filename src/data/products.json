@@ -1,0 +1,698 @@
+{
+  "_doc": "Catalogue. Uniquement des informations publiées sur fillistorf.ch (2026-12-02), reformulées. Aucun prix, stock, rendement, temps de séchage ou certification n'est inventé. 'use' (int/ext) n'est renseigné que lorsqu'il est documenté. 'image' : null tant que la photographie officielle de l'emballage n'est pas importée (voir scripts/import-official-media.mjs et PHOTO-BRIEF.md). 'officialImage' : URL source à importer après accord. 'tds' : fiche technique officielle (aucune n'est publiée en ligne à ce jour).",
+  "products": [
+    {
+      "slug": "fillacryl-1a-interieur",
+      "name": "FILLACRYL 1A INTÉRIEUR",
+      "nameDe": "FILLACRYL 1A INNEN",
+      "maker": "fillistorf",
+      "family": "fillacryl",
+      "universes": [
+        "batiment"
+      ],
+      "surfaces": [
+        "mur-interieur"
+      ],
+      "use": [
+        "int"
+      ],
+      "type": {
+        "fr": "Dispersion intérieure",
+        "de": "Innendispersion"
+      },
+      "summary": {
+        "fr": "Dispersion intérieure lavable à haut pouvoir couvrant, respirante et peu odorante.",
+        "de": "Waschbeständige, gut deckende und atmungsaktive Innendispersion mit geringem Geruch."
+      },
+      "properties": {
+        "fr": [
+          "Lavable",
+          "Haut pouvoir couvrant",
+          "Respirante",
+          "Faible odeur"
+        ],
+        "de": [
+          "Waschbeständig",
+          "Hohe Deckkraft",
+          "Atmungsaktiv",
+          "Geruchsarm"
+        ]
+      },
+      "officialImage": "https://fillistorf.emblematik.website/wp-content/uploads/2022/10/02_i_fillacryl_1a_interieur.jpg",
+      "image": null,
+      "tds": null
+    },
+    {
+      "slug": "fillacryl-satine",
+      "name": "FILLACRYL SATINÉ",
+      "nameDe": "FILLACRYL SATINÉ",
+      "maker": "fillistorf",
+      "family": "fillacryl",
+      "universes": [
+        "batiment"
+      ],
+      "surfaces": [
+        "mur-interieur"
+      ],
+      "use": [
+        "int"
+      ],
+      "type": {
+        "fr": "Dispersion satinée",
+        "de": "Seidenglänzende Dispersion"
+      },
+      "summary": {
+        "fr": "Dispersion satinée lavable, pensée pour les espaces sollicités : cuisines, couloirs, surfaces de vente, hôpitaux.",
+        "de": "Waschbeständige, seidenglänzende Dispersion für stark beanspruchte Räume: Küchen, Korridore, Verkaufsräume, Spitäler."
+      },
+      "properties": {
+        "fr": [
+          "Satinée",
+          "Lavable",
+          "Espaces à fort passage"
+        ],
+        "de": [
+          "Seidenglänzend",
+          "Waschbeständig",
+          "Stark frequentierte Räume"
+        ]
+      },
+      "verify": "Usage extérieur : « également à l'extérieur » (FR) contre « eingeschränkt im Aussenbereich » (DE).",
+      "officialImage": "https://fillistorf.emblematik.website/wp-content/uploads/2022/11/02_ii_fillacryl_satine.jpeg",
+      "image": null,
+      "tds": null
+    },
+    {
+      "slug": "fillacryl-1a-exterieur",
+      "name": "FILLACRYL 1A EXTÉRIEUR",
+      "nameDe": "FILLACRYL 1A AUSSEN",
+      "maker": "fillistorf",
+      "family": "fillacryl",
+      "universes": [
+        "batiment"
+      ],
+      "surfaces": [
+        "facade",
+        "beton"
+      ],
+      "use": [
+        "ext"
+      ],
+      "type": {
+        "fr": "Dispersion extérieure",
+        "de": "Aussendispersion"
+      },
+      "summary": {
+        "fr": "Dispersion extérieure résistante à l'eau et lavable, particulièrement adaptée au béton et à la maçonnerie.",
+        "de": "Wasserfeste, waschbeständige Aussendispersion, besonders für Beton und Mauerwerk."
+      },
+      "properties": {
+        "fr": [
+          "Résistante à l'eau",
+          "Lavable",
+          "Béton et maçonnerie"
+        ],
+        "de": [
+          "Wasserfest",
+          "Waschbeständig",
+          "Beton und Mauerwerk"
+        ]
+      },
+      "officialImage": "https://fillistorf.emblematik.website/wp-content/uploads/2022/11/02_iv_fillacryl_1a_exterieur.jpeg",
+      "image": null,
+      "tds": null
+    },
+    {
+      "slug": "fillacryl-expo",
+      "name": "FILLACRYL EXPO",
+      "nameDe": "FILLACRYL EXPO",
+      "maker": "fillistorf",
+      "family": "fillacryl",
+      "universes": [
+        "batiment"
+      ],
+      "surfaces": [
+        "mur-interieur"
+      ],
+      "use": [],
+      "type": {
+        "fr": "Dispersion industrielle",
+        "de": "Industriedispersion"
+      },
+      "summary": {
+        "fr": "Dispersion de qualité industrielle, reconnue pour son bon pouvoir couvrant et sa blancheur.",
+        "de": "Dispersion in Industriequalität mit guter Deckkraft und hohem Weissgrad."
+      },
+      "properties": {
+        "fr": [
+          "Bon pouvoir couvrant",
+          "Blancheur"
+        ],
+        "de": [
+          "Gute Deckkraft",
+          "Hoher Weissgrad"
+        ]
+      },
+      "officialImage": "https://fillistorf.emblematik.website/wp-content/uploads/2022/11/02_v_fillacryl_expo.jpeg",
+      "image": null,
+      "tds": null
+    },
+    {
+      "slug": "fillacryl-optima",
+      "name": "FILLACRYL OPTIMA",
+      "nameDe": "FILLACRYL OPTIMA",
+      "maker": "fillistorf",
+      "family": "fillacryl",
+      "universes": [
+        "batiment"
+      ],
+      "surfaces": [],
+      "use": [],
+      "type": {
+        "fr": "Dispersion",
+        "de": "Dispersion"
+      },
+      "summary": {
+        "fr": "Référence de la gamme Fillistorf. Désignation et descriptif en cours de validation : renseignez-vous en magasin.",
+        "de": "Produkt aus dem Fillistorf-Sortiment. Bezeichnung und Beschreibung werden derzeit geprüft: Auskunft in der Filiale."
+      },
+      "properties": {
+        "fr": [],
+        "de": []
+      },
+      "verify": "Le titre indique FILLACRYL OPTIMA, le texte FILLAQUA OPTIMA (FR et DE). Désignation exacte à confirmer.",
+      "officialImage": "https://fillistorf.emblematik.website/wp-content/uploads/2022/11/02_vi_fillacryl_optima.jpeg",
+      "image": null,
+      "tds": null
+    },
+    {
+      "slug": "fillacryl-blanc-romandie",
+      "name": "FILLACRYL BLANC ROMANDIE",
+      "nameDe": "FILLACRYL BLANC ROMANDIE",
+      "maker": "fillistorf",
+      "family": "fillacryl",
+      "universes": [
+        "batiment"
+      ],
+      "surfaces": [
+        "mur-interieur"
+      ],
+      "use": [
+        "int"
+      ],
+      "type": {
+        "fr": "Dispersion intérieure",
+        "de": "Innendispersion"
+      },
+      "summary": {
+        "fr": "Dispersion intérieure économique pour les grandes surfaces murales.",
+        "de": "Wirtschaftliche Innendispersion."
+      },
+      "properties": {
+        "fr": [
+          "Économique",
+          "Intérieur"
+        ],
+        "de": [
+          "Wirtschaftlich",
+          "Innen"
+        ]
+      },
+      "verify": "Le texte source parle de « FILLACRYL intérieur Romandie ».",
+      "officialImage": "https://fillistorf.emblematik.website/wp-content/uploads/2022/11/02_vii_fillacryl_blanc_romandie.jpeg",
+      "image": null,
+      "tds": null
+    },
+    {
+      "slug": "fillsport-gold",
+      "name": "FILLSPORT GOLD",
+      "nameDe": "FILLSPORT GOLD",
+      "maker": "fillistorf",
+      "family": "fillsport",
+      "universes": [
+        "sport"
+      ],
+      "surfaces": [
+        "terrain"
+      ],
+      "use": [
+        "ext"
+      ],
+      "type": {
+        "fr": "Peinture de marquage",
+        "de": "Markierfarbe"
+      },
+      "summary": {
+        "fr": "Peinture de marquage pour terrains de sport, diluable à l'eau, à liant d'huile végétale. S'utilise diluée ou concentrée.",
+        "de": "Wasserverdünnbare Markierfarbe für Sportplätze mit pflanzlichem Ölbindemittel. Verdünnt oder konzentriert einsetzbar."
+      },
+      "properties": {
+        "fr": [
+          "Diluable à l'eau",
+          "Liant d'huile végétale",
+          "Diluée ou concentrée"
+        ],
+        "de": [
+          "Wasserverdünnbar",
+          "Pflanzliches Ölbindemittel",
+          "Verdünnt oder konzentriert"
+        ]
+      },
+      "officialImage": "https://fillistorf.emblematik.website/wp-content/uploads/2022/11/02_xi_fillsport_gold.jpeg",
+      "image": null,
+      "tds": null
+    },
+    {
+      "slug": "fillsport-classic",
+      "name": "FILLSPORT CLASSIC",
+      "nameDe": "FILLSPORT CLASSIC",
+      "maker": "fillistorf",
+      "family": "fillsport",
+      "universes": [
+        "sport"
+      ],
+      "surfaces": [
+        "terrain"
+      ],
+      "use": [
+        "ext"
+      ],
+      "type": {
+        "fr": "Peinture de marquage",
+        "de": "Markierfarbe"
+      },
+      "summary": {
+        "fr": "Peinture de marquage diluable à l'eau pour terrains de sport, disponible en plusieurs couleurs.",
+        "de": "Wasserverdünnbare Markierfarbe für Sportplätze, in mehreren Farben erhältlich."
+      },
+      "properties": {
+        "fr": [
+          "Diluable à l'eau",
+          "Blanc, bleu, rouge, jaune, noir"
+        ],
+        "de": [
+          "Wasserverdünnbar",
+          "Weiss, Blau, Rot, Gelb, Schwarz, Grün"
+        ]
+      },
+      "colors": [
+        "#FFFFFF",
+        "#173E98",
+        "#D0141F",
+        "#EABF38",
+        "#171717"
+      ],
+      "verify": "Dilution 1:2 à 1:4 (FR) contre 1:1 bis 1:4 (DE) ; couleur verte mentionnée uniquement en DE. Valeurs non affichées tant que non confirmées.",
+      "officialImage": "https://fillistorf.emblematik.website/wp-content/uploads/2022/11/02_xii_fillsport_classic_1.jpeg",
+      "image": null,
+      "tds": null
+    },
+    {
+      "slug": "fillsport-line-v-08",
+      "name": "FILLSPORT LINE V-08",
+      "nameDe": "FILLSPORT LINE V-08",
+      "maker": "fillistorf",
+      "family": "fillsport",
+      "universes": [
+        "sport"
+      ],
+      "surfaces": [
+        "terrain"
+      ],
+      "use": [
+        "ext"
+      ],
+      "type": {
+        "fr": "Peinture de marquage concentrée",
+        "de": "Konzentrierte Markierfarbe"
+      },
+      "summary": {
+        "fr": "Peinture de marquage concentrée, diluable à l'eau.",
+        "de": "Konzentrierte, wasserverdünnbare Markierfarbe."
+      },
+      "properties": {
+        "fr": [
+          "Concentrée",
+          "Diluable à l'eau"
+        ],
+        "de": [
+          "Konzentriert",
+          "Wasserverdünnbar"
+        ]
+      },
+      "verify": "Consommation « env. 3 litres par terrain » : formulation différente FR/DE, non affichée tant que non confirmée.",
+      "officialImage": "https://fillistorf.emblematik.website/wp-content/uploads/2022/11/02_xiii_fillsport_line_v-08.jpeg",
+      "image": null,
+      "tds": null
+    },
+    {
+      "slug": "filltop-aqua",
+      "name": "FILLTOP AQUA",
+      "nameDe": "FILLTOP AQUA",
+      "maker": "fillistorf",
+      "family": "filltop",
+      "universes": [
+        "batiment"
+      ],
+      "surfaces": [
+        "support-poreux",
+        "mur-interieur",
+        "facade"
+      ],
+      "use": [
+        "int",
+        "ext"
+      ],
+      "type": {
+        "fr": "Fond",
+        "de": "Grundierung"
+      },
+      "summary": {
+        "fr": "Fond prêt à l'emploi pour supports très absorbants, à l'intérieur comme à l'extérieur.",
+        "de": "Gebrauchsfertige Grundierung für stark saugende Untergründe, innen und aussen."
+      },
+      "properties": {
+        "fr": [
+          "Prêt à l'emploi",
+          "Supports très poreux"
+        ],
+        "de": [
+          "Gebrauchsfertig",
+          "Stark saugende Untergründe"
+        ]
+      },
+      "officialImage": "https://fillistorf.emblematik.website/wp-content/uploads/2022/11/02_viii_filltop_aqua_1.jpeg",
+      "image": null,
+      "tds": null
+    },
+    {
+      "slug": "fillplex",
+      "name": "FILLPLEX",
+      "nameDe": "FILLPLEX",
+      "maker": "fillistorf",
+      "family": "fillplex",
+      "universes": [
+        "batiment"
+      ],
+      "surfaces": [
+        "crepi"
+      ],
+      "use": [],
+      "type": {
+        "fr": "Fond pour crépis",
+        "de": "Grund für Kunstharzputze"
+      },
+      "summary": {
+        "fr": "Fond à base de dispersion destiné aux crépis synthétiques.",
+        "de": "Dispersionsbasierter Grund für Kunstharzputze."
+      },
+      "properties": {
+        "fr": [
+          "Base dispersion",
+          "Sous crépis synthétiques"
+        ],
+        "de": [
+          "Dispersionsbasis",
+          "Unter Kunstharzputzen"
+        ]
+      },
+      "verify": "Coquille « FILLFPLEX » dans le texte source.",
+      "officialImage": "https://fillistorf.emblematik.website/wp-content/uploads/2022/11/02_xvii_fillplex_0.jpeg",
+      "image": null,
+      "tds": null
+    },
+    {
+      "slug": "fillplast",
+      "name": "FILLPLAST",
+      "nameDe": "FILLPLAST",
+      "maker": "fillistorf",
+      "family": "fillplast",
+      "universes": [
+        "batiment"
+      ],
+      "surfaces": [
+        "facade",
+        "crepi"
+      ],
+      "use": [
+        "ext"
+      ],
+      "type": {
+        "fr": "Crépi à gicler fibré",
+        "de": "Spritzputz"
+      },
+      "summary": {
+        "fr": "Crépi blanc fibré à appliquer au pistolet, pour l'extérieur.",
+        "de": "Weisser, faserverstärkter Spritzputz für aussen."
+      },
+      "properties": {
+        "fr": [
+          "Fibré",
+          "Application au pistolet",
+          "Blanc"
+        ],
+        "de": [
+          "Faserverstärkt",
+          "Spritzapplikation",
+          "Weiss"
+        ]
+      },
+      "verify": "Désignation DE « Rauhfaserputz / Spritzputz » à harmoniser.",
+      "officialImage": "https://fillistorf.emblematik.website/wp-content/uploads/2022/11/02_xvi_fillplast.jpeg",
+      "image": null,
+      "tds": null
+    },
+    {
+      "slug": "filldecor",
+      "name": "FILLDECOR",
+      "nameDe": "FILLDECOR",
+      "maker": "fillistorf",
+      "family": "filldecor",
+      "universes": [
+        "batiment"
+      ],
+      "surfaces": [
+        "mur-interieur"
+      ],
+      "use": [
+        "int"
+      ],
+      "type": {
+        "fr": "Dispersion intérieure teintable",
+        "de": "Abtönbare Innendispersion"
+      },
+      "summary": {
+        "fr": "Dispersion intérieure de qualité 1A, teintable selon votre couleur.",
+        "de": "Abtönbare Innendispersion in 1A-Qualität."
+      },
+      "properties": {
+        "fr": [
+          "Teintable",
+          "Qualité 1A",
+          "Intérieur"
+        ],
+        "de": [
+          "Abtönbar",
+          "1A-Qualität",
+          "Innen"
+        ]
+      },
+      "officialImage": "https://fillistorf.emblematik.website/wp-content/uploads/2022/11/02_xiv_filldecor.jpeg",
+      "image": null,
+      "tds": null
+    },
+    {
+      "slug": "fillcolor",
+      "name": "FILLCOLOR",
+      "nameDe": "FILLCOLOR",
+      "maker": "fillistorf",
+      "family": "fillcolor",
+      "universes": [
+        "batiment"
+      ],
+      "surfaces": [
+        "facade"
+      ],
+      "use": [
+        "ext"
+      ],
+      "type": {
+        "fr": "Dispersion extérieure teintable",
+        "de": "Abtönbare Aussendispersion"
+      },
+      "summary": {
+        "fr": "Dispersion extérieure de qualité 1A, teintable selon votre couleur.",
+        "de": "Abtönbare Aussendispersion in 1A-Qualität."
+      },
+      "properties": {
+        "fr": [
+          "Teintable",
+          "Qualité 1A",
+          "Extérieur"
+        ],
+        "de": [
+          "Abtönbar",
+          "1A-Qualität",
+          "Aussen"
+        ]
+      },
+      "officialImage": "https://fillistorf.emblematik.website/wp-content/uploads/2022/11/02_xv_fillcolor.jpeg",
+      "image": null,
+      "tds": null
+    },
+    {
+      "slug": "fillaqua-unimat",
+      "name": "FILLAQUA UNIMAT",
+      "nameDe": "FILLAQUA UNIMAT",
+      "maker": "fillistorf",
+      "family": "fillaqua",
+      "universes": [
+        "batiment"
+      ],
+      "surfaces": [
+        "mur-interieur"
+      ],
+      "use": [
+        "int"
+      ],
+      "flagship": true,
+      "type": {
+        "fr": "Peinture mate isolante",
+        "de": "Isolierende Mattfarbe"
+      },
+      "summary": {
+        "fr": "Peinture intérieure mate à l'eau, aux propriétés isolantes. Présentée par Fillistorf comme l'un de ses produits phares.",
+        "de": "Matte, wasserbasierte Innenfarbe mit isolierenden Eigenschaften. Von Fillistorf als eines der Hauptprodukte bezeichnet."
+      },
+      "properties": {
+        "fr": [
+          "Mate",
+          "À l'eau",
+          "Isolante"
+        ],
+        "de": [
+          "Matt",
+          "Wasserbasiert",
+          "Isolierend"
+        ]
+      },
+      "officialImage": "https://fillistorf.emblematik.website/wp-content/uploads/2022/11/02_ix_fillaqua_unimat.jpg",
+      "image": null,
+      "tds": null
+    },
+    {
+      "slug": "fillaqua-uniprimer",
+      "name": "FILLAQUA UNIPRIMER",
+      "nameDe": "FILLAQUA UNIPRIMER",
+      "maker": "fillistorf",
+      "family": "fillaqua",
+      "universes": [
+        "batiment"
+      ],
+      "surfaces": [
+        "mur-interieur",
+        "facade"
+      ],
+      "use": [
+        "int",
+        "ext"
+      ],
+      "type": {
+        "fr": "Primaire isolant",
+        "de": "Isoliergrund"
+      },
+      "summary": {
+        "fr": "Primaire isolant diluable à l'eau, pour l'intérieur et l'extérieur. Bloque les taches de nicotine, de suie et d'eau.",
+        "de": "Wasserverdünnbarer Isoliergrund für innen und aussen. Sperrt Nikotin-, Russ- und Wasserflecken."
+      },
+      "properties": {
+        "fr": [
+          "Diluable à l'eau",
+          "Isolant",
+          "Nicotine, suie, eau"
+        ],
+        "de": [
+          "Wasserverdünnbar",
+          "Isolierend",
+          "Nikotin, Russ, Wasser"
+        ]
+      },
+      "officialImage": "https://fillistorf.emblematik.website/wp-content/uploads/2022/11/02_x_fillaqua_uniprimer.jpeg",
+      "image": null,
+      "tds": null
+    },
+    {
+      "slug": "mipa-2k-hs-vernis-cc9",
+      "name": "Mipa 2K-HS-Vernis CC9",
+      "nameDe": "Mipa 2K-HS-Klarlack CC9",
+      "maker": "mipa",
+      "family": "mipa",
+      "universes": [
+        "carrosserie"
+      ],
+      "surfaces": [
+        "carrosserie"
+      ],
+      "use": [],
+      "type": {
+        "fr": "Vernis acrylique 2K HS",
+        "de": "2K-HS-Acryl-Klarlack"
+      },
+      "summary": {
+        "fr": "Vernis acrylique bicomposant haut extrait sec de la gamme Mipa, présenté par Fillistorf dans ses actualités.",
+        "de": "Zweikomponenten-Acryl-Klarlack mit hohem Festkörper aus dem Mipa-Sortiment, von Fillistorf in den News vorgestellt."
+      },
+      "properties": {
+        "fr": [
+          "2K",
+          "HS"
+        ],
+        "de": [
+          "2K",
+          "HS"
+        ]
+      },
+      "verify": "Article source non consultable lors de la collecte : descriptif à compléter.",
+      "officialImage": null,
+      "image": null,
+      "tds": null
+    },
+    {
+      "slug": "rosner-naturexpert-monoprotect",
+      "name": "Rosner NaturExpert Monoprotect",
+      "nameDe": "Rosner NaturExpert Monoprotect",
+      "maker": "rosner",
+      "family": "rosner",
+      "universes": [
+        "bois"
+      ],
+      "surfaces": [
+        "bois"
+      ],
+      "use": [],
+      "type": {
+        "fr": "Huile-cire dure",
+        "de": "Hartwachsöl"
+      },
+      "summary": {
+        "fr": "Huile-cire dure appliquée en une seule couche, pour meubles, escaliers, parquets, plans de travail, cuisines et salles de bain. Plusieurs teintes, miscibles entre elles ; résistance renforçable par l'ajout d'un durcisseur.",
+        "de": "Hartwachsöl für den Einschichtauftrag, für Möbel, Treppen, Holzböden, Arbeitsplatten, Küchen und Bäder. Mehrere, untereinander mischbare Farbtöne; Beständigkeit durch Härterzugabe erhöhbar."
+      },
+      "properties": {
+        "fr": [
+          "Une couche",
+          "Teintes miscibles",
+          "Durcisseur optionnel"
+        ],
+        "de": [
+          "Einschichtig",
+          "Mischbare Farbtöne",
+          "Härter optional"
+        ]
+      },
+      "officialImage": null,
+      "image": null,
+      "tds": null
+    }
+  ]
+}

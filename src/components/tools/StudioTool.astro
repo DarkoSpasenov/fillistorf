@@ -1,0 +1,76 @@
+---
+/**
+ * Atelier de pigments (Beaux-arts) : peinture au doigt / à la souris sur une toile de lin.
+ * Le pinceau « charge » la couleur déjà présente sur la toile : les pigments se mélangent
+ * comme sur une palette. Tout se passe localement dans le navigateur.
+ */
+import { type Lang } from '../../lib/routes';
+import { t } from '../../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const pig = ['#D10F1E', '#EABF38', '#173E98', '#F4F1EA', '#171717', '#2F6B3A', '#D9601F'];
+---
+<div class="tool studio on-dark" data-studio>
+  <div class="tool__stage studio__stage">
+    <canvas data-studio-canvas role="img" aria-label={`${d.tools.studio.title}. ${d.tools.studio.text}`}></canvas>
+  </div>
+  <div class="tool__panel">
+    <p>{d.tools.studio.text}</p>
+    <fieldset class="studio__pig">
+      <legend class="tool__label">{d.tools.studio.brush}</legend>
+      <div class="studio__row">
+        {pig.map((c, i) => <button type="button" class="studio__p" style={`--c:${c}`} data-pig={c} aria-pressed={i === 0 ? 'true' : 'false'}><span class="sr-only">{c}</span></button>)}
+      </div>
+    </fieldset>
+    <button type="button" class="btn btn--sm btn--light" data-studio-clear>{d.tools.studio.clear}</button>
+  </div>
+</div>
+<style>
+  .studio__stage { aspect-ratio: 4 / 3; background: #E8E1D2 url('/media/matieres/toile-lin-600.webp') center / cover; cursor: crosshair; }
+  .studio__stage canvas { touch-action: none; }
+  .studio__pig { border: 0; padding: 0; margin: 0; }
+  .studio__row { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .studio__p { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--c); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), 0 4px 10px rgba(0,0,0,.3); position: relative; }
+  .studio__p[aria-pressed='true']::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid #fff; }
+</style>
+<script>
+  import { hexToRgb } from '../../scripts/surfaces';
+  document.querySelectorAll<HTMLElement>('[data-studio]').forEach((root) => {
+    const cv = root.querySelector<HTMLCanvasElement>('[data-studio-canvas]')!;
+    const x = cv.getContext('2d', { willReadFrequently: true })!;
+    let brush = hexToRgb('#D10F1E'); let load = 1; let down = false; let last: [number, number] | null = null;
+    const size = () => { const r = cv.getBoundingClientRect(); const dpr = Math.min(devicePixelRatio || 1, 2); const img = cv.width ? x.getImageData(0, 0, cv.width, cv.height) : null; cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); if (img) x.putImageData(img, 0, 0); };
+    size(); new ResizeObserver(size).observe(cv);
+    const R = () => Math.max(10, cv.width * .022);
+    const stamp = (px: number, py: number) => {
+      const r = R();
+      // prélèvement de la couleur présente sous le pinceau (mélange humide)
+      const s = x.getImageData(Math.max(0, px - 2), Math.max(0, py - 2), 4, 4).data;
+      let a = 0, sr = 0, sg = 0, sb = 0; for (let i = 0; i < s.length; i += 4) { if (s[i + 3] > 20) { a++; sr += s[i]; sg += s[i + 1]; sb += s[i + 2]; } }
+      if (a) { const k = .12 * (1 - load * .5); brush = [brush[0] * (1 - k) + sr / a * k, brush[1] * (1 - k) + sg / a * k, brush[2] * (1 - k) + sb / a * k]; }
+      load = Math.max(.15, load * .996);
+      const g = x.createRadialGradient(px, py, 0, px, py, r);
+      const c = `${brush.map(Math.round).join(',')}`;
+      g.addColorStop(0, `rgba(${c},${.55 * load + .2})`); g.addColorStop(.7, `rgba(${c},${.35 * load + .1})`); g.addColorStop(1, `rgba(${c},0)`);
+      x.fillStyle = g; x.beginPath(); x.arc(px, py, r, 0, Math.PI * 2); x.fill();
+      // poils du pinceau : stries plus sombres
+      x.globalAlpha = .08; x.fillStyle = 'rgb(0,0,0)'; for (let i = 0; i < 3; i++) { x.fillRect(px - r * .8 + Math.random() * r * 1.6, py - 1, 1.2, 2); } x.globalAlpha = 1;
+    };
+    const pos = (e: PointerEvent): [number, number] => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+    cv.addEventListener('pointerdown', (e) => { down = true; cv.setPointerCapture(e.pointerId); last = pos(e); stamp(...last); });
+    cv.addEventListener('pointermove', (e) => {
+      if (!down || !last) return; const p = pos(e); const dist = Math.hypot(p[0] - last[0], p[1] - last[1]); const step = R() * .25;
+      for (let i = step; i <= dist; i += step) stamp(last[0] + (p[0] - last[0]) * i / dist, last[1] + (p[1] - last[1]) * i / dist);
+      if (dist >= step) last = p;
+    });
+    const up = () => { down = false; last = null; };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    root.querySelectorAll<HTMLButtonElement>('[data-pig]').forEach((b) => b.addEventListener('click', () => {
+      root.querySelectorAll('[data-pig]').forEach((q) => q.setAttribute('aria-pressed', String(q === b))); brush = hexToRgb(b.dataset.pig!); load = 1;
+    }));
+    root.querySelector('[data-studio-clear]')?.addEventListener('click', () => x.clearRect(0, 0, cv.width, cv.height));
+    // composition de départ : trois touches de pigments
+    requestAnimationFrame(() => { const w = cv.width, h = cv.height; [['#D10F1E', .25, .4], ['#EABF38', .45, .55], ['#173E98', .66, .42]].forEach(([c, fx, fy]) => { brush = hexToRgb(c as string); load = 1; for (let i = 0; i < 40; i++) stamp(w * (fx as number) + Math.sin(i / 5) * w * .05 + i * w * .003, h * (fy as number) + Math.cos(i / 7) * h * .06); }); brush = hexToRgb('#D10F1E'); load = 1; });
+  });
+</script>

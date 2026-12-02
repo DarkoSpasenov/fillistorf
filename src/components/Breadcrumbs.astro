@@ -1,0 +1,17 @@
+---
+import type { Lang } from '../lib/routes';
+import { url } from '../lib/routes';
+import { t } from '../lib/i18n';
+interface Props { lang: Lang; items: { label: string; href?: string }[]; class?: string }
+const { lang, items, class: cls = '' } = Astro.props;
+const d = t(lang);
+const all = [{ label: d.nav.home, href: url('home', lang) }, ...items];
+const site = Astro.site!.toString().replace(/\/$/, '');
+const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: all.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.label, ...(it.href ? { item: site + it.href } : {}) })) };
+---
+<nav aria-label={d.common.breadcrumb} class={cls}>
+  <ol class="crumbs">
+    {all.map((it, i) => <li>{it.href && i < all.length - 1 ? <a href={it.href}>{it.label}</a> : <span aria-current="page">{it.label}</span>}</li>)}
+  </ol>
+</nav>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />

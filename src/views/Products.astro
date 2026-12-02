@@ -1,0 +1,205 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { type Lang, url } from '../lib/routes';
+import { t, L } from '../lib/i18n';
+import products from '../data/products.json';
+import brands from '../data/brands.json';
+import universes from '../data/universes.json';
+import stores from '../data/stores.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const p = d.products;
+const surf = d.surfaces as Record<string, string>;
+const brandMap = brands.brands as Record<string, { name: string; own?: boolean; url?: string; note?: { fr: string; de: string } }>;
+const uName = (id: string) => { const u = universes.universes.find((x) => x.id === id); return u ? L(u.shortName ?? u.name, lang)! : id; };
+const uColor = (id: string) => universes.universes.find((x) => x.id === id)?.color ?? '#D4CFC4';
+const list = products.products;
+const usedUniverses = universes.universes.filter((u) => list.some((x) => x.universes.includes(u.id)));
+const makers = [...new Set(list.map((x) => x.maker))];
+const usedSurfaces = [...new Set(list.flatMap((x) => x.surfaces))];
+const useLabel: Record<string, string> = { int: d.common.interior, ext: d.common.exterior };
+const brandStores = (id: string) => stores.stores.filter((s) => (s.brands as string[]).includes(id)).map((s) => s.name);
+---
+<Base lang={lang} title={p.title} description={p.description} routeKey="products">
+  <header class="page-head wrap">
+    <Breadcrumbs lang={lang} items={[{ label: d.nav.products }]} />
+    <h1 class="h1">{p.h1}</h1>
+    <p class="lead">{p.lead}</p>
+  </header>
+
+  <section class="cat wrap" data-cat>
+    <div class="cat__bar">
+      <label class="cat__search">
+        <Icon name="search" size={22} />
+        <span class="sr-only">{p.search}</span>
+        <input type="search" class="input" placeholder={p.search} data-cat-q autocomplete="off" />
+      </label>
+      <p class="mono cat__count" aria-live="polite"><span data-cat-n>{list.length}</span> {p.results}</p>
+    </div>
+    <div class="cat__filters" data-cat-filters>
+      <fieldset class="cat__f"><legend class="mono">{p.fUniverse}</legend>
+        <div class="cat__chips">
+          <button type="button" class="chip" data-f="u" data-v="" aria-pressed="true">{p.all}</button>
+          {usedUniverses.map((u) => <button type="button" class="chip" data-f="u" data-v={u.id} aria-pressed="false">{L(u.shortName ?? u.name, lang)}</button>)}
+        </div>
+      </fieldset>
+      <fieldset class="cat__f"><legend class="mono">{p.fBrand}</legend>
+        <div class="cat__chips">
+          <button type="button" class="chip" data-f="m" data-v="" aria-pressed="true">{p.all}</button>
+          {makers.map((m) => <button type="button" class="chip" data-f="m" data-v={m} aria-pressed="false">{brandMap[m]?.name ?? m}</button>)}
+        </div>
+      </fieldset>
+      <fieldset class="cat__f"><legend class="mono">{p.fSurface}</legend>
+        <div class="cat__chips">
+          <button type="button" class="chip" data-f="s" data-v="" aria-pressed="true">{p.all}</button>
+          {usedSurfaces.map((s) => <button type="button" class="chip" data-f="s" data-v={s} aria-pressed="false">{surf[s] ?? s}</button>)}
+        </div>
+      </fieldset>
+      <fieldset class="cat__f"><legend class="mono">{p.fUse}</legend>
+        <div class="cat__chips">
+          <button type="button" class="chip" data-f="i" data-v="" aria-pressed="true">{p.all}</button>
+          <button type="button" class="chip" data-f="i" data-v="int" aria-pressed="false">{d.common.interior}</button>
+          <button type="button" class="chip" data-f="i" data-v="ext" aria-pressed="false">{d.common.exterior}</button>
+        </div>
+      </fieldset>
+      <button type="button" class="btn btn--sm btn--ghost cat__reset" data-cat-reset>{p.reset}</button>
+    </div>
+
+    <ol class="plist" data-cat-list>
+      {list.map((x, i) => {
+        const name = lang === 'fr' ? x.name : x.nameDe;
+        return (
+          <li class="prow" data-u={x.universes.join(' ')} data-m={x.maker} data-s={x.surfaces.join(' ')} data-i={x.use.join(' ')} data-text={`${x.name} ${x.nameDe} ${L(x.type, lang)} ${L(x.summary, lang)} ${(L(x.properties, lang) || []).join(' ')} ${x.surfaces.map((s) => surf[s]).join(' ')} ${brandMap[x.maker]?.name}`.toLowerCase()} style={`--uc:${uColor(x.universes[0])}`}>
+            <span class="prow__n mono">{String(i + 1).padStart(2, '0')}</span>
+            <div class="prow__main">
+              <p class="prow__meta mono">{L(x.type, lang)} · {x.maker === 'fillistorf' ? d.common.madeBy : `${d.common.distributed} — ${brandMap[x.maker]?.name}`}</p>
+              <h2 class="prow__name"><a href={url('product', lang, x.slug)}>{name}</a></h2>
+              <p class="prow__sum">{L(x.summary, lang)}</p>
+              <ul class="prow__tags">
+                {x.universes.map((u) => <li><span class="prow__dot" style={`--c:${uColor(u)}`}></span>{uName(u)}</li>)}
+                {x.surfaces.map((s) => <li>{surf[s]}</li>)}
+                {x.use.map((u) => <li>{useLabel[u]}</li>)}
+              </ul>
+            </div>
+            <div class="prow__act">
+              {x.colors && <span class="prow__colors" aria-hidden="true">{x.colors.map((c) => <span style={`--c:${c}`}></span>)}</span>}
+              <a class="btn btn--sm" href={url('product', lang, x.slug)}>{d.common.seeProduct}<Icon name="arrow" class="arrow" size={16} /></a>
+              <button type="button" class="btn btn--sm btn--ghost" data-select-toggle data-type="product" data-id={x.slug} data-label={name} data-on={d.common.inSelection} data-off={d.common.addSelection} aria-pressed="false"><Icon name="plus" size={16} /><span data-label>{d.common.addSelection}</span></button>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+    <p class="cat__none notice" data-cat-none hidden>{p.none}</p>
+  </section>
+
+  <section class="section section--stone brands" id="marques" aria-labelledby="brands-h">
+    <div class="wrap">
+      <p class="index"><span>B</span><span>{d.common.brands}</span></p>
+      <h2 class="h2" id="brands-h">{p.brandsH}</h2>
+      <p class="lead muted">{p.brandsLead}</p>
+      <div class="brands__grid">
+        {brands.sectors.map((s, i) => (
+          <section class="brands__sector" aria-labelledby={`bs-${s.id}`}>
+            <h3 class="brands__h mono" id={`bs-${s.id}`}>{String(i + 1).padStart(2, '0')} — {L(s.label, lang)}</h3>
+            <ul>
+              {s.brands.map((b) => {
+                const br = brandMap[b]; const st = brandStores(b);
+                return (
+                  <li class={`brands__b ${br?.own ? 'is-own' : ''}`}>
+                    <span class="brands__name">{br?.name ?? b}</span>
+                    {br?.own && <span class="mono brands__own">{p.own}</span>}
+                    {br?.note && <span class="brands__note">{L(br.note, lang)}</span>}
+                    {st.length > 0 && <span class="brands__stores mono">{p.brandStores} : {st.join(', ')}</span>}
+                    {br?.url && <a class="brands__link" href={br.url} rel="noopener noreferrer" target="_blank">{br.url.replace('https://', '')}<span class="sr-only"> {d.common.external}</span><Icon name="external" size={14} /></a>}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cat { padding-bottom: var(--section); }
+  .cat__bar { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--carbon); padding-bottom: 1rem; }
+  .cat__search { flex: 1 1 320px; display: flex; align-items: center; gap: .8rem; max-width: 720px; }
+  .cat__search .input { font-size: clamp(1.2rem, 1rem + 1vw, 1.8rem); border: 0; background: transparent; padding-inline: 0; font-weight: 600; min-width: 0; }
+  .cat__search .input:focus-visible { outline-offset: 4px; }
+  .cat__filters { display: grid; gap: 1rem 2rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+  @media (min-width: 1024px) { .cat__filters { display: flex; flex-wrap: wrap; align-items: end; } .cat__f { max-width: 100%; } }
+  .cat__f { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .cat__f legend { margin-bottom: .5rem; color: var(--ink-mute); }
+  .cat__chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .cat__reset { justify-self: start; }
+  .plist { list-style: none; margin: 0; padding: 0; }
+  .prow { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: .5rem 1rem; padding: 1.6rem 0; border-bottom: 1px solid var(--line); position: relative; }
+  .prow::before { content: ''; position: absolute; left: 0; top: -1px; height: 3px; width: 0; background: var(--uc); transition: width var(--t-med) var(--ease-out); }
+  .prow:hover::before, .prow:focus-within::before { width: 100%; }
+  .prow__n { color: var(--ink-mute); padding-top: .35rem; }
+  .prow__meta { color: var(--ink-mute); margin: 0 0 .35rem; }
+  .prow__name { font-size: clamp(1.6rem, 1.1rem + 2.2vw, 3.2rem); font-weight: 800; font-stretch: 70%; line-height: .95; letter-spacing: -.015em; margin: 0; overflow-wrap: anywhere; }
+  .prow__name a { text-decoration: none; }
+  .prow__name a:hover { color: var(--pigment); }
+  .prow__sum { max-width: 62ch; margin: .6rem 0 .8rem; color: var(--ink-soft); }
+  .prow__tags { display: flex; flex-wrap: wrap; gap: .3rem 1rem; list-style: none; padding: 0; margin: 0; font-size: .85rem; }
+  .prow__tags li { display: inline-flex; gap: .4rem; align-items: center; }
+  .prow__dot { width: .7rem; height: .7rem; background: var(--c); }
+  .prow__act { grid-column: 2; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .prow__colors { display: inline-flex; gap: 2px; margin-right: .5rem; }
+  .prow__colors span { width: 18px; height: 18px; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
+  @media (min-width: 1024px) {
+    .prow { grid-template-columns: 4rem minmax(0, 1fr) auto; align-items: start; }
+    .prow__act { grid-column: 3; flex-direction: column; align-items: stretch; min-width: 220px; }
+    .prow__colors { margin: 0 0 .3rem; }
+  }
+  .cat__none { margin-top: 2rem; }
+  .brands__grid { display: grid; gap: 2.5rem var(--gutter); margin-top: 3rem; }
+  @media (min-width: 768px) { .brands__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1200px) { .brands__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .brands__h { border-top: 2px solid var(--carbon); padding-top: .7rem; margin: 0 0 .6rem; }
+  .brands__sector ul { list-style: none; margin: 0; padding: 0; }
+  .brands__b { display: grid; gap: .15rem; padding: .55rem 0; border-bottom: 1px solid var(--line-strong, rgba(0,0,0,.14)); }
+  .brands__name { font-size: 1.35rem; font-weight: 750; font-stretch: 75%; line-height: 1.05; }
+  .is-own .brands__name { color: var(--pigment-deep); }
+  .brands__own, .brands__stores { color: var(--ink-soft); }
+  .brands__note { font-size: .85rem; color: var(--ink-soft); }
+  .brands__link { font-size: .82rem; display: inline-flex; gap: .3rem; align-items: center; }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-cat]');
+  if (root) {
+    const qi = root.querySelector<HTMLInputElement>('[data-cat-q]')!;
+    const rows = [...root.querySelectorAll<HTMLElement>('.prow')];
+    const n = root.querySelector('[data-cat-n]')!, none = root.querySelector<HTMLElement>('[data-cat-none]')!;
+    const f: Record<string, string> = { u: '', m: '', s: '', i: '' };
+    const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const params = new URLSearchParams(location.search);
+    const apply = (push = true) => {
+      const words = norm(qi.value).split(/\s+/).filter(Boolean); let c = 0;
+      for (const r of rows) {
+        const ok = (!f.u || r.dataset.u!.split(' ').includes(f.u)) && (!f.m || r.dataset.m === f.m) && (!f.s || r.dataset.s!.split(' ').includes(f.s)) && (!f.i || r.dataset.i!.split(' ').includes(f.i))
+          && words.every((w) => norm(r.dataset.text!).includes(w));
+        r.hidden = !ok; if (ok) c++;
+      }
+      n.textContent = String(c); none.hidden = c > 0;
+      root.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.setAttribute('aria-pressed', String(f[b.dataset.f!] === b.dataset.v)));
+      if (push) {
+        const p = new URLSearchParams(); if (qi.value) p.set('q', qi.value); for (const k in f) if (f[k]) p.set(k, f[k]);
+        history.replaceState(null, '', `${location.pathname}${p.toString() ? '?' + p : ''}${location.hash}`);
+      }
+    };
+    root.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.addEventListener('click', () => { f[b.dataset.f!] = b.dataset.v!; apply(); }));
+    qi.addEventListener('input', () => apply());
+    root.querySelector('[data-cat-reset]')!.addEventListener('click', () => { qi.value = ''; for (const k in f) f[k] = ''; apply(); });
+    qi.value = params.get('q') || ''; for (const k in f) f[k] = params.get(k) || '';
+    apply(false);
+  }
+</script>

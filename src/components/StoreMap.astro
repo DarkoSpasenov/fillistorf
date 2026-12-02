@@ -1,0 +1,69 @@
+---
+/**
+ * Carte schématique des implantations — SVG généré à partir des coordonnées de stores.json.
+ * Aucune tuile, aucun service de cartographie tiers, aucun cookie. Les itinéraires s'ouvrent
+ * dans le service choisi par le visiteur via l'adresse postale.
+ */
+import { type Lang, url } from '../lib/routes';
+import { t, L } from '../lib/i18n';
+import stores from '../data/stores.json';
+interface Props { lang: Lang; dark?: boolean }
+const { lang, dark = false } = Astro.props;
+const d = t(lang);
+const W = 1000, H = 700;
+const bounds = { lonMin: 6.48, lonMax: 7.36, latMin: 46.45, latMax: 46.9 };
+const k = Math.cos((46.7 * Math.PI) / 180);
+const sx = W / ((bounds.lonMax - bounds.lonMin) * k), sy = H / (bounds.latMax - bounds.latMin);
+const s = Math.min(sx, sy);
+const proj = ([lat, lon]: number[]) => [((lon - bounds.lonMin) * k) * s + 20, (bounds.latMax - lat) * s + 20];
+const pts = stores.stores.map((st) => ({ st, xy: proj(st.geo) }));
+const hq = pts.find((p) => p.st.id === 'tentlingen')!;
+const gridLon = [6.5, 6.6, 6.7, 6.8, 6.9, 7.0, 7.1, 7.2, 7.3];
+const gridLat = [46.5, 46.6, 46.7, 46.8, 46.9];
+const km10 = (10 / 111.32 / k) * k * s; // 10 km en unités SVG (approx.)
+---
+<figure class={`smap ${dark ? 'smap--dark' : ''}`}>
+  <svg viewBox={`0 0 ${W + 40} ${H + 40}`} role="group" aria-labelledby="smap-title">
+    <title id="smap-title">{d.stores.map}</title>
+    <g class="smap__grid">
+      {gridLon.map((lon) => { const [x] = proj([46.7, lon]); return <g><line x1={x} y1="0" x2={x} y2={H + 40} /><text x={x + 4} y={H + 32}>{lon.toFixed(1)}°E</text></g>; })}
+      {gridLat.map((lat) => { const [, y] = proj([lat, 7]); return <g><line x1="0" y1={y} x2={W + 40} y2={y} /><text x="4" y={y - 4}>{lat.toFixed(1)}°N</text></g>; })}
+    </g>
+    <g class="smap__links">
+      {pts.filter((p) => p !== hq).map((p) => <line x1={hq.xy[0]} y1={hq.xy[1]} x2={p.xy[0]} y2={p.xy[1]} />)}
+    </g>
+    {pts.map((p) => (
+      <a href={url('store', lang, p.st.id)} class="smap__pt" data-store-pt={p.st.id} style={`--c:${p.st.color}`}>
+        <circle cx={p.xy[0]} cy={p.xy[1]} r="34" class="smap__halo" />
+        <circle cx={p.xy[0]} cy={p.xy[1]} r={p.st.id === 'tentlingen' ? 13 : 10} class="smap__dot" />
+        <text x={p.xy[0] + 20} y={p.xy[1] + 6} class="smap__label">{p.st.shortName ?? p.st.name}</text>
+        <text x={p.xy[0] + 20} y={p.xy[1] + 26} class="smap__kind">{L(p.st.kind, lang)}</text>
+      </a>
+    ))}
+    <g class="smap__scale" transform={`translate(${W - km10 - 10} ${H - 10})`}>
+      <line x1="0" y1="0" x2={km10} y2="0" /><line x1="0" y1="-6" x2="0" y2="6" /><line x1={km10} y1="-6" x2={km10} y2="6" />
+      <text x={km10 / 2} y="-12" text-anchor="middle">10 km</text>
+    </g>
+    <text x={W + 20} y="34" text-anchor="end" class="smap__n">N ↑</text>
+  </svg>
+  <figcaption class="smap__cap">{d.stores.mapNote}</figcaption>
+</figure>
+<style>
+  .smap { margin: 0; color: var(--carbon); }
+  .smap svg { width: 100%; height: auto; }
+  .smap__grid line { stroke: currentColor; stroke-opacity: .12; stroke-width: 1; }
+  .smap__grid text, .smap__scale text, .smap__n { font: 500 13px var(--font-mono); fill: currentColor; fill-opacity: .55; letter-spacing: .04em; }
+  .smap__links line { stroke: var(--pigment); stroke-width: 1.5; stroke-dasharray: 4 6; opacity: .7; }
+  .smap__scale line { stroke: currentColor; stroke-width: 1.5; }
+  .smap__pt { text-decoration: none; cursor: pointer; }
+  .smap__dot { fill: var(--c); stroke: #FFFFFF; stroke-width: 3; transition: r var(--t-med) var(--ease-out); }
+  .smap__halo { fill: var(--c); opacity: 0; transition: opacity var(--t-med); }
+  .smap__pt:hover .smap__halo, .smap__pt:focus-visible .smap__halo, .smap__pt.is-hl .smap__halo { opacity: .18; }
+  .smap__pt:focus-visible { outline: none; }
+  .smap__pt:focus-visible .smap__dot { stroke: var(--focus); stroke-width: 5; }
+  .smap__label { font: 700 22px var(--font-sans); font-stretch: 85%; fill: currentColor; }
+  .smap__kind { font: 500 13px var(--font-mono); fill: currentColor; fill-opacity: .65; text-transform: uppercase; letter-spacing: .05em; }
+  .smap__cap { font-size: .8rem; color: var(--ink-soft); margin-top: .75rem; }
+  .smap--dark { color: var(--mineral); }
+  .smap--dark .smap__cap { color: #CFC8BD; }
+</style>

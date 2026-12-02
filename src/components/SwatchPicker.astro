@@ -1,0 +1,65 @@
+---
+/** Sélecteur de teintes réutilisable : nuancier illustratif + code HEX + sélecteur libre. Émet l'événement 'color' (detail: hex). */
+import { type Lang } from '../lib/routes';
+import { t, L } from '../lib/i18n';
+import palette from '../data/palette.json';
+interface Props { lang: Lang; value?: string; id: string; compact?: boolean; groups?: string[] }
+const { lang, value = '#D10F1E', id, compact = false, groups } = Astro.props;
+const d = t(lang);
+const cols = palette.groups.filter((g) => !groups || groups.includes(g.id));
+---
+<div class={`sp ${compact ? 'sp--compact' : ''}`} data-swatch-picker id={id} data-value={value}>
+  {cols.map((g) => (
+    <fieldset class="sp__group">
+      <legend class="mono">{L(g.name, lang)}</legend>
+      <div class="sp__grid">
+        {g.colors.map((c) => (
+          <button type="button" class="sp__sw" style={`--c:${c.hex}`} data-hex={c.hex} data-name={L(c.name, lang)} aria-pressed={c.hex === value ? 'true' : 'false'} title={`${L(c.name, lang)} ${c.hex}`}>
+            <span class="sr-only">{L(c.name, lang)} {c.hex}</span>
+          </button>
+        ))}
+      </div>
+    </fieldset>
+  ))}
+  <div class="sp__free">
+    <label class="field sp__hex"><span>{d.colorlab.hex}</span><input class="input mono" type="text" maxlength="7" value={value} spellcheck="false" autocomplete="off" data-sp-hex aria-describedby={`${id}-err`} /></label>
+    <label class="sp__picker"><span class="sr-only">{d.colorlab.picker}</span><input type="color" value={value.toLowerCase()} data-sp-picker /></label>
+  </div>
+  <p class="sp__err" id={`${id}-err`} data-sp-err hidden>{d.colorlab.hexInvalid}</p>
+</div>
+<style>
+  .sp { display: grid; gap: 1rem; }
+  .sp__group { border: 0; padding: 0; margin: 0; }
+  .sp__group legend { margin-bottom: .45rem; color: inherit; opacity: .75; }
+  .sp__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+  .sp__sw { aspect-ratio: 1; min-height: 40px; border: 0; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); position: relative; transition: transform var(--t-fast); }
+  .sp__sw:hover { transform: translateY(-2px); }
+  .sp__sw[aria-pressed='true']::after { content: ''; position: absolute; inset: -4px; border: 2px solid currentColor; }
+  .sp--compact .sp__group:not(:first-child) { display: none; }
+  .sp__free { display: flex; gap: .6rem; align-items: end; }
+  .sp__hex { flex: 1; max-width: 200px; }
+  .sp__picker input { width: 56px; height: 48px; padding: 0; border: 1px solid var(--line-strong); background: var(--white); cursor: pointer; }
+  .sp__err { color: var(--pigment-deep); font-size: .85rem; font-weight: 600; margin: 0; }
+  .on-dark .sp__err { color: #FF8A93; }
+</style>
+<script>
+  import { normHex } from '../scripts/surfaces';
+  document.querySelectorAll<HTMLElement>('[data-swatch-picker]').forEach((root) => {
+    if (root.dataset.ready) return; root.dataset.ready = '1';
+    const hex = root.querySelector<HTMLInputElement>('[data-sp-hex]')!;
+    const pick = root.querySelector<HTMLInputElement>('[data-sp-picker]')!;
+    const err = root.querySelector<HTMLElement>('[data-sp-err]')!;
+    const set = (v: string, from?: string, silent = false) => {
+      root.dataset.value = v;
+      if (from !== 'hex') hex.value = v; if (from !== 'picker') pick.value = v.toLowerCase();
+      hex.removeAttribute('aria-invalid'); err.hidden = true;
+      root.querySelectorAll<HTMLButtonElement>('[data-hex]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.hex === v)));
+      if (!silent) root.dispatchEvent(new CustomEvent('color', { detail: v, bubbles: true }));
+    };
+    (root as any).setColor = (v: string) => set(v, undefined, true);
+    root.querySelectorAll<HTMLButtonElement>('[data-hex]').forEach((b) => b.addEventListener('click', () => set(b.dataset.hex!)));
+    hex.addEventListener('input', () => { const v = normHex(hex.value); if (v) set(v, 'hex'); else if (hex.value.replace('#', '').length >= 6) { hex.setAttribute('aria-invalid', 'true'); err.hidden = false; } });
+    hex.addEventListener('blur', () => { if (!normHex(hex.value)) { hex.value = root.dataset.value!; hex.removeAttribute('aria-invalid'); err.hidden = true; } });
+    pick.addEventListener('input', () => set(pick.value.toUpperCase(), 'picker'));
+  });
+</script>

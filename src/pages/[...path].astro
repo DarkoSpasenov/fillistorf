@@ -1,0 +1,38 @@
+---
+/**
+ * Routeur statique unique : génère toutes les pages FR et DE à partir de src/lib/routes.ts.
+ * Chaque route pointe vers une vue de src/views/.
+ */
+import { allRoutes, LANGS, type Lang } from '../lib/routes';
+import Home from '../views/Home.astro';
+import Universes from '../views/Universes.astro';
+import Universe from '../views/Universe.astro';
+import Products from '../views/Products.astro';
+import Product from '../views/Product.astro';
+import ColorLab from '../views/ColorLab.astro';
+import Fabrication from '../views/Fabrication.astro';
+import Services from '../views/Services.astro';
+import Stores from '../views/Stores.astro';
+import Store from '../views/Store.astro';
+import News from '../views/News.astro';
+import Article from '../views/Article.astro';
+import Careers from '../views/Careers.astro';
+import Contact from '../views/Contact.astro';
+import Legal from '../views/Legal.astro';
+import Privacy from '../views/Privacy.astro';
+
+export function getStaticPaths() {
+  return allRoutes().flatMap((r) => LANGS.map((lang) => ({
+    params: { path: r.paths[lang] === '/' ? undefined : r.paths[lang].replace(/^\/|\/$/g, '') },
+    props: { lang, view: r.view, param: r.param },
+  })));
+}
+const { lang, view, param } = Astro.props as { lang: Lang; view: string; param?: string };
+const views: Record<string, any> = {
+  home: Home, universes: Universes, universe: Universe, products: Products, product: Product, colorlab: ColorLab,
+  fabrication: Fabrication, services: Services, stores: Stores, store: Store, news: News, article: Article,
+  careers: Careers, contact: Contact, legal: Legal, privacy: Privacy,
+};
+const View = views[view];
+---
+<View lang={lang} param={param} />

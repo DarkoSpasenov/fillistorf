@@ -1,0 +1,6 @@
+# Fichiers générés par Astro avec empreinte dans le nom : cache long et immuable.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|woff2|avif|webp|jpg|png|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

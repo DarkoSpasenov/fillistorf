@@ -1,0 +1,89 @@
+{
+  "_doc": "Les six univers métiers. Listes d'applications reprises du brief Relief et de fillistorf.ch. 'tool' = expérience interactive de la page. 'texture' = visuel matière généré (public/media/matieres/), à remplacer par la photographie Relief indiquée dans PHOTO-BRIEF.md.",
+  "universes": [
+    {
+      "id": "batiment", "index": "01", "color": "#B8AF9F", "ink": "#171717", "accent": "#D0141F",
+      "slug": { "fr": "batiment", "de": "bau" },
+      "name": { "fr": "Bâtiment", "de": "Bau" },
+      "kicker": { "fr": "Murs, façades, sols", "de": "Wände, Fassaden, Böden" },
+      "headline": { "fr": "La couleur prend la forme de l'architecture.", "de": "Farbe nimmt die Form der Architektur an." },
+      "intro": { "fr": "Peintures murales, dispersions, crépis et revêtements de façade : Fillistorf fabrique à Tentlingen une partie de sa gamme bâtiment et sélectionne les systèmes des grandes marques pour tous les supports.", "de": "Wandfarben, Dispersionen, Putze und Fassadenbeschichtungen: Einen Teil des Bausortiments stellt Fillistorf in Tentlingen selbst her, ergänzt durch die Systeme grosser Marken für jeden Untergrund." },
+      "applications": {
+        "fr": ["Peintures murales", "Dispersions", "Émaux", "Crépis intérieurs et extérieurs", "Revêtements de façade", "Vernis et lasures", "Béton ciré", "Peintures pour sols", "Mastics", "Enduits de lissage", "Enduits de rebouchage", "Produits décoratifs"],
+        "de": ["Wandfarben", "Dispersionen", "Lacke", "Innen- und Aussenputze", "Fassadenbeschichtungen", "Lacke und Lasuren", "Béton ciré", "Bodenbeschichtungen", "Spachtelmassen", "Glättespachtel", "Füllspachtel", "Dekorative Produkte"]
+      },
+      "texture": "beton-mineral", "tool": "wall", "brandSector": "batiment", "specialists": []
+    },
+    {
+      "id": "carrosserie", "index": "02", "color": "#8E0F1B", "ink": "#FFFFFF", "accent": "#FF4A5A",
+      "slug": { "fr": "carrosserie", "de": "carrosserie" },
+      "name": { "fr": "Carrosserie", "de": "Carrosserie" },
+      "kicker": { "fr": "Automobile, véhicules utilitaires", "de": "Automobil, Nutzfahrzeuge" },
+      "headline": { "fr": "Le reflet juste, sous toutes les lumières.", "de": "Der richtige Glanz – in jedem Licht." },
+      "intro": { "fr": "Des mastics aux vernis de finition, la gamme Mipa couvre l'ensemble du système de réparation et de mise en peinture. Nos spécialistes accompagnent carrossiers et garagistes à Bulle, Fribourg et Payerne.", "de": "Von der Spachtelmasse bis zum Klarlack deckt das Mipa-Sortiment das gesamte Reparatur- und Lackiersystem ab. Unsere Spezialisten betreuen Carrossiers und Garagisten in Bulle, Freiburg und Payerne." },
+      "applications": {
+        "fr": ["Mastics", "Apprêts", "Primaires 1K et 2K", "Primaires époxy", "Peintures pour plastiques", "Finitions OC", "Bases mates BC", "Bases aqueuses WBC", "Teintes à effets spéciaux", "Systèmes PUR HS", "Vernis", "Durcisseurs", "Additifs", "Produits anticorrosion", "Antigravillons", "Produits de nettoyage", "Pistolets", "Accessoires"],
+        "de": ["Spachtelmassen", "Füller", "1K- und 2K-Grundierungen", "Epoxy-Grundierungen", "Kunststofflacke", "OC-Decklacke", "BC-Basislacke", "WBC-Wasserbasislacke", "Effektfarbtöne", "PUR-HS-Systeme", "Klarlacke", "Härter", "Additive", "Korrosionsschutz", "Steinschlagschutz", "Reinigungsprodukte", "Spritzpistolen", "Zubehör"]
+      },
+      "texture": "carrosserie-metal", "tool": "car", "brandSector": "carrosserie", "specialists": ["pierre-leuba"],
+      "documents": [
+        { "label": { "fr": "Catalogue Mipa peintures automobiles 2024 (PDF, mipa-paints.com)", "de": "Mipa Autolacke Katalog 2024 (PDF, mipa-paints.com)" }, "url": "https://www.mipa-paints.com/fileadmin/mipa/downloads/lp/autolacke/LP_Autolacke_2024_FR-NL.pdf" },
+        { "label": { "fr": "Catalogue MP Car 2024 (PDF, mipa-paints.com)", "de": "MP Car Katalog 2024 (PDF, mipa-paints.com)" }, "url": "https://www.mipa-paints.com/fileadmin/mipa/downloads/lp/mp/car/LP_MP_Car_2024_FR-NL.pdf" }
+      ]
+    },
+    {
+      "id": "industrie", "index": "03", "color": "#5E6670", "ink": "#FFFFFF", "accent": "#D9601F",
+      "slug": { "fr": "industrie", "de": "industrie" },
+      "name": { "fr": "Industrie", "de": "Industrie" },
+      "kicker": { "fr": "Métal, bois, installations", "de": "Metall, Holz, Anlagen" },
+      "headline": { "fr": "Protéger ce qui travaille.", "de": "Schützen, was arbeitet." },
+      "intro": { "fr": "Revêtements pour l'industrie métallique et l'industrie du bois, machines, structures et infrastructures : nous définissons avec vous le système adapté au support et à son exposition.", "de": "Beschichtungen für die Metall- und Holzindustrie, für Maschinen, Strukturen und Infrastrukturen: Gemeinsam bestimmen wir das passende System für Untergrund und Belastung." },
+      "applications": {
+        "fr": ["Industrie métallique", "Industrie du bois", "Installations industrielles", "Machines agricoles", "Carrosserie industrielle", "Structures métalliques", "Infrastructures publiques", "Stores", "Volets métalliques"],
+        "de": ["Metallindustrie", "Holzindustrie", "Industrieanlagen", "Landmaschinen", "Nutzfahrzeugbau", "Stahlkonstruktionen", "Öffentliche Infrastrukturen", "Storen", "Metallfensterläden"]
+      },
+      "texture": "acier-brosse", "tool": "metal", "brandSector": "industrie", "specialists": ["michel-mayeux"]
+    },
+    {
+      "id": "bois", "index": "04", "color": "#9C6A3C", "ink": "#FFFFFF", "accent": "#EABF38",
+      "slug": { "fr": "bois", "de": "holz" },
+      "name": { "fr": "Bois", "de": "Holz" },
+      "kicker": { "fr": "Vernis, huiles, lasures", "de": "Lacke, Öle, Lasuren" },
+      "headline": { "fr": "Révéler la veine, protéger la matière.", "de": "Die Maserung zeigen, das Material schützen." },
+      "intro": { "fr": "Depuis 2020, Fillistorf élargit sa gamme de vernis pour bois. Parquets, escaliers, menuiseries intérieures et extérieures : nous conseillons menuisiers, ébénistes et particuliers sur le système de finition adapté.", "de": "Seit 2020 erweitert Fillistorf sein Sortiment an Holzlacken. Parkett, Treppen, Schreinerarbeiten innen und aussen: Wir beraten Schreiner, Ebenisten und Private beim passenden Finish." },
+      "applications": {
+        "fr": ["Vernis", "Parquets", "Planchers", "Escaliers", "Fonds d'imprégnation", "Apprêts", "Lasures", "Huiles", "Protection intérieure", "Protection extérieure"],
+        "de": ["Lacke", "Parkett", "Holzböden", "Treppen", "Imprägniergründe", "Grundierungen", "Lasuren", "Öle", "Schutz innen", "Schutz aussen"]
+      },
+      "texture": "bois-chene", "tool": "wood", "brandSector": "bois", "specialists": ["michel-mayeux"]
+    },
+    {
+      "id": "beaux-arts", "index": "05", "color": "#173E98", "ink": "#FFFFFF", "accent": "#EABF38",
+      "slug": { "fr": "beaux-arts", "de": "kunst" },
+      "name": { "fr": "Beaux-arts", "de": "Künstlerbedarf" },
+      "kicker": { "fr": "Pigments, toiles, encadrement", "de": "Pigmente, Leinwände, Rahmen" },
+      "headline": { "fr": "Là où la couleur devient langage.", "de": "Wo Farbe zur Sprache wird." },
+      "intro": { "fr": "Huiles, acryliques, aquarelles, encres, toiles et châssis : une sélection de marques pour artistes, dont Royal Talens au magasin de Fribourg, complétée par l'atelier d'encadrement de Tentlingen.", "de": "Öl-, Acryl- und Aquarellfarben, Tuschen, Leinwände und Keilrahmen: eine Auswahl an Künstlermarken, darunter Royal Talens in der Filiale Freiburg, ergänzt durch das Rahmenatelier in Tentlingen." },
+      "applications": {
+        "fr": ["Peintures à l'huile", "Acryliques", "Aquarelles", "Encres", "Pinceaux", "Couteaux", "Toiles", "Châssis", "Palettes", "Papiers", "Chevalets", "Encadrement personnalisé"],
+        "de": ["Ölfarben", "Acrylfarben", "Aquarellfarben", "Tuschen", "Pinsel", "Malmesser", "Leinwände", "Keilrahmen", "Paletten", "Papiere", "Staffeleien", "Rahmen nach Mass"]
+      },
+      "texture": "pigments-poudre", "tool": "studio", "brandSector": "beaux-arts", "specialists": [],
+      "storesNote": { "fr": "Assortiment beaux-arts : renseignez-vous auprès du magasin de Fribourg (Royal Talens) et de l'atelier d'encadrement de Tentlingen.", "de": "Künstlerbedarf: Auskunft in der Filiale Freiburg (Royal Talens) und im Rahmenatelier Tentlingen." }
+    },
+    {
+      "id": "sport", "index": "06", "color": "#2F6B3A", "ink": "#FFFFFF", "accent": "#FFFFFF",
+      "slug": { "fr": "sport", "de": "sport" },
+      "name": { "fr": "Sport · FILLSPORT", "de": "Sport · FILLSPORT" },
+      "shortName": { "fr": "Sport", "de": "Sport" },
+      "kicker": { "fr": "Marquage de terrains", "de": "Spielfeldmarkierung" },
+      "headline": { "fr": "Chaque ligne compte.", "de": "Jede Linie zählt." },
+      "intro": { "fr": "FILLSPORT est la gamme de peintures de marquage fabriquée par Fillistorf pour les terrains de sport. Selon l'entreprise, elle est utilisée en Super League pour le marquage des terrains de football.", "de": "FILLSPORT ist die von Fillistorf hergestellte Linie von Markierfarben für Sportplätze. Laut Unternehmen wird sie in der obersten Schweizer Fussball-Liga eingesetzt." },
+      "applications": {
+        "fr": ["Terrains de football", "Terrains d'entraînement", "Marquage dilué ou concentré", "Lignes de couleur"],
+        "de": ["Fussballplätze", "Trainingsplätze", "Verdünnte oder konzentrierte Markierung", "Farbige Linien"]
+      },
+      "texture": "gazon", "tool": "field", "brandSector": null, "specialists": []
+    }
+  ]
+}

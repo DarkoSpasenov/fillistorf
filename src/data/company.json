@@ -1,0 +1,28 @@
+{
+  "_doc": "Données d'entreprise centralisées. Source : fillistorf.ch (consulté le 2026-12-02). Toute valeur marquée 'verify' doit être confirmée par le client (voir CLIENT-VALIDATION.md).",
+  "name": { "fr": "Fillistorf Couleurs SA", "de": "Fillistorf Farben AG" },
+  "shortName": "Fillistorf",
+  "subsidiary": { "name": "Vercol Vernis-Couleurs", "note": { "fr": "Filiale de Fillistorf Couleurs SA", "de": "Tochtergesellschaft der Fillistorf Farben AG" } },
+  "experienceYears": 50,
+  "experienceClaim": { "fr": "Plus de 50 ans de savoir-faire", "de": "Über 50 Jahre Know-how" },
+  "experienceSource": "fillistorf.ch : « Depuis 50 ans, Fillistorf est une entreprise… » / « Seit 50 Jahren… »",
+  "locationsCount": 5,
+  "factory": "tentlingen",
+  "headquarters": { "street": "Aergerastrasse 10", "zip": "1734", "city": "Tentlingen", "canton": "FR", "country": "CH" },
+  "phone": "+41264181696",
+  "phoneDisplay": "026 418 16 96",
+  "email": "tentlingen@fillistorf.ch",
+  "superLeague": {
+    "fr": "La gamme FILLSPORT est utilisée en Super League pour le marquage des terrains de football, selon l'entreprise.",
+    "de": "Die FILLSPORT-Linie wird laut Unternehmen in der obersten Schweizer Fussball-Liga für die Spielfeldmarkierung eingesetzt.",
+    "source": "fillistorf.ch (FR) : « elle est d'ailleurs utilisée en Super League pour marquer les terrains de football » — la version DE parle de « obersten Fussball-Liga »."
+  },
+  "woodSince2020": { "fr": "Gamme de vernis pour bois élargie dès 2020.", "de": "Sortiment an Holzlacken seit 2020 erweitert." },
+  "social": [
+    { "name": "Instagram", "url": "https://www.instagram.com/fillistorfcouleurs/" },
+    { "name": "Facebook", "url": "https://www.facebook.com/profile.php?id=100063607092174" }
+  ],
+  "memberships": ["VSF", "ECO SWISS", "Swissavant", "CCIF", "AFCAS", "Union Patronale du canton de Fribourg", "Gewerbeverein Giffers-Tentlingen", "Gewerbeverein Sense", "seisler.swiss"],
+  "labels": [{ "name": "seisler.swiss", "since": "2025-02" }],
+  "safety": { "toxinfo": { "label": "Tox Info Suisse", "phone": "145", "url": "https://www.toxinfo.ch" } }
+}

@@ -1,0 +1,15 @@
+---
+/**
+ * Visuel matière (généré, voir scripts/generate-textures.mjs). Toujours signalé comme visuel graphique
+ * via l'attribut data-generated ; remplacé par les photographies Relief (PHOTO-BRIEF.md).
+ */
+interface Props { name: string; alt?: string; class?: string; eager?: boolean; sizes?: string; full?: number }
+const { name, alt = '', class: cls = '', eager = false, sizes = '100vw', full = 1600 } = Astro.props;
+const small = name === 'toile-lin' ? 600 : name === 'peinture-liquide' ? 960 : 800;
+const fullW = name === 'toile-lin' ? 1200 : name === 'peinture-liquide' ? 1920 : full;
+---
+<picture class={cls} data-generated>
+  <source type="image/avif" srcset={`/media/matieres/${name}-${small}.avif ${small}w, /media/matieres/${name}.avif ${fullW}w`} sizes={sizes} />
+  <source type="image/webp" srcset={`/media/matieres/${name}-${small}.webp ${small}w, /media/matieres/${name}.webp ${fullW}w`} sizes={sizes} />
+  <img src={`/media/matieres/${name}-${small}.jpg`} alt={alt} width={small} height={Math.round(small * (name === 'peinture-liquide' ? 0.5625 : name === 'toile-lin' ? 0.75 : 0.625))} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+</picture>

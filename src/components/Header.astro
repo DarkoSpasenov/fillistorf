@@ -1,0 +1,176 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { type Lang, url, alternates } from '../lib/routes';
+import { t, L } from '../lib/i18n';
+import universes from '../data/universes.json';
+import stores from '../data/stores.json';
+
+interface Props { lang: Lang; routeKey: string; routeParam?: string; theme: 'light' | 'dark' }
+const { lang, routeKey, routeParam, theme } = Astro.props;
+const d = t(lang);
+const other: Lang = lang === 'fr' ? 'de' : 'fr';
+const alt = routeKey === '404' ? { fr: '/', de: '/de/' } : alternates(routeKey, routeParam);
+const items = [
+  { key: 'products', label: d.nav.products },
+  { key: 'colorlab', label: d.nav.colorlab },
+  { key: 'fabrication', label: d.nav.fabrication },
+  { key: 'services', label: d.nav.services },
+  { key: 'stores', label: d.nav.stores },
+  { key: 'news', label: d.nav.news },
+];
+const isActive = (k: string) => routeKey === k || (k === 'universes' && routeKey === 'universe') || (k === 'products' && routeKey === 'product') || (k === 'stores' && routeKey === 'store') || (k === 'news' && routeKey === 'article');
+---
+<header class="hdr" data-header data-theme={theme}>
+  <div class="hdr__bar">
+    <Logo href={url('home', lang)} label={`Fillistorf — ${d.nav.home}`} class="hdr__logo" />
+    <nav class="hdr__nav" aria-label={d.nav.primary}>
+      <ul class="hdr__list">
+        <li class="hdr__item hdr__item--mega">
+          <a href={url('universes', lang)} class="hdr__link" aria-current={isActive('universes') ? 'page' : undefined} data-mega-trigger aria-expanded="false" aria-controls="mega-universes">{d.nav.universes}</a>
+        </li>
+        {items.map((i) => (
+          <li class="hdr__item"><a href={url(i.key, lang)} class="hdr__link" aria-current={isActive(i.key) ? 'page' : undefined}>{i.label}</a></li>
+        ))}
+        <li class="hdr__item"><a href={url('contact', lang)} class="hdr__link hdr__link--cta" aria-current={isActive('contact') ? 'page' : undefined}>{d.nav.contact}</a></li>
+      </ul>
+    </nav>
+    <div class="hdr__tools">
+      <button type="button" class="hdr__icon" data-search-open aria-label={d.nav.searchLabel}><Icon name="search" /></button>
+      <a href={`${url('contact', lang)}#selection`} class="hdr__icon hdr__sel" data-selection-link aria-label={d.common.selection} hidden>
+        <Icon name="bag" /><span class="hdr__badge" data-selection-count>0</span>
+      </a>
+      <a href={alt[other]} class="hdr__lang" hreflang={other === 'fr' ? 'fr-CH' : 'de-CH'} lang={other} aria-label={d.nav.langSwitch}>
+        <span aria-hidden="true">{lang.toUpperCase()}</span><span class="hdr__lang-sep" aria-hidden="true">/</span><span class="hdr__lang-other">{other.toUpperCase()}</span>
+      </a>
+      <button type="button" class="hdr__burger" data-menu-open aria-expanded="false" aria-controls="mobile-nav">
+        <span class="sr-only">{d.nav.menu}</span><span class="hdr__burger-lines" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mega-menu éditorial des univers -->
+  <div class="mega" id="mega-universes" data-mega hidden>
+    <div class="mega__inner">
+      <div class="mega__intro">
+        <p class="mono">{d.nav.universes}</p>
+        <p class="mega__lead">{d.nav.megaIntro}</p>
+        <a class="link-arrow" href={url('universes', lang)}>{d.nav.allUniverses} <Icon name="arrow" size={16} /></a>
+      </div>
+      <ul class="mega__strips">
+        {universes.universes.map((u) => (
+          <li>
+            <a href={url('universe', lang, u.id)} class="mega__strip" style={`--u:${u.color};--uink:${u.ink}`}>
+              <span class="mega__tex" style={`background-image:url(/media/matieres/${u.texture}-800.webp)`} aria-hidden="true"></span>
+              <span class="mega__num mono">{u.index}</span>
+              <span class="mega__name">{L(u.shortName ?? u.name, lang)}</span>
+              <span class="mega__kicker">{L(u.kicker, lang)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- Navigation mobile : panneau plein écran, liens numérotés, accès direct aux magasins -->
+<div class="mnav on-dark" id="mobile-nav" data-mobile-nav hidden>
+  <div class="mnav__top">
+    <Logo label="Fillistorf" class="mnav__logo" />
+    <button type="button" class="mnav__close" data-menu-close><Icon name="close" size={26} /><span class="sr-only">{d.nav.close}</span></button>
+  </div>
+  <nav aria-label={d.nav.primary} class="mnav__body">
+    <ol class="mnav__list">
+      {[{ key: 'universes', label: d.nav.universes }, ...items, { key: 'contact', label: d.nav.contact }, { key: 'careers', label: d.nav.careers }].map((i, n) => (
+        <li><a href={url(i.key, lang)} aria-current={isActive(i.key) ? 'page' : undefined}><span class="mono">{String(n + 1).padStart(2, '0')}</span>{i.label}</a></li>
+      ))}
+    </ol>
+    <ul class="mnav__universes" aria-label={d.nav.universes}>
+      {universes.universes.map((u) => (
+        <li><a href={url('universe', lang, u.id)} style={`--u:${u.color}`}><i aria-hidden="true"></i>{L(u.shortName ?? u.name, lang)}</a></li>
+      ))}
+    </ul>
+    <div class="mnav__stores">
+      <p class="mono">{d.nav.stores}</p>
+      <ul>
+        {stores.stores.map((s) => (
+          <li><a href={`tel:${s.phone}`}><span>{s.shortName ?? s.name}</span><span class="mnav__tel">{s.phoneDisplay}</span></a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="mnav__foot">
+      <button type="button" class="btn btn--light btn--sm" data-search-open><Icon name="search" size={18} />{d.nav.search}</button>
+      <a href={alt[other]} class="btn btn--ghost btn--sm" lang={other} hreflang={other === 'fr' ? 'fr-CH' : 'de-CH'}>{d.nav.langSwitch}</a>
+    </div>
+  </nav>
+</div>
+
+<style>
+  .hdr { position: fixed; inset: 0 0 auto 0; z-index: 100; color: var(--carbon); transition: transform var(--t-med) var(--ease-out), background-color var(--t-med), color var(--t-med); }
+  .hdr[data-theme='dark'] { color: var(--white); --logo-red: #FFFFFF; }
+  .hdr.is-solid { background: rgba(244, 241, 234, .94); color: var(--carbon); --logo-red: #FF0000; backdrop-filter: saturate(1.2) blur(8px); -webkit-backdrop-filter: saturate(1.2) blur(8px); box-shadow: 0 1px 0 var(--line); }
+  .hdr.is-hidden { transform: translateY(-100%); }
+  .hdr.is-mega { background: var(--mineral); color: var(--carbon); --logo-red: #FF0000; }
+  .hdr__bar { height: var(--header-h); display: flex; align-items: center; gap: 1.5rem; padding-inline: var(--margin); max-width: 1920px; margin-inline: auto; }
+  .hdr__logo { --logo-w: 112px; flex: none; }
+  .hdr__nav { margin-left: auto; display: none; }
+  .hdr__list { display: flex; gap: clamp(.6rem, .2rem + .8vw, 1.5rem); align-items: center; }
+  .hdr__link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-size: .9rem; font-weight: 550; letter-spacing: .005em; position: relative; white-space: nowrap; }
+  .hdr__link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: var(--pigment); transform: scaleX(0); transform-origin: left; transition: transform var(--t-med) var(--ease-paint); }
+  .hdr__link:hover::after, .hdr__link[aria-current='page']::after, .hdr__link[aria-expanded='true']::after { transform: scaleX(1); }
+  .hdr__link--cta { padding-inline: .9rem; border: 1px solid currentColor; }
+  .hdr__link--cta::after { display: none; }
+  .hdr__link--cta:hover { background: var(--pigment); border-color: var(--pigment); color: var(--white); }
+  .hdr__tools { display: flex; align-items: center; gap: .25rem; margin-left: auto; }
+  .hdr__nav + .hdr__tools { margin-left: 0; }
+  .hdr__icon, .hdr__burger { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: inherit; position: relative; text-decoration: none; }
+  .hdr__badge { position: absolute; top: 6px; right: 4px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--pigment); color: #fff; font: 600 .68rem/18px var(--font-sans); text-align: center; padding-inline: 4px; }
+  .hdr__lang { display: inline-flex; align-items: center; gap: .2rem; min-height: 44px; padding-inline: .5rem; text-decoration: none; font-family: var(--font-mono); font-size: .78rem; font-weight: 500; letter-spacing: .06em; }
+  .hdr__lang-sep, .hdr__lang-other { opacity: .74; }
+  .hdr__lang:hover .hdr__lang-other { opacity: 1; text-decoration: underline; }
+  @media (max-width: 359px) { .hdr__lang { padding-inline: .2rem; } .hdr__icon, .hdr__burger { width: 40px; } .hdr__tools { gap: 0; } }
+  .hdr__burger-lines { width: 22px; height: 12px; position: relative; display: block; }
+  .hdr__burger-lines i { position: absolute; left: 0; height: 2px; background: currentColor; transition: transform var(--t-med) var(--ease-out); }
+  .hdr__burger-lines i:first-child { top: 0; width: 22px; }
+  .hdr__burger-lines i:last-child { bottom: 0; width: 14px; }
+  .hdr__burger:hover i:last-child { transform: scaleX(1.57); transform-origin: left; }
+  @media (min-width: 1180px) {
+    .hdr__nav { display: block; }
+    .hdr__burger { display: none; }
+    .hdr__logo { --logo-w: 124px; }
+  }
+
+  /* Mega-menu */
+  .mega { position: absolute; left: 0; right: 0; top: var(--header-h); background: var(--mineral); color: var(--carbon); border-top: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(0,0,0,.35); }
+  .mega__inner { display: grid; grid-template-columns: minmax(220px, 1fr) 4fr; gap: var(--gutter); padding: 2rem var(--margin) 2.5rem; max-width: 1920px; margin-inline: auto; }
+  .mega__lead { font-size: 1.35rem; font-stretch: 90%; font-weight: 600; line-height: 1.15; margin: .75rem 0 1.25rem; max-width: 18ch; }
+  .mega__strips { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; height: 300px; }
+  .mega__strip { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; padding: 1rem; background: var(--u); color: var(--uink); text-decoration: none; overflow: hidden; isolation: isolate; }
+  .mega__tex { position: absolute; inset: 0; background-size: cover; background-position: center; z-index: -1; opacity: .55; mix-blend-mode: luminosity; transform: scale(1.08); transition: transform 1.2s var(--ease-out), opacity var(--t-med); }
+  .mega__strip:hover .mega__tex, .mega__strip:focus-visible .mega__tex { transform: scale(1); opacity: .85; }
+  .mega__num { position: absolute; top: 1rem; left: 1rem; }
+  .mega__name { font-size: 1.5rem; font-weight: 750; font-stretch: 80%; line-height: 1; }
+  .mega__kicker { font-size: .8rem; margin-top: .4rem; opacity: .85; }
+  @media (max-width: 1179px) { .mega { display: none !important; } }
+
+  /* Navigation mobile */
+  .mnav { position: fixed; inset: 0; z-index: 200; background: var(--carbon); color: var(--mineral); display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; --logo-red: #FFFFFF; }
+  .mnav[hidden] { display: none; }
+  .mnav__top { display: flex; justify-content: space-between; align-items: center; height: var(--header-h); padding-inline: var(--margin); position: sticky; top: 0; background: var(--carbon); z-index: 1; }
+  .mnav__logo { --logo-w: 112px; }
+  .mnav__close { width: 48px; height: 48px; display: grid; place-items: center; background: none; border: 0; color: inherit; margin-right: -10px; }
+  .mnav__body { padding: 1rem var(--margin) 2rem; display: grid; gap: 2rem; }
+  .mnav__list a { display: flex; align-items: baseline; gap: 1rem; padding: .55rem 0; text-decoration: none; font-size: clamp(1.7rem, 1.2rem + 3vw, 2.6rem); font-weight: 750; font-stretch: 78%; line-height: 1.05; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .mnav__list .mono { color: #A39C92; min-width: 2.2em; }
+  .mnav__list a[aria-current='page'] { color: #FF6B76; }
+  .js .mnav.is-open .mnav__list li { animation: mnavIn .6s var(--ease-out) both; }
+  .js .mnav.is-open .mnav__list li:nth-child(n) { animation-delay: calc(var(--i, 0) * 40ms); }
+  @keyframes mnavIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .mnav__universes { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .mnav__universes a { display: flex; align-items: center; gap: .6rem; min-height: 48px; padding: .5rem .75rem; border: 1px solid rgba(255,255,255,.16); text-decoration: none; font-size: .95rem; }
+  .mnav__universes i { width: 14px; height: 14px; border-radius: 50%; background: var(--u); box-shadow: 0 0 0 1px rgba(255,255,255,.3); flex: none; }
+  .mnav__stores ul { margin-top: .5rem; }
+  .mnav__stores a { display: flex; justify-content: space-between; min-height: 48px; align-items: center; border-bottom: 1px solid rgba(255,255,255,.1); text-decoration: none; }
+  .mnav__tel { font-family: var(--font-mono); font-size: .85rem; color: #D6CFC5; }
+  .mnav__foot { display: flex; flex-wrap: wrap; gap: .75rem; }
+</style>

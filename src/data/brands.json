@@ -1,0 +1,42 @@
+{
+  "_doc": "Marques distribuées, d'après fillistorf.ch (/sample-page/, /de/unsere-produkte/ et pages des magasins). Aucun logo de marque n'est utilisé tant que les droits ne sont pas confirmés : présentation typographique. 'stores' = magasins où la marque est explicitement mentionnée ; vide = non précisé.",
+  "sectors": [
+    { "id": "batiment", "label": { "fr": "Bâtiment", "de": "Bau" }, "brands": ["fillistorf", "ruco", "mipa", "sikkens", "herbol", "marmoran", "toupret"] },
+    { "id": "industrie", "label": { "fr": "Industrie", "de": "Industrie" }, "brands": ["streicolor", "mipa", "ruco", "feycolor", "teknos-feyco"] },
+    { "id": "carrosserie", "label": { "fr": "Carrosserie", "de": "Carrosserie" }, "brands": ["mipa"] },
+    { "id": "bois", "label": { "fr": "Bois", "de": "Holz" }, "brands": ["rosner", "sikkens", "herbol", "arbezol", "mipa", "impra"] },
+    { "id": "beaux-arts", "label": { "fr": "Beaux-arts", "de": "Künstlerbedarf" }, "brands": ["royal-talens", "van-gogh", "rembrandt", "lascaux", "shabby-chic"] },
+    { "id": "aerosols", "label": { "fr": "Aérosols", "de": "Aerosole" }, "brands": ["rodaro", "mipa", "duplicolor", "ruco"] },
+    { "id": "outillage", "label": { "fr": "Outillage", "de": "Werkzeuge" }, "brands": ["peka", "mp-mipa", "3m", "tesa", "permapack", "sia"] }
+  ],
+  "brands": {
+    "fillistorf": { "name": "Fillistorf", "own": true },
+    "ruco": { "name": "Ruco" },
+    "mipa": { "name": "Mipa", "url": "https://www.mipa-paints.com", "note": { "fr": "Gammes Mipa Décorative, Mipa Automobile / Carrosserie et Mipa-Streicolor Industrie selon les magasins.", "de": "Mipa Dekorativ, Mipa Automobil / Carrosserie und Mipa-Streicolor Industrie je nach Filiale." } },
+    "sikkens": { "name": "Sikkens" },
+    "herbol": { "name": "Herbol" },
+    "marmoran": { "name": "Marmoran" },
+    "toupret": { "name": "Toupret" },
+    "streicolor": { "name": "Streicolor" },
+    "feycolor": { "name": "Feycolor" },
+    "teknos-feyco": { "name": "Teknos-Feyco" },
+    "rosner": { "name": "Rosner" },
+    "arbezol": { "name": "Arbezol" },
+    "impra": { "name": "Impra" },
+    "royal-talens": { "name": "Royal Talens", "note": { "fr": "Fabricant de couleurs pour artistes depuis plus de 100 ans, selon fillistorf.ch. Mentionné pour le magasin de Fribourg.", "de": "Stellt laut fillistorf.ch seit über hundert Jahren Künstlerfarben her. Für die Filiale Freiburg erwähnt." } },
+    "van-gogh": { "name": "Van Gogh" },
+    "rembrandt": { "name": "Rembrandt" },
+    "lascaux": { "name": "Lascaux Acryl" },
+    "shabby-chic": { "name": "Shabby Chic" },
+    "rodaro": { "name": "Rodaro" },
+    "duplicolor": { "name": "Duplicolor" },
+    "peka": { "name": "PEKA" },
+    "mp-mipa": { "name": "MP-Mipa", "url": "https://www.master-products.com" },
+    "3m": { "name": "3M" },
+    "tesa": { "name": "Tesa" },
+    "permapack": { "name": "Permapack" },
+    "sia": { "name": "SIA" },
+    "rofix": { "name": "Röfix", "note": { "fr": "Mentionné pour Payerne.", "de": "Für Payerne erwähnt." } },
+    "erfurt": { "name": "Erfurt", "note": { "fr": "Mentionné pour Lausanne.", "de": "Für Lausanne erwähnt." } }
+  }
+}

@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Texture from '../components/Texture.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { type Lang, url } from '../lib/routes';
+import { t, L, formatDate } from '../lib/i18n';
+import news from '../data/news.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const n = d.news;
+const cats: Record<string, { fr: string; de: string }> = news.categories;
+// les articles datés d'abord (ordre antéchronologique), puis ceux dont la date est à confirmer
+const list = [...news.articles].sort((a, b) => (b.date ?? '0').localeCompare(a.date ?? '0'));
+const used = [...new Set(list.map((a) => a.category))];
+const [first, ...rest] = list;
+---
+<Base lang={lang} title={n.title} description={n.description} routeKey="news">
+  <header class="page-head wrap">
+    <Breadcrumbs lang={lang} items={[{ label: d.nav.news }]} />
+    <h1 class="h1">{n.h1}</h1>
+    <p class="lead">{n.lead}</p>
+  </header>
+  <div class="wrap jn" data-news>
+    <fieldset class="jn__filter">
+      <legend class="mono">{n.filter}</legend>
+      <div class="cluster">
+        <button type="button" class="chip" data-cat="" aria-pressed="true">{n.all}</button>
+        {used.map((c) => <button type="button" class="chip" data-cat={c} aria-pressed="false">{L(cats[c], lang)}</button>)}
+      </div>
+    </fieldset>
+    <a class="jn__lead" href={url('article', lang, first.id)} data-c={first.category}>
+      <span class="jn__lead-media media-slot"><Texture name={first.texture} sizes="(min-width: 1024px) 60vw, 100vw" /><span class="media-slot__label">{d.common.generatedVisual}</span></span>
+      <span class="jn__lead-body">
+        <span class="mono">{L(cats[first.category], lang)} · {formatDate(first.date, lang) ?? d.common.dateUnknown}</span>
+        <span class="jn__lead-t">{L(first.title, lang)}</span>
+        <span class="jn__ex">{L(first.excerpt, lang)}</span>
+        <span class="link-arrow">{d.common.readMore}<Icon name="arrow" size={16} /></span>
+      </span>
+    </a>
+    <ol class="jn__list">
+      {rest.map((a) => (
+        <li data-c={a.category}>
+          <a href={url('article', lang, a.id)} class="jn__row">
+            <time class="mono jn__date" datetime={a.date ?? undefined}>{formatDate(a.date, lang) ?? d.common.dateUnknown}</time>
+            <span class="jn__cat mono">{L(cats[a.category], lang)}</span>
+            <span class="jn__t">{L(a.title, lang)}</span>
+            <span class="jn__ex">{L(a.excerpt, lang)}</span>
+            <Icon name="arrow" class="jn__arr" size={28} />
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>
+<style>
+  .jn { padding-bottom: var(--section); }
+  .jn__filter { border: 0; padding: 0; margin: 0 0 2.5rem; }
+  .jn__filter legend { color: var(--ink-mute); margin-bottom: .6rem; }
+  .jn__lead { display: grid; text-decoration: none; background: var(--carbon); color: var(--mineral); margin-bottom: 3rem; }
+  .jn__lead-media { aspect-ratio: 16 / 9; }
+  .jn__lead-media :global(img) { transition: transform 1.2s var(--ease-out); }
+  .jn__lead:hover .jn__lead-media :global(img) { transform: scale(1.04); }
+  .jn__lead-body { display: grid; gap: 1rem; align-content: end; padding: clamp(1.5rem, 1rem + 2vw, 3rem); }
+  .jn__lead-t { font-size: clamp(2rem, 1.2rem + 3vw, 4.4rem); font-weight: 800; font-stretch: 68%; line-height: .9; letter-spacing: -.02em; }
+  .jn__lead .jn__ex { color: #CFC8BD; }
+  .jn__lead .link-arrow { justify-self: start; }
+  @media (min-width: 1024px) { .jn__lead { grid-template-columns: 3fr 2fr; } .jn__lead-media { aspect-ratio: auto; min-height: 460px; } }
+  .jn__list { list-style: none; margin: 0; padding: 0; }
+  .jn__row { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1.5rem; padding: 1.6rem 0; border-top: 1px solid var(--carbon); text-decoration: none; }
+  .jn__date, .jn__cat { color: var(--ink-mute); }
+  .jn__cat { grid-column: 1; }
+  .jn__t { grid-column: 1; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.6rem); font-weight: 780; font-stretch: 72%; line-height: .98; }
+  .jn__ex { grid-column: 1; color: var(--ink-soft); max-width: 62ch; }
+  .jn__row :global(.jn__arr) { grid-column: 2; grid-row: 1 / span 4; align-self: center; transition: transform var(--t-med) var(--ease-out); }
+  .jn__row:hover .jn__t { color: var(--pigment-deep); }
+  .jn__row:hover :global(.jn__arr) { transform: translateX(6px); }
+  @media (min-width: 1024px) {
+    .jn__row { grid-template-columns: 11rem 1fr auto; }
+    .jn__date { grid-row: 1; } .jn__cat { grid-column: 1; grid-row: 2; }
+    .jn__t { grid-column: 2; grid-row: 1 / span 2; } .jn__ex { grid-column: 2; }
+    .jn__row :global(.jn__arr) { grid-column: 3; }
+  }
+</style>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-news]');
+  if (root) {
+    const items = root.querySelectorAll<HTMLElement>('[data-c]');
+    root.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((b) => b.addEventListener('click', () => {
+      const c = b.dataset.cat!;
+      root.querySelectorAll('[data-cat]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      items.forEach((it) => { it.hidden = !!c && it.dataset.c !== c; });
+    }));
+  }
+</script>

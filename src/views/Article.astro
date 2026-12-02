@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Texture from '../components/Texture.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { type Lang, url } from '../lib/routes';
+import { t, L, formatDate } from '../lib/i18n';
+import news from '../data/news.json';
+import products from '../data/products.json';
+interface Props { lang: Lang; param: string }
+const { lang, param } = Astro.props;
+const d = t(lang);
+const a = news.articles.find((x) => x.id === param)!;
+const cats: Record<string, { fr: string; de: string }> = news.categories;
+const prod = (a as any).product ? products.products.find((p) => p.slug === (a as any).product) : null;
+const list = [...news.articles].sort((x, y) => (y.date ?? '0').localeCompare(x.date ?? '0'));
+const i = list.findIndex((x) => x.id === a.id);
+const prev = list[i + 1], next = list[i - 1];
+const site = Astro.site!.toString().replace(/\/$/, '');
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'NewsArticle', headline: L(a.title, lang), description: L(a.excerpt, lang),
+  ...(a.date ? { datePublished: a.date } : {}), inLanguage: lang === 'fr' ? 'fr-CH' : 'de-CH',
+  publisher: { '@id': `${site}/#organization` }, mainEntityOfPage: `${site}${url('article', lang, a.id)}`,
+};
+---
+<Base lang={lang} title={L(a.title, lang)!} description={L(a.excerpt, lang)!} routeKey="article" routeParam={a.id} jsonld={[jsonld]}>
+  <article class="art">
+    <header class="page-head wrap art__head">
+      <Breadcrumbs lang={lang} items={[{ label: d.nav.news, href: url('news', lang) }, { label: L(a.title, lang)! }]} />
+      <p class="mono art__meta">{L(cats[a.category], lang)} · {a.date ? <time datetime={a.date}>{d.common.date} {formatDate(a.date, lang)}</time> : d.common.dateUnknown}</p>
+      <h1 class="art__t">{L(a.title, lang)}</h1>
+      <p class="lead">{L(a.excerpt, lang)}</p>
+    </header>
+    <figure class="art__media media-slot"><Texture name={a.texture} sizes="100vw" eager /><figcaption class="media-slot__label">{d.common.generatedVisual}</figcaption></figure>
+    <div class="wrap art__body">
+      <div class="prose">
+        {(L(a.body, lang) || []).map((p) => <p>{p}</p>)}
+      </div>
+      <aside class="art__side">
+        {prod && (
+          <a class="art__prod" href={url('product', lang, prod.slug)}>
+            <span class="mono">{d.common.seeProduct}</span>
+            <span class="art__prod-n">{lang === 'fr' ? prod.name : prod.nameDe}</span>
+            <Icon name="arrow" size={20} />
+          </a>
+        )}
+        <p class="art__note">{d.news.originalNote}</p>
+      </aside>
+    </div>
+    <nav class="wrap art__nav" aria-label={d.nav.news}>
+      {prev ? <a href={url('article', lang, prev.id)} class="art__pn"><span class="mono">←</span>{L(prev.title, lang)}</a> : <span></span>}
+      {next ? <a href={url('article', lang, next.id)} class="art__pn art__pn--next"><span class="mono">→</span>{L(next.title, lang)}</a> : <span></span>}
+    </nav>
+    <p class="wrap art__all"><a class="btn btn--ghost" href={url('news', lang)}>{d.common.allNews}<Icon name="arrow" class="arrow" /></a></p>
+  </article>
+</Base>
+<style>
+  .art__meta { color: var(--ink-mute); margin-top: 1.5rem; }
+  .art__t { font-size: clamp(2.4rem, 1.2rem + 5vw, 6.5rem); font-weight: 820; font-stretch: 66%; line-height: .88; letter-spacing: -.025em; margin: 1rem 0 0; max-width: 18ch; }
+  .art__media { aspect-ratio: 21 / 8; min-height: 220px; margin: 0; }
+  .art__body { display: grid; gap: 2rem var(--gutter); padding-block: clamp(3rem, 2rem + 3vw, 6rem); }
+  @media (min-width: 1024px) { .art__body { grid-template-columns: 7fr 4fr; } }
+  .art__body .prose p { font-size: var(--fs-lead); line-height: 1.5; max-width: 60ch; }
+  .art__side { display: grid; gap: 1.5rem; align-content: start; }
+  .art__prod { display: grid; gap: .4rem; padding: 1.2rem; background: var(--carbon); color: var(--white); text-decoration: none; }
+  .art__prod-n { font-size: 1.8rem; font-weight: 800; font-stretch: 68%; line-height: .95; }
+  .art__prod:hover { background: var(--pigment); }
+  .art__note { font-size: .85rem; color: var(--ink-mute); border-top: 1px solid var(--line); padding-top: 1rem; }
+  .art__nav { display: grid; gap: 1rem var(--gutter); border-top: 2px solid var(--carbon); padding-top: 1.5rem; }
+  @media (min-width: 768px) { .art__nav { grid-template-columns: 1fr 1fr; } }
+  .art__pn { display: grid; gap: .3rem; text-decoration: none; font-weight: 700; font-size: 1.2rem; }
+  .art__pn--next { text-align: right; }
+  .art__pn:hover { color: var(--pigment-deep); }
+  .art__all { padding-block: 2.5rem var(--section); }
+</style>

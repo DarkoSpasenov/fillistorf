@@ -1,0 +1,128 @@
+{
+  "_doc": "Implantations. Horaires : 'season' = all | winter | summer. Les dates de bascule été/hiver ne sont pas publiées : le site n'affiche donc jamais de statut « ouvert maintenant ». 'closures' : fermetures exceptionnelles et jours fériés à saisir (format ISO). Coordonnées GPS approximatives, utilisées uniquement pour la carte schématique ; les itinéraires utilisent l'adresse postale.",
+  "seasonDates": null,
+  "stores": [
+    {
+      "id": "tentlingen",
+      "name": "Tentlingen",
+      "kind": { "fr": "Fabrique · siège", "de": "Fabrik · Hauptsitz" },
+      "legalName": "Fillistorf Farben AG",
+      "street": "Aergerastrasse 10", "zip": "1734", "city": "Tentlingen", "canton": "FR",
+      "phone": "+41264181696", "phoneDisplay": "026 418 16 96", "fax": "026 418 25 51",
+      "email": "tentlingen@fillistorf.ch",
+      "geo": [46.7694, 7.1975],
+      "color": "#D0141F",
+      "hours": [
+        { "season": "all", "days": [1,2,3,4,5], "slots": [["07:00","12:00"],["13:00","17:00"]] },
+        { "season": "all", "days": [6], "slots": [] }
+      ],
+      "closures": [],
+      "functions": {
+        "fr": ["Fabrication de peintures", "Administration", "Logistique", "Atelier d'encadrement", "Point de vente", "Coin Outlet"],
+        "de": ["Farbenherstellung", "Administration", "Logistik", "Bilderrahmen-Atelier", "Verkaufsstelle", "Outlet-Ecke"]
+      },
+      "services": ["conseil", "melange", "mesure", "aerosols", "encadrement", "livraison"],
+      "brands": [],
+      "people": ["michel-mayeux"],
+      "photos": { "officialGallery": "https://fillistorf.ch/tentlingen-fr/", "count": 19 },
+      "verify": ["Raison sociale affichée : Fillistorf Couleurs SA (/tentlingen-fr/) ou Fillistorf Farben AG (/contact/)", "Marques distribuées non listées sur la page Tentlingen", "Services disponibles sur ce site"]
+    },
+    {
+      "id": "fribourg",
+      "name": "Fribourg",
+      "kind": { "fr": "Magasin", "de": "Filiale" },
+      "legalName": "Fillistorf Couleurs SA",
+      "street": "Route des Bonnesfontaines 1", "zip": "1700", "city": "Fribourg", "canton": "FR",
+      "phone": "+41263226555", "phoneDisplay": "026 322 65 55", "fax": "026 322 67 33",
+      "email": "fribourg@fillistorf.ch",
+      "geo": [46.8155, 7.1600],
+      "color": "#173E98",
+      "hours": [
+        { "season": "all", "days": [1,2,3,4,5], "slots": [["07:30","12:00"],["13:30","17:30"]] },
+        { "season": "all", "days": [6], "slots": [["08:00","12:00"]] }
+      ],
+      "closures": [],
+      "expertise": {
+        "fr": ["Peintures et laques", "Bâtiment", "Industrie métallique", "Carrosserie", "Beaux-arts", "Vernis pour bois", "Effets décoratifs", "Aérosols", "Outillage"],
+        "de": ["Farben und Lacke", "Bau", "Metallindustrie", "Carrosserie", "Künstlerbedarf", "Holzlacke", "Dekorative Effekte", "Aerosole", "Werkzeuge"]
+      },
+      "services": ["conseil", "melange", "mesure", "aerosols", "livraison"],
+      "brands": ["fillistorf", "herbol", "sikkens", "ruco", "mipa", "streicolor", "rosner", "marmoran", "royal-talens"],
+      "people": ["bruno-egger", "pierre-leuba", "michel-mayeux"],
+      "photos": { "officialGallery": null, "count": 0 },
+      "verify": ["Fermeture en semaine : 17:30 (/contact/) ou 18:00 (/fribourg/)", "Services disponibles"]
+    },
+    {
+      "id": "bulle",
+      "name": "Bulle",
+      "kind": { "fr": "Magasin", "de": "Filiale" },
+      "legalName": "Fillistorf Couleurs SA",
+      "street": "Route de la Pâla 115", "zip": "1630", "city": "Bulle", "canton": "FR",
+      "phone": "+41269137575", "phoneDisplay": "026 913 75 75", "fax": "026 913 93 89",
+      "email": "bulle@fillistorf.ch",
+      "geo": [46.6120, 7.0480],
+      "color": "#EABF38",
+      "hours": [
+        { "season": "winter", "days": [1,2,3,4,5], "slots": [["07:30","11:45"],["13:00","17:30"]] },
+        { "season": "summer", "days": [1,2,3,4,5], "slots": [["07:00","11:45"],["13:00","17:30"]] },
+        { "season": "all", "days": [6], "slots": [] }
+      ],
+      "closures": [],
+      "services": ["conseil", "melange", "mesure", "aerosols", "livraison"],
+      "brands": ["fillistorf", "mipa", "streicolor", "rosner", "ruco", "marmoran"],
+      "people": ["thomas-koestinger", "pierre-leuba", "michel-mayeux"],
+      "photos": { "officialGallery": "https://fillistorf.ch/bulle/", "count": 12 },
+      "verify": ["Code postal : 1630 (/bulle/) ou 1530 (/contact/, /de/kontakt/) — 1630 retenu provisoirement", "Services disponibles"]
+    },
+    {
+      "id": "payerne",
+      "name": "Payerne",
+      "kind": { "fr": "Magasin", "de": "Filiale" },
+      "legalName": "Fillistorf Couleurs SA",
+      "street": "Rue de la Gare 6", "zip": "1530", "city": "Payerne", "canton": "VD",
+      "phone": "+41266600550", "phoneDisplay": "026 660 05 50", "fax": "026 660 05 51",
+      "email": "payerne@fillistorf.ch",
+      "geo": [46.8205, 6.9390],
+      "color": "#617465",
+      "hours": [
+        { "season": "winter", "days": [1,2,3,4,5], "slots": [["07:30","12:00"],["13:15","17:30"]] },
+        { "season": "summer", "days": [1,2,3,4,5], "slots": [["07:00","12:00"],["13:15","17:30"]] },
+        { "season": "all", "days": [6], "slots": [] }
+      ],
+      "closures": [],
+      "services": ["conseil", "melange", "mesure", "aerosols", "livraison"],
+      "brands": ["fillistorf", "herbol", "sikkens", "ruco", "mipa", "streicolor", "rosner", "teknos-feyco", "marmoran", "rofix"],
+      "people": ["jean-michel-bardet", "johann-mettraux", "pierre-leuba", "michel-mayeux"],
+      "photos": { "officialGallery": "https://fillistorf.ch/payerne/", "count": 12 },
+      "verify": ["Services disponibles"]
+    },
+    {
+      "id": "lausanne",
+      "name": "Lausanne — Vercol",
+      "shortName": "Lausanne",
+      "kind": { "fr": "Vercol Vernis-Couleurs", "de": "Vercol Vernis-Couleurs" },
+      "legalName": "Vercol Vernis-Couleurs, filiale de Fillistorf Couleurs SA",
+      "street": "Route du Pavement 3 bis", "zip": "1018", "city": "Lausanne", "canton": "VD",
+      "phone": "+41216472356", "phoneDisplay": "021 647 23 56", "fax": "021 646 24 33",
+      "email": "vercol@fillistorf.ch",
+      "geo": [46.5340, 6.6400],
+      "color": "#D9601F",
+      "hours": [
+        { "season": "winter", "days": [1,2,3,4], "slots": [["07:00","12:00"],["13:00","17:00"]] },
+        { "season": "summer", "days": [1,2,3,4], "slots": [["07:00","12:00"],["13:00","17:30"]] },
+        { "season": "all", "days": [5], "slots": [["07:00","12:00"],["13:00","16:00"]] },
+        { "season": "all", "days": [6], "slots": [] }
+      ],
+      "closures": [],
+      "expertise": {
+        "fr": ["Peintures et laques", "Bâtiment intérieur et extérieur", "Industrie du bois", "Effets décoratifs", "Aérosols", "Outillage", "Carrosserie", "Peinture industrielle"],
+        "de": ["Farben und Lacke", "Bau innen und aussen", "Holzindustrie", "Dekorative Effekte", "Aerosole", "Werkzeuge", "Carrosserie", "Industrielacke"]
+      },
+      "services": ["conseil", "melange", "mesure", "aerosols", "livraison"],
+      "brands": ["fillistorf", "herbol", "sikkens", "ruco", "mipa", "streicolor", "rosner", "teknos-feyco", "marmoran", "erfurt", "feycolor"],
+      "people": ["michel-mayeux"],
+      "photos": { "officialGallery": "https://fillistorf.ch/lausanne-vercol/", "count": 10 },
+      "verify": ["Interlocuteur(s) à publier pour Lausanne", "Services disponibles"]
+    }
+  ]
+}

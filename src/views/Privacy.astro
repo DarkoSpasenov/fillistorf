@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { type Lang, url } from '../lib/routes';
+import { t } from '../lib/i18n';
+import company from '../data/company.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const fr = lang === 'fr';
+const hq = company.headquarters;
+const S = fr ? [
+  ['Responsable du traitement', `${company.name.fr}, ${hq.street}, ${hq.zip} ${hq.city}. Contact : ${company.email}.`],
+  ['Cadre légal', 'Le traitement des données personnelles est régi par la loi fédérale sur la protection des données (LPD) et son ordonnance.'],
+  ['Données traitées via les formulaires', 'Formulaire de contact : type de demande, domaine, magasin, nom, prénom, entreprise, e-mail, téléphone, message et sélection de produits ou de teintes jointe. Candidature : poste souhaité, coordonnées, message et fichier PDF. Ces données servent uniquement à traiter votre demande et sont transmises au magasin ou au spécialiste concerné.'],
+  ['Candidatures', 'Les fichiers de candidature sont stockés hors de l’espace public du serveur, ne sont accessibles qu’aux personnes chargées du recrutement et sont supprimés lorsque le processus est terminé, sauf accord de votre part pour une conservation plus longue. Durée exacte à définir par Fillistorf.'],
+  ['Journaux du serveur', 'L’hébergeur enregistre des données techniques (adresse IP, date, page demandée, navigateur) nécessaires à la sécurité et au fonctionnement. Les scripts de formulaire conservent une empreinte anonymisée de l’adresse IP pendant une heure au maximum, uniquement pour limiter les envois abusifs.'],
+  ['Pas de cookies de suivi', 'Ce site n’utilise ni cookies publicitaires, ni outils de mesure d’audience, ni contenus intégrés de réseaux sociaux. Les polices de caractères sont hébergées sur le serveur du site.'],
+  ['Stockage local', 'Votre sélection de produits et votre palette du Color Lab sont enregistrées uniquement dans votre navigateur (localStorage). Elles ne sont transmises que si vous les joignez vous-même à un formulaire. Vous pouvez les supprimer à tout moment.'],
+  ['Photos du Color Lab', 'L’extraction de couleurs depuis une photo est réalisée entièrement dans votre navigateur. L’image n’est jamais envoyée à un serveur.'],
+  ['Liens externes', 'Les liens d’itinéraire (Google Maps, Apple Plans), les réseaux sociaux et les sites des fabricants ne sont ouverts que si vous cliquez dessus ; les règles de confidentialité de ces services s’appliquent alors.'],
+  ['Hébergement', 'Le site est hébergé par Infomaniak Network SA, en Suisse.'],
+  ['Vos droits', `Vous pouvez demander l’accès à vos données, leur rectification ou leur suppression en écrivant à ${company.email}.`],
+] : [
+  ['Verantwortliche Stelle', `${company.name.de}, ${hq.street}, ${hq.zip} ${hq.city}. Kontakt: ${company.email}.`],
+  ['Rechtsgrundlage', 'Die Bearbeitung von Personendaten richtet sich nach dem Bundesgesetz über den Datenschutz (DSG) und der zugehörigen Verordnung.'],
+  ['Daten aus Formularen', 'Kontaktformular: Art der Anfrage, Bereich, Filiale, Name, Vorname, Firma, E-Mail, Telefon, Nachricht und beigefügte Produkt- oder Farbtonauswahl. Bewerbung: gewünschte Stelle, Kontaktdaten, Nachricht und PDF-Datei. Diese Daten dienen ausschliesslich der Bearbeitung Ihrer Anfrage und werden an die zuständige Filiale oder Fachperson weitergeleitet.'],
+  ['Bewerbungen', 'Bewerbungsdateien werden ausserhalb des öffentlichen Serverbereichs gespeichert, sind nur für die mit der Rekrutierung betrauten Personen zugänglich und werden nach Abschluss des Verfahrens gelöscht, sofern Sie einer längeren Aufbewahrung nicht zustimmen. Genaue Dauer durch Fillistorf festzulegen.'],
+  ['Server-Logdateien', 'Der Hoster speichert technische Daten (IP-Adresse, Datum, aufgerufene Seite, Browser), die für Sicherheit und Betrieb nötig sind. Die Formularskripte speichern einen anonymisierten Hash der IP-Adresse höchstens eine Stunde lang, ausschliesslich zur Missbrauchsbegrenzung.'],
+  ['Keine Tracking-Cookies', 'Diese Website verwendet weder Werbe-Cookies noch Analyse-Tools noch eingebettete Social-Media-Inhalte. Die Schriften werden auf dem Server der Website gehostet.'],
+  ['Lokale Speicherung', 'Ihre Produktauswahl und Ihre Color-Lab-Palette werden ausschliesslich in Ihrem Browser (localStorage) gespeichert. Sie werden nur übermittelt, wenn Sie sie selbst einem Formular beifügen, und können jederzeit gelöscht werden.'],
+  ['Fotos im Color Lab', 'Die Farbextraktion aus einem Foto erfolgt vollständig in Ihrem Browser. Das Bild wird nie an einen Server gesendet.'],
+  ['Externe Links', 'Routenlinks (Google Maps, Apple Karten), soziale Netzwerke und Herstellerseiten werden nur geöffnet, wenn Sie darauf klicken; dann gelten die Datenschutzbestimmungen dieser Dienste.'],
+  ['Hosting', 'Die Website wird von der Infomaniak Network SA in der Schweiz gehostet.'],
+  ['Ihre Rechte', `Sie können Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen: ${company.email}.`],
+];
+---
+<Base lang={lang} title={d.privacy.title} description={d.privacy.description} routeKey="privacy">
+  <header class="page-head wrap">
+    <Breadcrumbs lang={lang} items={[{ label: d.privacy.h1.replace('.', '') }]} />
+    <h1 class="h1">{d.privacy.h1}</h1>
+  </header>
+  <div class="wrap legal prose">
+    <p class="notice">{fr ? 'Projet de déclaration rédigé par Relief selon le fonctionnement réel du site. À faire valider juridiquement par Fillistorf avant la mise en ligne.' : 'Entwurf von Relief auf Basis der tatsächlichen Funktionsweise der Website. Vor der Veröffentlichung von Fillistorf rechtlich zu prüfen.'}</p>
+    {S.map(([h, p]) => <><h2>{h}</h2><p>{p}</p></>)}
+    <p><a href={url('legal', lang)}>{d.legal.h1.replace('.', '')}</a></p>
+  </div>
+</Base>
+<style>
+  .legal { max-width: 860px; margin-inline: 0; padding-bottom: var(--section); }
+  @media (min-width: 1024px) { .legal { margin-left: max(var(--margin), calc((100vw - var(--maxw)) / 2 + var(--margin))); padding-inline: 0; } }
+  .legal .notice { margin-bottom: 2rem; }
+</style>

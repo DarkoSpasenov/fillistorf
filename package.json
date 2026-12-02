@@ -1,0 +1,35 @@
+{
+  "name": "fillistorf-site",
+  "version": "1.0.0",
+  "description": "Fillistorf \u2014 The Science of Color. Site statique Astro pour h\u00e9bergement Infomaniak (Apache/PHP).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/build.mjs",
+    "build:production": "node scripts/build.mjs --production",
+    "preview": "astro preview",
+    "check": "astro check",
+    "textures": "node scripts/generate-textures.mjs",
+    "media:import": "node scripts/import-official-media.mjs",
+    "test": "node tests/run-tests.mjs",
+    "package": "node scripts/package.mjs",
+    "icons": "node scripts/generate-icons.mjs"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "astro": "^5.18.2",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource-variable/archivo": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@types/three": "^0.170.0",
+    "potrace": "^2.1.8",
+    "typescript": "^5.9.3"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

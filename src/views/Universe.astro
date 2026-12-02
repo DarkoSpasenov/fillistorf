@@ -1,0 +1,260 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Texture from '../components/Texture.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactPerson from '../components/ContactPerson.astro';
+import FieldLines from '../components/FieldLines.astro';
+import CarConfigurator from '../components/tools/CarConfigurator.astro';
+import SurfaceTool from '../components/tools/SurfaceTool.astro';
+import StudioTool from '../components/tools/StudioTool.astro';
+import { type Lang, url } from '../lib/routes';
+import { t, L } from '../lib/i18n';
+import universes from '../data/universes.json';
+import products from '../data/products.json';
+import brands from '../data/brands.json';
+import team from '../data/team.json';
+import stores from '../data/stores.json';
+import company from '../data/company.json';
+
+interface Props { lang: Lang; param: string }
+const { lang, param } = Astro.props;
+const d = t(lang);
+const list = universes.universes;
+const i = list.findIndex((u) => u.id === param);
+const u = list[i] as (typeof list)[number] & { documents?: { label: { fr: string; de: string }; url: string }[]; storesNote?: { fr: string; de: string }; shortName?: { fr: string; de: string } };
+const next = list[(i + 1) % list.length];
+const prods = products.products.filter((p) => p.universes.includes(u.id));
+const sector = u.brandSector ? brands.sectors.find((s) => s.id === u.brandSector) : null;
+const brandMap: Record<string, { name: string; own?: boolean; note?: { fr: string; de: string } }> = brands.brands;
+const brandStores = (id: string) => stores.stores.filter((s) => s.brands.includes(id)).map((s) => s.shortName ?? s.name);
+const specialists = team.people.filter((p) => u.specialists.includes(p.id));
+const name = L(u.name, lang)!;
+const isDark = u.ink === '#FFFFFF';
+const title = `${name} — ${L(u.kicker, lang)}`;
+const description = `${L(u.headline, lang)} ${L(u.intro, lang)}`.slice(0, 158);
+---
+<Base lang={lang} title={title} description={description} routeKey="universe" routeParam={u.id} theme={isDark ? 'dark' : 'light'} bodyClass={`page-universe u-${u.id}`}>
+  <section class={`uhero ${isDark ? 'on-dark' : ''}`} style={`--u:${u.color};--uink:${u.ink};--acc:${u.accent}`}>
+    <Texture name={u.texture} class="uhero__tex" eager sizes="100vw" />
+    <div class="uhero__tint" aria-hidden="true"></div>
+    <div class="uhero__in wrap">
+      <Breadcrumbs lang={lang} items={[{ label: d.nav.universes, href: url('universes', lang) }, { label: name }]} />
+      <p class="uhero__idx mono">{u.index} / 06 — {L(u.kicker, lang)}</p>
+      <h1 class="mega uhero__title">{L(u.shortName ?? u.name, lang)}</h1>
+      <div class="uhero__foot">
+        <p class="uhero__headline">{L(u.headline, lang)}</p>
+        <p class="uhero__intro">{L(u.intro, lang)}</p>
+      </div>
+      <p class="uhero__gen mono">{d.common.generatedVisual}</p>
+    </div>
+  </section>
+
+  {u.id === 'sport' && (
+    <section class="ufield on-dark" data-field-host>
+      <Texture name="gazon" class="ufield__turf" />
+      <div class="wrap ufield__in">
+        <div class="ufield__copy">
+          <p class="index">FILLSPORT</p>
+          <h2 class="h2">{d.tools.field.title}</h2>
+          <p>{d.tools.field.text}</p>
+          <p class="ufield__league">{company.superLeague[lang]}</p>
+        </div>
+        <div class="ufield__pitch"><FieldLines label={d.tools.field.title} /></div>
+      </div>
+    </section>
+  )}
+
+  <section class="section uapps">
+    <div class="wrap grid">
+      <div class="uapps__head">
+        <p class="index">{d.universes.applications}</p>
+      </div>
+      <ol class="uapps__list">
+        {(L(u.applications, lang) || []).map((a, n) => (
+          <li data-reveal data-delay={(n % 6) * 40}><span class="mono">{String(n + 1).padStart(2, '0')}</span>{a}</li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {prods.length > 0 && (
+    <section class="section section--white uprods">
+      <div class="wrap">
+        <p class="index">{d.universes.productsTitle}</p>
+        <ul class="uprods__list">
+          {prods.map((p) => (
+            <li>
+              <a href={url('product', lang, p.slug)} class="uprod">
+                <span class="uprod__maker mono">{p.maker === 'fillistorf' ? d.common.madeBy : brandMap[p.maker]?.name}</span>
+                <span class="uprod__name">{lang === 'fr' ? p.name : p.nameDe}</span>
+                <span class="uprod__sum">{L(p.summary, lang)}</span>
+                <Icon name="arrow" size={22} class="uprod__arrow" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {u.tool !== 'field' && (
+    <section class={`section utool ${u.tool === 'car' || u.tool === 'studio' ? 'section--dark on-dark' : 'section--stone'}`} aria-labelledby="tool-title">
+      <div class="wrap">
+        <p class="index">{d.universes.experience}</p>
+        <h2 class="h2 utool__title" id="tool-title">
+          {u.tool === 'wall' && d.tools.wall.title}
+          {u.tool === 'car' && d.tools.car.title}
+          {u.tool === 'metal' && d.tools.metal.title}
+          {u.tool === 'wood' && d.tools.wood.title}
+          {u.tool === 'studio' && d.tools.studio.title}
+        </h2>
+        {u.tool === 'wall' && <p class="utool__hint">{d.tools.wall.hint}</p>}
+        {u.tool === 'wall' && <SurfaceTool lang={lang} id="wall" scenes={['wall', 'facade']} finishes={['matte', 'satin', 'gloss']} color="#B8AF9F" />}
+        {u.tool === 'car' && <CarConfigurator lang={lang} />}
+        {u.tool === 'metal' && <SurfaceTool lang={lang} id="metal" scenes={['metal']} finishes={['painted', 'texture', 'satin', 'gloss', 'brushed']} color="#5E6670" groups={['profonds', 'pigments', 'mineraux']} />}
+        {u.tool === 'wood' && <SurfaceTool lang={lang} id="wood" scenes={['wood']} finishes={['oil', 'matte', 'satin', 'gloss', 'stain']} color="#7A5236" groups={['nature', 'profonds']} />}
+        {u.tool === 'studio' && <StudioTool lang={lang} />}
+      </div>
+    </section>
+  )}
+
+  {sector && (
+    <section class="section ubrands">
+      <div class="wrap grid">
+        <div class="ubrands__head">
+          <p class="index">{d.universes.brandsTitle}</p>
+          <p class="ubrands__note">{d.universes.brandsNote}</p>
+        </div>
+        <ul class="ubrands__list">
+          {sector.brands.map((b) => {
+            const br = brandMap[b]; const where = brandStores(b);
+            return (
+              <li>
+                <span class="ubrands__name">{br.name}</span>
+                {br.own && <span class="mono ubrands__own">{d.common.madeBy}</span>}
+                {where.length > 0 && <span class="ubrands__where">{d.products.brandStores} : {where.join(', ')}</span>}
+                {br.note && <span class="ubrands__where">{L(br.note, lang)}</span>}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {(specialists.length > 0 || u.documents || u.storesNote) && (
+    <section class="section section--white uspec">
+      <div class="wrap grid">
+        <div class="uspec__head">
+          <p class="index">{d.common.specialists}</p>
+          {specialists.length > 0 && <p class="uspec__lead">{d.universes.specialistText}</p>}
+          {u.storesNote && <p class="uspec__lead">{L(u.storesNote, lang)}</p>}
+        </div>
+        <div class="uspec__people">
+          {specialists.map((p) => <ContactPerson lang={lang} person={p} />)}
+          {u.documents && (
+            <div class="uspec__docs">
+              <p class="mono">{d.common.documents}</p>
+              <ul>{u.documents.map((doc) => <li><a href={doc.url} rel="noopener noreferrer" target="_blank"><Icon name="external" size={16} />{L(doc.label, lang)}<span class="sr-only"> {d.common.external}</span></a></li>)}</ul>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="ucta">
+    <div class="wrap ucta__grid">
+      <a class="btn btn--red" href={`${url('contact', lang)}?domaine=${u.id}`}>{d.common.requestInfo}<Icon name="arrow" class="arrow" /></a>
+      <a class="btn btn--ghost" href={url('stores', lang)}>{d.home.hero.cta2}<Icon name="pin" class="arrow" /></a>
+    </div>
+  </section>
+
+  <a class={`unext ${next.ink === '#FFFFFF' ? 'on-dark' : ''}`} href={url('universe', lang, next.id)} style={`--u:${next.color};--uink:${next.ink}`}>
+    <span class="wrap unext__in">
+      <span class="mono">{d.universes.next} — {next.index}</span>
+      <span class="mega unext__name">{L(next.shortName ?? next.name, lang)}</span>
+      <Icon name="arrow" size={48} class="unext__arrow" />
+    </span>
+  </a>
+</Base>
+
+<script>
+  import { initField } from '../scripts/field';
+  initField();
+</script>
+
+<style>
+  .uhero { position: relative; min-height: min(92svh, 980px); display: grid; align-items: end; background: var(--u); color: var(--uink); overflow: hidden; isolation: isolate; }
+  :global(.uhero__tex) { position: absolute; inset: 0; z-index: -2; }
+  :global(.uhero__tex) :global(img) { width: 100%; height: 100%; object-fit: cover; animation: uzoom 18s var(--ease-out) both; }
+  @keyframes uzoom { from { transform: scale(1.15); } to { transform: scale(1); } }
+  .uhero__tint { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--u) 35%, transparent) 0%, color-mix(in srgb, var(--u) 88%, transparent) 70%); }
+  .uhero__in { padding-top: calc(var(--header-h) + 2rem); padding-bottom: clamp(2rem, 5vw, 4rem); display: grid; gap: 1.25rem; }
+  .uhero__title { font-size: clamp(3.2rem, .5rem + 12vw, 15rem); overflow-wrap: anywhere; hyphens: auto; }
+  .js .uhero__title { animation: heroIn 1.1s var(--ease-paint) both; }
+  @keyframes heroIn { from { clip-path: inset(0 0 100% 0); transform: translateY(.2em); } to { clip-path: inset(0 0 -10% 0); transform: none; } }
+  .uhero__foot { display: grid; gap: 1rem; border-top: 1px solid currentColor; padding-top: 1.5rem; }
+  .uhero__headline { font-size: var(--fs-h3); font-weight: 680; font-stretch: 88%; line-height: 1.1; margin: 0; max-width: 22ch; }
+  .uhero__intro { max-width: 58ch; margin: 0; }
+  .uhero__gen { opacity: .75; }
+  @media (min-width: 1024px) { .uhero__foot { grid-template-columns: 1fr 1fr; gap: var(--gutter); } }
+
+  .ufield { position: relative; padding-block: var(--section); background: var(--turf); color: #fff; overflow: hidden; isolation: isolate; }
+  :global(.ufield__turf) { position: absolute; inset: 0; z-index: -1; }
+  :global(.ufield__turf) :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .ufield__in { display: grid; gap: 3rem; align-items: center; }
+  .ufield__copy .h2 { margin: 1.5rem 0; }
+  .ufield__league { margin-top: 1.5rem; padding-left: 1rem; border-left: 3px solid #fff; }
+  @media (min-width: 1024px) { .ufield__in { grid-template-columns: 4fr 8fr; } }
+
+  .uapps__head { grid-column: 1 / -1; margin-bottom: 2rem; }
+  .uapps__list { grid-column: 1 / -1; columns: 1; column-gap: var(--gutter); }
+  .uapps__list li { break-inside: avoid; display: flex; gap: 1rem; align-items: baseline; padding: .9rem 0; border-bottom: 1px solid var(--line-strong); font-size: clamp(1.2rem, 1rem + .8vw, 1.8rem); font-weight: 650; font-stretch: 85%; }
+  .uapps__list .mono { color: var(--pigment); min-width: 2rem; }
+  @media (min-width: 768px) { .uapps__list { columns: 2; } }
+  @media (min-width: 1280px) { .uapps__list { columns: 3; } }
+
+  .uprods__list { border-top: 1px solid var(--carbon); margin-top: 2rem; }
+  .uprod { display: grid; grid-template-columns: 1fr auto; gap: .25rem 1rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line-strong); text-decoration: none; }
+  .uprod__maker { color: var(--ink-mute); }
+  .uprod__name { font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); font-weight: 800; font-stretch: 72%; line-height: 1; grid-column: 1; }
+  .uprod__sum { grid-column: 1; color: var(--ink-soft); max-width: 70ch; }
+  .uprod :global(.uprod__arrow) { grid-column: 2; grid-row: 1 / 4; align-self: center; transition: transform var(--t-med) var(--ease-out); }
+  .uprod:hover :global(.uprod__arrow) { transform: translateX(6px); }
+  .uprod:hover .uprod__name { color: var(--pigment); }
+  @media (min-width: 1024px) { .uprod { grid-template-columns: 12rem 1fr 1.2fr auto; align-items: baseline; } .uprod__maker { grid-column: 1; } .uprod__name { grid-column: 2; } .uprod__sum { grid-column: 3; } .uprod :global(.uprod__arrow) { grid-column: 4; grid-row: 1; } }
+
+  .utool__title { margin: 1.5rem 0 1rem; max-width: 18ch; }
+  .utool__hint { margin-bottom: 2rem; color: var(--ink-soft); }
+
+  .ubrands__head { grid-column: 1 / -1; margin-bottom: 2rem; }
+  .ubrands__note { color: var(--ink-soft); margin-top: 1rem; max-width: 50ch; }
+  .ubrands__list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); border-top: 1px solid var(--carbon); }
+  .ubrands__list li { padding: 1.5rem 1rem 1.5rem 0; border-bottom: 1px solid var(--line-strong); display: grid; gap: .35rem; align-content: start; }
+  .ubrands__name { font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem); font-weight: 800; font-stretch: 70%; line-height: 1; }
+  .ubrands__own { color: var(--pigment); }
+  .ubrands__where { font-size: .85rem; color: var(--ink-soft); }
+  @media (min-width: 1024px) { .ubrands__head { grid-column: 1 / 5; } .ubrands__list { grid-column: 5 / 13; } }
+
+  .uspec__head { grid-column: 1 / -1; margin-bottom: 1.5rem; }
+  .uspec__lead { margin-top: 1rem; max-width: 40ch; color: var(--ink-soft); }
+  .uspec__people { grid-column: 1 / -1; display: grid; gap: 1rem; }
+  .uspec__docs { border-top: 1px solid currentColor; padding-top: 1.5rem; }
+  .uspec__docs ul { margin-top: .75rem; display: grid; gap: .5rem; }
+  .uspec__docs a { display: inline-flex; gap: .5rem; align-items: center; }
+  @media (min-width: 1024px) { .uspec__head { grid-column: 1 / 5; } .uspec__people { grid-column: 6 / 13; } }
+
+  .ucta { padding-block: 3rem; }
+  .ucta__grid { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+  .unext { display: block; background: var(--u); color: var(--uink); text-decoration: none; padding-block: clamp(3rem, 2rem + 5vw, 7rem); position: relative; overflow: hidden; }
+  .unext::before { content: ''; position: absolute; inset: 0; background: var(--carbon); transform: scaleY(0); transform-origin: bottom; transition: transform .8s var(--ease-paint); }
+  .unext:hover::before { transform: scaleY(1); }
+  .unext:hover { color: #fff; }
+  .unext__in { position: relative; display: grid; gap: 1rem; }
+  .unext__name { font-size: clamp(3rem, 1rem + 9vw, 11rem); }
+  .unext :global(.unext__arrow) { justify-self: end; transition: transform var(--t-med) var(--ease-out); }
+  .unext:hover :global(.unext__arrow) { transform: translateX(10px); }
+</style>

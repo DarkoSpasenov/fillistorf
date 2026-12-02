@@ -1,0 +1,109 @@
+---
+import SwatchPicker from '../SwatchPicker.astro';
+import Texture from '../Texture.astro';
+import { type Lang } from '../../lib/routes';
+import { t } from '../../lib/i18n';
+interface Props { lang: Lang; id?: string }
+const { lang, id = 'car' } = Astro.props;
+const d = t(lang);
+const c = d.tools.car;
+---
+<div class="tool car on-dark" data-car>
+  <div class="tool__stage car__stage">
+    <canvas data-car-canvas aria-label={`${c.title}. ${c.rotate}`} role="img"></canvas>
+    <div class="car__fallback" data-car-fallback>
+      <Texture name="carrosserie-metal" class="car__fb-img" />
+      <span class="car__fb-tint" data-car-tint></span>
+      <p class="car__fb-msg">{c.fallback}</p>
+    </div>
+    <button type="button" class="btn btn--light btn--sm car__load" data-car-load hidden>{c.load}</button>
+    <p class="car__status mono" data-car-status aria-live="polite"></p>
+    <span class="split__tag split__tag--a mono" data-car-tag-a hidden>A</span>
+    <span class="split__tag split__tag--b mono" data-car-tag-b hidden>B</span>
+    <p class="car__hint mono">{c.rotate}</p>
+  </div>
+  <div class="tool__panel">
+    <div>
+      <span class="tool__label">{c.finish}</span>
+      <div class="seg" role="group" aria-label={c.finish} data-car-finish>
+        <button type="button" data-v="gloss" aria-pressed="true">{c.gloss}</button>
+        <button type="button" data-v="matte" aria-pressed="false">{c.matte}</button>
+        <button type="button" data-v="metallic" aria-pressed="false">{c.metallic}</button>
+        <button type="button" data-v="pearl" aria-pressed="false">{c.pearl}</button>
+      </div>
+    </div>
+    <SwatchPicker lang={lang} id={`${id}-sp`} value="#8E0F1B" groups={['pigments', 'profonds']} />
+    <div>
+      <span class="tool__label">{c.compare}</span>
+      <p class="car__small">{c.compareHint}</p>
+      <div class="cluster">
+        <button type="button" class="btn btn--sm btn--ghost" data-car-memo>{c.memorize}</button>
+        <button type="button" class="btn btn--sm btn--ghost" data-car-compare aria-pressed="false" disabled>{c.compare} A | B</button>
+        <button type="button" class="btn btn--sm btn--ghost" data-car-reset>{c.resetView}</button>
+      </div>
+    </div>
+    <p class="notice">{d.common.simulation}</p>
+    <p class="car__small mono">{c.model}</p>
+  </div>
+</div>
+<style>
+  .car { color: var(--mineral); }
+  .car__stage { aspect-ratio: 16 / 10; background: radial-gradient(ellipse at 50% 35%, #3a3a3a 0%, #1c1c1c 55%, #111 100%); min-height: 300px; }
+  .car__stage canvas { position: absolute; inset: 0; touch-action: none; }
+  .car__fallback { position: absolute; inset: 0; display: none; }
+  .car.is-fallback .car__fallback { display: block; }
+  :global(.car__fb-img) :global(img) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.2); }
+  :global(.car__fb-img) { position: absolute; inset: 0; }
+  .car__fb-tint { position: absolute; inset: 0; mix-blend-mode: multiply; background: #8E0F1B; }
+  .car__fb-msg { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; background: rgba(0,0,0,.6); padding: .75rem; font-size: .9rem; }
+  .car__load { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .car__status { position: absolute; left: 1rem; top: 1rem; color: #CFC8BD; }
+  .car__hint { position: absolute; right: 1rem; bottom: .75rem; color: #A39C92; text-transform: none; letter-spacing: 0; }
+  .car__small { font-size: .85rem; color: #CFC8BD; margin-bottom: .6rem; }
+  .car .notice { color: #DDD6CC; }
+</style>
+<script>
+  import type { CarFinish, CarState } from '../../scripts/car';
+  document.querySelectorAll<HTMLElement>('[data-car]').forEach((root) => {
+    const canvas = root.querySelector<HTMLCanvasElement>('[data-car-canvas]')!;
+    const status = root.querySelector<HTMLElement>('[data-car-status]')!;
+    const loadBtn = root.querySelector<HTMLButtonElement>('[data-car-load]')!;
+    const tint = root.querySelector<HTMLElement>('[data-car-tint]')!;
+    const sp = root.querySelector<HTMLElement>('[data-swatch-picker]')!;
+    const memo = root.querySelector<HTMLButtonElement>('[data-car-memo]')!;
+    const cmp = root.querySelector<HTMLButtonElement>('[data-car-compare]')!;
+    const tagA = root.querySelector<HTMLElement>('[data-car-tag-a]')!, tagB = root.querySelector<HTMLElement>('[data-car-tag-b]')!;
+    let state: CarState = { color: sp.dataset.value || '#8E0F1B', finish: 'gloss' };
+    let saved: CarState | null = null;
+    let api: { set(s: CarState): void; compare(a: CarState | null): void; reset(): void; dispose(): void } | null = null;
+    const hasGL = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
+    const apply = () => { tint.style.background = state.color; api?.set(state); if (cmp.getAttribute('aria-pressed') === 'true') api?.compare(saved); };
+    const load = async () => {
+      if (api || !hasGL) return;
+      loadBtn.hidden = true; status.textContent = loadBtn.dataset.loading || '…';
+      try {
+        const { createCar } = await import('../../scripts/car');
+        api = createCar(canvas, state); status.textContent = '';
+        window.addEventListener('pagehide', () => api?.dispose(), { once: true });
+      } catch (e) { console.warn(e); root.classList.add('is-fallback'); status.textContent = ''; }
+    };
+    if (!hasGL) root.classList.add('is-fallback');
+    else {
+      const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+      if (nav.connection?.saveData) { loadBtn.hidden = false; loadBtn.addEventListener('click', load); }
+      else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '300px' }).observe(canvas);
+    }
+    sp.addEventListener('color', (e) => { state = { ...state, color: (e as CustomEvent).detail }; apply(); });
+    root.querySelectorAll<HTMLButtonElement>('[data-car-finish] button').forEach((b) => b.addEventListener('click', () => {
+      root.querySelectorAll('[data-car-finish] button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      state = { ...state, finish: b.dataset.v as CarFinish }; apply();
+    }));
+    memo.addEventListener('click', () => { saved = { ...state }; cmp.disabled = false; memo.textContent = `A : ${state.color}`; });
+    cmp.addEventListener('click', () => {
+      const on = cmp.getAttribute('aria-pressed') !== 'true'; cmp.setAttribute('aria-pressed', String(on));
+      tagA.hidden = tagB.hidden = !on; api?.compare(on ? saved : null);
+    });
+    root.querySelector('[data-car-reset]')?.addEventListener('click', () => api?.reset());
+    apply();
+  });
+</script>

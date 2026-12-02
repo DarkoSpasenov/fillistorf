@@ -1,0 +1,86 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SearchDialog from '../components/SearchDialog.astro';
+import { type Lang, alternates } from '../lib/routes';
+import { t } from '../lib/i18n';
+import company from '../data/company.json';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  routeKey: string;
+  routeParam?: string;
+  jsonld?: object[];
+  ogImage?: string;
+  theme?: 'light' | 'dark';
+  bodyClass?: string;
+  bare?: boolean;
+}
+const { lang, title, description, routeKey, routeParam, jsonld = [], ogImage = '/media/og/fillistorf-og.jpg', theme = 'light', bodyClass = '', bare = false } = Astro.props;
+const d = t(lang);
+const indexable = import.meta.env.INDEXABLE === 'true' || process.env.INDEXABLE === 'true';
+const site = Astro.site!.toString().replace(/\/$/, '');
+const alts = routeKey === '404' ? null : alternates(routeKey, routeParam);
+const canonical = alts ? site + alts[lang] : null;
+const fullTitle = title.includes('Fillistorf') ? title : `${title} | Fillistorf`;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${site}/#organization`,
+  name: company.name[lang],
+  alternateName: [company.name.fr, company.name.de, 'Fillistorf'],
+  url: `${site}${lang === 'fr' ? '/' : '/de/'}`,
+  logo: `${site}/media/logo/fillistorf-logo-officiel.png`,
+  email: company.email,
+  telephone: company.phone,
+  address: { '@type': 'PostalAddress', streetAddress: company.headquarters.street, postalCode: company.headquarters.zip, addressLocality: company.headquarters.city, addressRegion: 'FR', addressCountry: 'CH' },
+  sameAs: company.social.map((s) => s.url),
+};
+const ld = [org, ...jsonld];
+---
+<!doctype html>
+<html lang={lang === 'fr' ? 'fr-CH' : 'de-CH'} class="no-js" data-theme={theme}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  {!indexable && <meta name="robots" content="noindex, nofollow" />}
+  {canonical && <link rel="canonical" href={canonical} />}
+  {alts && <link rel="alternate" hreflang="fr-CH" href={site + alts.fr} />}
+  {alts && <link rel="alternate" hreflang="de-CH" href={site + alts.de} />}
+  {alts && <link rel="alternate" hreflang="x-default" href={site + alts.fr} />}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={d.meta.siteName} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  {canonical && <meta property="og:url" content={canonical} />}
+  <meta property="og:image" content={site + ogImage} />
+  <meta property="og:locale" content={lang === 'fr' ? 'fr_CH' : 'de_CH'} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#171717" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <script is:inline src="/js/boot.js"></script>
+</head>
+<body class={bodyClass}>
+  <a class="skip-link" href="#main">{d.nav.skip}</a>
+  {!bare && <Header lang={lang} routeKey={routeKey} routeParam={routeParam} theme={theme} />}
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+  {!bare && <Footer lang={lang} indexable={indexable} alt={alts} />}
+  {!bare && <SearchDialog lang={lang} />}
+  <script>
+    import '../scripts/site.ts';
+  </script>
+</body>
+</html>

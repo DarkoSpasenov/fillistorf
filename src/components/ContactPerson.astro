@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import { type Lang, url } from '../lib/routes';
+import { t, L } from '../lib/i18n';
+import stores from '../data/stores.json';
+interface Person { id: string; name: string; role: { fr: string; de: string }; mobile?: string; mobileDisplay?: string; phone?: string; phoneDisplay?: string; email?: string; stores?: string[] }
+interface Props { lang: Lang; person: Person; dark?: boolean }
+const { lang, person: p, dark = false } = Astro.props;
+const d = t(lang);
+const where = (p.stores || []).map((id) => stores.stores.find((s) => s.id === id)).filter(Boolean) as typeof stores.stores;
+const allStores = where.length === stores.stores.length;
+---
+<article class={`person ${dark ? 'on-dark' : ''}`}>
+  <div class="person__mono" aria-hidden="true">{p.name.split(' ').map((w) => w[0]).join('')}</div>
+  <div class="person__body">
+    <p class="mono person__role">{L(p.role, lang)}</p>
+    <h3 class="person__name">{p.name}</h3>
+    {where.length > 0 && <p class="person__where">{d.common.availableIn} : {allStores ? d.common.allStores.toLowerCase() : where.map((s) => s.shortName ?? s.name).join(', ')}</p>}
+    <ul class="person__links">
+      {p.mobile && <li><a href={`tel:${p.mobile}`}><Icon name="phone" size={16} /><span class="sr-only">{d.common.mobile} </span>{p.mobileDisplay}</a></li>}
+      {p.phone && <li><a href={`tel:${p.phone}`}><Icon name="phone" size={16} /><span class="sr-only">{d.common.phone} </span>{p.phoneDisplay}</a></li>}
+      {p.email && <li><a href={`mailto:${p.email}`}><Icon name="mail" size={16} />{p.email}</a></li>}
+    </ul>
+    <a class="link-arrow" href={`${url('contact', lang)}?interlocuteur=${p.id}`}>{d.common.write}<Icon name="arrow" size={16} /></a>
+  </div>
+</article>
+<style>
+  .person { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; padding: 1.5rem 0; border-top: 1px solid currentColor; }
+  .person__links a { overflow-wrap: anywhere; }
+  @media (max-width: 359px) { .person { gap: .8rem; } .person__mono { width: 56px; height: 56px; font-size: 1.3rem; } }
+  .person__mono { width: 72px; height: 72px; display: grid; place-items: center; background: var(--carbon); color: var(--white); font-weight: 800; font-stretch: 70%; font-size: 1.6rem; }
+  .on-dark .person__mono { background: var(--white); color: var(--carbon); }
+  .person__name { font-size: 1.6rem; font-weight: 760; font-stretch: 82%; margin: .25rem 0 .5rem; }
+  .person__role { opacity: .8; }
+  .person__where { font-size: .92rem; margin-bottom: .75rem; }
+  .person__links { display: grid; gap: .35rem; margin-bottom: 1rem; }
+  .person__links a { display: inline-flex; gap: .5rem; align-items: center; min-height: 32px; text-decoration: none; font-family: var(--font-mono); font-size: .88rem; }
+  .person__links a:hover { text-decoration: underline; }
+</style>

@@ -1,0 +1,163 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import HoursTable from '../components/HoursTable.astro';
+import ContactPerson from '../components/ContactPerson.astro';
+import Texture from '../components/Texture.astro';
+import { type Lang, url } from '../lib/routes';
+import { t, L, formatDate } from '../lib/i18n';
+import { hoursSpec } from '../lib/hours';
+import { directions } from '../lib/directions';
+import { inkOn } from '../lib/color';
+import stores from '../data/stores.json';
+import services from '../data/services.json';
+import brands from '../data/brands.json';
+import team from '../data/team.json';
+import company from '../data/company.json';
+interface Props { lang: Lang; param: string }
+const { lang, param } = Astro.props;
+const d = t(lang);
+const s = d.stores;
+const st = stores.stores.find((x) => x.id === param)!;
+const ink = inkOn(st.color);
+const dir = directions(st);
+const people = team.people.filter((p) => st.people.includes(p.id) && (p as any).publish !== false);
+const svc = services.services.filter((v) => (st.services as string[]).includes(v.id));
+const brandMap = brands.brands as Record<string, { name: string }>;
+const others = stores.stores.filter((x) => x.id !== st.id);
+const closures = (st.closures as { from: string; to?: string; label?: { fr: string; de: string } }[]).filter((c) => (c.to ?? c.from) >= new Date().toISOString().slice(0, 10));
+const site = Astro.site!.toString().replace(/\/$/, '');
+const jsonld = {
+  '@context': 'https://schema.org', '@type': st.id === 'tentlingen' ? ['Store', 'LocalBusiness'] : 'Store',
+  '@id': `${site}${url('store', lang, st.id)}#store`,
+  name: `${st.id === 'lausanne' ? 'Vercol Vernis-Couleurs' : 'Fillistorf'} ${st.city}`,
+  parentOrganization: { '@id': `${site}/#organization` },
+  url: `${site}${url('store', lang, st.id)}`, telephone: st.phone, email: st.email,
+  address: { '@type': 'PostalAddress', streetAddress: st.street, postalCode: st.zip, addressLocality: st.city, addressRegion: st.canton, addressCountry: 'CH' },
+  openingHoursSpecification: hoursSpec(st.hours),
+};
+---
+<Base lang={lang} title={`${st.shortName ?? st.name} — ${L(st.kind, lang)}`} description={`${L(st.kind, lang)} Fillistorf : ${st.street}, ${st.zip} ${st.city}. ${d.common.phone} ${st.phoneDisplay}.`} routeKey="store" routeParam={st.id} jsonld={[jsonld]}>
+  <header class="sth" style={`--c:${st.color};--ci:${ink}`}>
+    <div class="wrap sth__in">
+      <Breadcrumbs lang={lang} items={[{ label: d.nav.stores, href: url('stores', lang) }, { label: st.shortName ?? st.name }]} />
+      <p class="mono sth__kind">{L(st.kind, lang)}</p>
+      <h1 class="sth__name">{st.shortName ?? st.name}</h1>
+      {st.legalName && <p class="sth__legal">{st.legalName === company.name.fr || st.legalName === company.name.de ? L(company.name, lang) : st.id === 'lausanne' ? `${company.subsidiary.name}, ${L(company.subsidiary.note, lang)!.toLowerCase()}` : st.legalName}</p>}
+    </div>
+  </header>
+
+  <div class="wrap std">
+    <section class="std__main" aria-labelledby="std-contact">
+      <h2 class="sr-only" id="std-contact">{d.common.address}</h2>
+      <address class="std__addr">{st.street}<br />{st.zip} {st.city}</address>
+      <ul class="std__lines">
+        <li><span class="mono">{d.common.phone}</span><a href={`tel:${st.phone}`}>{st.phoneDisplay}</a></li>
+        {st.fax && <li><span class="mono">{d.common.fax}</span><span>{st.fax}</span></li>}
+        <li><span class="mono">{d.common.email}</span><a href={`mailto:${st.email}`}>{st.email}</a></li>
+      </ul>
+      <div class="cluster std__act">
+        <a class="btn btn--red" href={`tel:${st.phone}`}><Icon name="phone" size={18} />{d.common.call}</a>
+        <a class="btn btn--ghost" href={dir.google} rel="noopener noreferrer" target="_blank"><Icon name="route" size={18} />{d.common.directions} — Google Maps<span class="sr-only"> {d.common.external}</span></a>
+        <a class="btn btn--ghost" href={dir.apple} rel="noopener noreferrer" target="_blank"><Icon name="route" size={18} />{lang === 'fr' ? 'Apple Plans' : 'Apple Karten'}<span class="sr-only"> {d.common.external}</span></a>
+        <a class="btn btn--ghost" href={`${url('contact', lang)}?type=magasin&magasin=${st.id}#formulaire`}><Icon name="mail" size={18} />{d.common.contactStore}</a>
+      </div>
+    </section>
+    <section class="std__hours" aria-labelledby="std-hours">
+      <h2 class="mono std__h" id="std-hours"><Icon name="clock" size={16} /> {d.common.hours}</h2>
+      <HoursTable lang={lang} hours={st.hours} />
+      <h3 class="mono std__h std__h--sub">{s.closures}</h3>
+      {closures.length ? (
+        <ul class="std__closures">{closures.map((c) => <li>{formatDate(c.from, lang)}{c.to && c.to !== c.from && <> – {formatDate(c.to, lang)}</>}{c.label && <> : {L(c.label, lang)}</>}</li>)}</ul>
+      ) : <p class="std__muted">{s.noClosures}</p>}
+    </section>
+  </div>
+
+  <section class="section section--stone">
+    <div class="wrap std__grid">
+      {st.functions && (
+        <div>
+          <h2 class="h3">{s.functions}</h2>
+          <ul class="std__fn">{(L(st.functions, lang) || []).map((f) => <li>{f}</li>)}</ul>
+        </div>
+      )}
+      {svc.length > 0 && (
+        <div>
+          <h2 class="h3">{d.nav.services}</h2>
+          <ul class="std__svc">{svc.map((v) => <li style={`--c:${v.color}`}><a href={`${url('services', lang)}#${v.id}`}>{L(v.title, lang)}</a></li>)}</ul>
+          <p class="std__muted">{s.servicesNote}</p>
+        </div>
+      )}
+      {st.brands.length > 0 && (
+        <div>
+          <h2 class="h3">{d.common.brands}</h2>
+          <ul class="std__brands">{(st.brands as string[]).map((b) => <li>{brandMap[b]?.name ?? b}</li>)}</ul>
+          <a class="link-arrow" href={`${url('products', lang)}#marques`}>{d.products.brandsH}<Icon name="arrow" size={16} /></a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {people.length > 0 && (
+    <section class="section wrap" aria-labelledby="std-people">
+      <h2 class="h2" id="std-people">{d.common.specialists}</h2>
+      <div class="std__people">{people.map((p) => <ContactPerson lang={lang} person={p} />)}</div>
+    </section>
+  )}
+
+  <section class="section section--dark" aria-labelledby="std-gal">
+    <div class="wrap">
+      <h2 class="h3" id="std-gal">{s.gallery}</h2>
+      <div class="std__gal">
+        <div class="media-slot"><Texture name="beton-mineral" sizes="(min-width: 768px) 50vw, 100vw" /><span class="media-slot__label">{d.common.photoToCome} — {s.galleryNote}</span></div>
+        <div class="media-slot std__gal-b" style={`background:${st.color};color:${ink}`} aria-hidden="true"><span class="std__gal-city">{st.city}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="section wrap" aria-labelledby="std-others">
+    <h2 class="mono" id="std-others">{s.otherStores}</h2>
+    <ul class="std__others">
+      {others.map((o) => <li style={`--c:${o.color}`}><a href={url('store', lang, o.id)}><span class="std__o-name">{o.shortName ?? o.name}</span><span class="mono">{L(o.kind, lang)}</span></a></li>)}
+    </ul>
+  </nav>
+</Base>
+<style>
+  .sth { background: var(--c); color: var(--ci); padding-top: calc(var(--header-h) + clamp(2rem, 1.5rem + 3vw, 5rem)); padding-bottom: clamp(2rem, 1.5rem + 3vw, 5rem); }
+  .sth :global(nav a), .sth :global(nav span) { color: inherit; }
+  .sth__kind { margin-top: 1.5rem; }
+  .sth__name { font-size: clamp(3.4rem, 1rem + 11vw, 14rem); font-weight: 830; font-stretch: 62%; line-height: .8; letter-spacing: -.035em; text-transform: uppercase; margin: .4rem 0 0; overflow-wrap: anywhere; }
+  .sth__legal { margin-top: 1rem; font-weight: 600; }
+  .std { display: grid; gap: 3rem var(--gutter); padding-block: clamp(3rem, 2rem + 3vw, 6rem); }
+  @media (min-width: 1024px) { .std { grid-template-columns: 6fr 5fr; } }
+  .std__addr { font-style: normal; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.8rem); font-weight: 720; font-stretch: 78%; line-height: 1.05; }
+  .std__lines { list-style: none; padding: 0; margin: 2rem 0; border-top: 1px solid var(--carbon); }
+  .std__lines li { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .std__lines .mono { color: var(--ink-mute); }
+  .std__lines a { font-weight: 650; font-size: 1.1rem; overflow-wrap: anywhere; }
+  .std__h { display: flex; gap: .4rem; align-items: center; color: var(--ink-mute); margin: 0 0 .8rem; font-weight: 500; }
+  .std__h--sub { margin-top: 2rem; }
+  .std__muted { color: var(--ink-soft); font-size: .9rem; }
+  .std__closures { padding-left: 1.1rem; }
+  .std__grid { display: grid; gap: 3rem var(--gutter); }
+  @media (min-width: 1024px) { .std__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .std__grid .h3 { margin-bottom: 1rem; }
+  .std__fn, .std__svc, .std__brands { list-style: none; padding: 0; margin: 0 0 1rem; }
+  .std__fn li { padding: .45rem 0; border-bottom: 1px solid rgba(0,0,0,.14); font-weight: 600; }
+  .std__svc li { padding: .45rem 0 .45rem 1rem; border-left: 4px solid var(--c); margin-bottom: .3rem; }
+  .std__brands { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
+  .std__brands li { font-size: 1.3rem; font-weight: 750; font-stretch: 75%; }
+  .std__people { display: grid; gap: 0 var(--gutter); margin-top: 1.5rem; }
+  @media (min-width: 768px) { .std__people { grid-template-columns: 1fr 1fr; } }
+  .std__gal { display: grid; gap: 2px; margin-top: 1.5rem; }
+  @media (min-width: 768px) { .std__gal { grid-template-columns: 2fr 1fr; } }
+  .std__gal .media-slot { aspect-ratio: 16 / 10; }
+  .std__gal-b { display: grid; place-items: end start; padding: 1rem; }
+  .std__gal-city { font-size: clamp(2rem, 1rem + 3vw, 4rem); font-weight: 820; font-stretch: 62%; text-transform: uppercase; line-height: .85; }
+  .std__others { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 2px; }
+  @media (min-width: 768px) { .std__others { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .std__others a { display: grid; gap: .3rem; padding: 1.2rem 0 1rem; border-top: 6px solid var(--c); text-decoration: none; }
+  .std__o-name { font-size: 1.8rem; font-weight: 800; font-stretch: 66%; text-transform: uppercase; line-height: .9; }
+  .std__others a:hover .std__o-name { color: var(--pigment-deep); }
+</style>

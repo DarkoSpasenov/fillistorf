@@ -1,0 +1,123 @@
+# =====================================================================
+# Fillistorf — configuration Apache pour hébergement Infomaniak (mutualisé)
+# Directives limitées à celles autorisées en .htaccess (AllowOverride),
+# toutes les extensions optionnelles sont protégées par <IfModule>.
+# =====================================================================
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html index.php
+AddDefaultCharset utf-8
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
+
+# ---------- Types MIME (médias, polices, 3D)
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+  AddType font/woff2 .woff2
+  AddType model/gltf-binary .glb
+  AddType model/gltf+json .gltf
+  AddType application/manifest+json .webmanifest
+  AddType video/mp4 .mp4
+  AddType video/webm .webm
+  AddType application/xml .xml
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # ---------- HTTPS (activé : Infomaniak fournit le certificat Let's Encrypt)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # ---------- Domaine canonique (à décommenter après validation du domaine final)
+  # RewriteCond %{HTTP_HOST} ^fillistorf\.ch$ [NC]
+  # RewriteRule ^ https://www.fillistorf.ch%{REQUEST_URI} [R=301,L]
+
+  # ---------- Anciennes adresses WordPress : contenu retiré (410), y compris les pages de spam indexées
+  RewriteRule ^(wp-admin|wp-includes|wp-content|wp-json)(/.*)?$ - [G,L,NC]
+  RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-cron\.php|wp-config\.php|readme\.html|license\.txt)$ - [G,L,NC]
+  RewriteRule ^(de/)?(feed|comments/feed)/?$ - [G,L,NC]
+  RewriteCond %{QUERY_STRING} (^|&)(p|page_id|s|feed)= [NC]
+  RewriteRule ^$ /? [R=301,L]
+
+  # ---------- Redirections des anciennes URL vers la nouvelle structure (301)
+  RewriteRule ^de/accueil/?$ /de/ [R=301,L,NC]
+  RewriteRule ^sample-page/?$ /produits/ [R=301,L,NC]
+  RewriteRule ^de/unsere-produkte/?$ /de/produkte/ [R=301,L,NC]
+  RewriteRule ^nos-prestations/?$ /services/ [R=301,L,NC]
+  RewriteRule ^de/unsere-dienstleistungen/?$ /de/dienstleistungen/ [R=301,L,NC]
+  RewriteRule ^nos-succursales/?$ /magasins/ [R=301,L,NC]
+  RewriteRule ^action-et-news/?$ /actualites/ [R=301,L,NC]
+  RewriteRule ^tentlingen-fr/?$ /magasins/tentlingen/ [R=301,L,NC]
+  RewriteRule ^fribourg/?$ /magasins/fribourg/ [R=301,L,NC]
+  RewriteRule ^bulle/?$ /magasins/bulle/ [R=301,L,NC]
+  RewriteRule ^payerne/?$ /magasins/payerne/ [R=301,L,NC]
+  RewriteRule ^lausanne-vercol/?$ /magasins/lausanne/ [R=301,L,NC]
+  RewriteRule ^sortie-50-ans-fillistorf-couleurs-sa/?$ /actualites/sortie-50-ans-alsace/ [R=301,L,NC]
+  RewriteRule ^seilsermass-2025/?$ /actualites/seislermaess-2025/ [R=301,L,NC]
+  RewriteRule ^bcf-arena-2/?$ /actualites/label-seisler-swiss/ [R=301,L,NC]
+  RewriteRule ^fkb-arena/?$ /actualites/oeuvre-bcf-arena/ [R=301,L,NC]
+  RewriteRule ^vernis-industriels-metal-et-bois/?$ /actualites/peintures-carrosserie-mipa/ [R=301,L,NC]
+  RewriteRule ^rosner-naturexpert-monoprotect-2/?$ /actualites/rosner-naturexpert-monoprotect/ [R=301,L,NC]
+  RewriteRule ^mipa-2k-hs-vernis-cc9/?$ /actualites/mipa-2k-hs-vernis-cc9/ [R=301,L,NC]
+  RewriteRule ^fillsport-classic/?$ /actualites/fillsport-classic/ [R=301,L,NC]
+  RewriteRule ^action-vignettes/?$ /actualites/ [R=301,L,NC]
+  RewriteRule ^recherche-employe-e-a-100/?$ /recrutement/ [R=301,L,NC]
+
+  # ---------- Barre oblique finale (structure du site statique)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} !\.[a-z0-9]{2,5}$ [NC]
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteRule ^(.*)$ /$1/ [R=301,L]
+</IfModule>
+
+# ---------- Fichiers sensibles : jamais servis
+<FilesMatch "(^\.|\.(env|ini|log|sh|sql|bak|old|orig|swp|dist|lock|md|yml|yaml|json\.php|config\.php)$|^(composer|package)(-lock)?\.json$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
+<Files ".htaccess">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</Files>
+
+# ---------- En-têtes de sécurité
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+  # HSTS : à activer seulement quand HTTPS est confirmé sur tous les sous-domaines
+  # Header always set Strict-Transport-Security "max-age=31536000"
+
+  # Cache : CSS/JS non versionnés = 1 jour (les fichiers hachés de /assets/ ont 1 an, voir assets/.htaccess) ;
+  # médias = 30 jours ; HTML = revalidation
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+  <FilesMatch "\.(avif|webp|jpg|jpeg|png|svg|woff2|glb|mp4|webm|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(html|xml|txt|webmanifest|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# ---------- Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript application/json image/svg+xml application/manifest+json model/gltf+json
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>

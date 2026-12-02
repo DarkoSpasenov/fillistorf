@@ -1,0 +1,24 @@
+---
+/**
+ * Logo authentique Fillistorf (vectorisé fidèlement à partir du fichier officiel
+ * Fillistorf_Logo_rot_transparent.png). Couleur pilotée par CSS via un masque :
+ * rouge sur fond clair, blanc sur fond sombre. Remplacer par le fichier vectoriel
+ * officiel dès réception (voir CLIENT-VALIDATION.md).
+ */
+interface Props { href?: string; label: string; class?: string }
+const { href, label, class: cls = '' } = Astro.props;
+---
+{href ? (
+  <a href={href} class={`logo ${cls}`} aria-label={label}><span class="logo__mark" aria-hidden="true"></span></a>
+) : (
+  <span class={`logo ${cls}`} role="img" aria-label={label}><span class="logo__mark" aria-hidden="true"></span></span>
+)}
+<style>
+  .logo { display: inline-flex; color: var(--logo-red); text-decoration: none; line-height: 0; }
+  .logo__mark {
+    display: block; width: var(--logo-w, 128px); aspect-ratio: 1148 / 410; background: currentColor;
+    -webkit-mask: url('/media/logo/fillistorf-logo.svg') no-repeat center / contain;
+    mask: url('/media/logo/fillistorf-logo.svg') no-repeat center / contain;
+  }
+  @media (forced-colors: active) { .logo__mark { background: CanvasText; } }
+</style>

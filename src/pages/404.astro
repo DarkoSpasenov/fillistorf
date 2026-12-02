@@ -1,0 +1,40 @@
+---
+/** Page 404 bilingue (ErrorDocument Apache). Toujours noindex. */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { t } from '../lib/i18n';
+import { url } from '../lib/routes';
+const fr = t('fr').notFound, de = t('de').notFound;
+---
+<Base lang="fr" title={`${fr.title} / ${de.title}`} description={fr.text} routeKey="404">
+  <section class="nf wrap">
+    <p class="nf__code" aria-hidden="true">404</p>
+    <div class="nf__cols">
+      <div>
+        <h1 class="h2">{fr.h1}</h1>
+        <p>{fr.text}</p>
+        <div class="cluster">
+          <a class="btn btn--red" href="/">{fr.home}<Icon name="arrow" class="arrow" /></a>
+          <a class="btn btn--ghost" href={url('products', 'fr')}>{t('fr').nav.products}</a>
+          <a class="btn btn--ghost" href={url('stores', 'fr')}>{t('fr').nav.stores}</a>
+        </div>
+      </div>
+      <div lang="de">
+        <p class="h2" role="heading" aria-level="2">{de.h1}</p>
+        <p>{de.text}</p>
+        <div class="cluster">
+          <a class="btn btn--ghost" href="/de/">{de.home}<Icon name="arrow" class="arrow" /></a>
+          <a class="btn btn--ghost" href={url('products', 'de')}>{t('de').nav.products}</a>
+          <a class="btn btn--ghost" href={url('stores', 'de')}>{t('de').nav.stores}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { padding-top: calc(var(--header-h) + 3rem); padding-bottom: var(--section); }
+  .nf__code { font-size: clamp(8rem, 4rem + 22vw, 26rem); font-weight: 840; font-stretch: 62%; line-height: .8; letter-spacing: -.04em; margin: 0 0 2rem; background: linear-gradient(90deg, var(--pigment) 0 33%, var(--cobalt) 33% 66%, var(--ochre) 66%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nf__cols { display: grid; gap: 3rem var(--gutter); }
+  @media (min-width: 1024px) { .nf__cols { grid-template-columns: 1fr 1fr; } }
+  .nf__cols p:not(.h2) { font-size: var(--fs-lead); max-width: 40ch; margin: 1rem 0 1.5rem; }
+</style>

@@ -1,0 +1,352 @@
+---
+/**
+ * Color Lab — laboratoire de couleurs.
+ * Tout le traitement est local (canvas 2D, WebGL à la demande pour la carrosserie).
+ * Aucune image n'est envoyée à un serveur. Palette stockée dans localStorage.
+ */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SwatchPicker from '../components/SwatchPicker.astro';
+import { type Lang, url } from '../lib/routes';
+import { t } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const c = d.colorlab;
+const surfaces = [
+  { id: 'wall', label: c.wall }, { id: 'facade', label: c.facade }, { id: 'car', label: c.car },
+  { id: 'metal', label: c.metal }, { id: 'wood', label: c.wood },
+];
+const finishes: Record<string, { v: string; l: string }[]> = {
+  wall: [{ v: 'matte', l: c.matte }, { v: 'satin', l: c.satin }, { v: 'gloss', l: c.gloss }],
+  facade: [{ v: 'matte', l: c.matte }, { v: 'satin', l: c.satin }],
+  car: [{ v: 'gloss', l: d.tools.car.gloss }, { v: 'matte', l: d.tools.car.matte }, { v: 'metallic', l: d.tools.car.metallic }, { v: 'pearl', l: d.tools.car.pearl }],
+  metal: [{ v: 'painted', l: d.tools.metal.painted }, { v: 'texture', l: d.tools.metal.texture }, { v: 'satin', l: d.tools.metal.satin }, { v: 'gloss', l: d.tools.metal.gloss }],
+  wood: [{ v: 'stain', l: d.tools.wood.stain }],
+};
+const i18n = {
+  copied: d.common.copied, remove: d.common.remove, full: c.paletteFull, empty: c.paletteEmpty,
+  compareHint: c.compareHint, saved: c.saved, carLoading: d.tools.car.loading, carFallback: d.tools.car.fallback,
+};
+---
+<Base lang={lang} title={c.title} description={c.description} routeKey="colorlab" bodyClass="is-lab">
+  <header class="page-head wrap lab-head">
+    <Breadcrumbs lang={lang} items={[{ label: d.nav.colorlab }]} />
+    <div class="lab-head__row">
+      <h1 class="h1">{c.h1}</h1>
+      <p class="lead">{c.lead}</p>
+    </div>
+  </header>
+
+  <section class="lab" data-lab data-i18n={JSON.stringify(i18n)} aria-label={c.viewTitle}>
+    <div class="lab__stage">
+      <div class="lab__view" data-lab-view>
+        <canvas class="lab__canvas" data-lab-canvas role="img" aria-label={`${c.viewTitle} — ${c.wall}`}></canvas>
+        <canvas class="lab__car" data-lab-car hidden aria-label={`${c.viewTitle} — ${c.car}`}></canvas>
+        <p class="lab__status mono" data-lab-status aria-live="polite"></p>
+        <span class="lab__tag lab__tag--a mono" data-lab-tag-a hidden>A</span>
+        <span class="lab__tag lab__tag--b mono" data-lab-tag-b hidden>B</span>
+        <noscript><p class="lab__noscript">{d.common.noJs}</p></noscript>
+      </div>
+      <div class="lab__readout" data-lab-readout>
+        <span class="lab__chip" data-lab-chip style="--c:#617465"></span>
+        <dl class="lab__refs">
+          <div><dt class="mono">HEX</dt><dd data-ref-hex>#617465</dd></div>
+          <div><dt class="mono">RGB</dt><dd data-ref-rgb>97, 116, 101</dd></div>
+          <div><dt class="mono">HSL</dt><dd data-ref-hsl>132°, 9 %, 42 %</dd></div>
+        </dl>
+        <div class="lab__copy">
+          <button type="button" class="btn btn--sm btn--ghost" data-lab-copy="hex"><Icon name="copy" size={16} />{c.copyHex}</button>
+          <button type="button" class="btn btn--sm btn--ghost" data-lab-copy="rgb"><Icon name="copy" size={16} />{c.copyRgb}</button>
+        </div>
+      </div>
+      <p class="lab__disclaimer"><strong>{d.common.simulation}</strong> {c.noRal}</p>
+    </div>
+
+    <div class="lab__panel" data-lab-panel>
+      <button type="button" class="lab__toggle" data-lab-toggle aria-expanded="true" aria-controls="lab-controls" data-open={c.openPanel} data-close={c.closePanel}>
+        <span data-lab-toggle-label>{c.closePanel}</span><Icon name="chevron" size={18} />
+      </button>
+      <div class="lab__controls" id="lab-controls">
+        <div class="lab__block">
+          <span class="tool__label">{c.surfaces}</span>
+          <div class="seg seg--wrap" role="group" aria-label={c.surfaces} data-lab-surface>
+            {surfaces.map((s, i) => <button type="button" data-v={s.id} aria-pressed={i === 0 ? 'true' : 'false'}>{s.label}</button>)}
+          </div>
+        </div>
+        <div class="lab__block">
+          <span class="tool__label">{c.finish}</span>
+          {Object.entries(finishes).map(([sid, list], i) => (
+            <div class="seg seg--wrap" role="group" aria-label={c.finish} data-lab-finish={sid} hidden={i !== 0}>
+              {list.map((f, j) => <button type="button" data-v={f.v} aria-pressed={j === 0 ? 'true' : 'false'}>{f.l}</button>)}
+            </div>
+          ))}
+        </div>
+        <details class="lab__block lab__acc" open>
+          <summary class="tool__label">{c.palette}</summary>
+          <SwatchPicker lang={lang} id="lab-sp" value="#617465" />
+          <p class="lab__small">{d.common.illustrativePalette}</p>
+        </details>
+        <div class="lab__block">
+          <div class="lab__mine-head">
+            <span class="tool__label">{c.myPalette} <span class="mono" data-lab-count>0/8</span></span>
+            <button type="button" class="btn btn--sm" data-lab-add><Icon name="plus" size={16} />{c.addPalette}</button>
+          </div>
+          <ul class="lab__mine" data-lab-mine aria-live="polite"></ul>
+          <p class="lab__small" data-lab-mine-msg>{c.paletteEmpty}</p>
+          <div class="lab__mine-actions">
+            <button type="button" class="btn btn--sm btn--ghost" data-lab-copy="all"><Icon name="copy" size={16} />{c.copyAll}</button>
+          </div>
+        </div>
+        <div class="lab__block">
+          <span class="tool__label">{c.compare}</span>
+          <div class="lab__cmp">
+            <label class="field"><span>{c.compareA}</span><select class="select" data-lab-cmp-a><option value="">—</option></select></label>
+            <label class="field"><span>{c.compareB}</span><select class="select" data-lab-cmp-b><option value="">—</option></select></label>
+          </div>
+          <p class="lab__small">{c.compareHint}</p>
+          <input class="lab__range" type="range" min="5" max="95" value="50" aria-label={c.compare} data-lab-range hidden />
+        </div>
+        <details class="lab__block lab__acc">
+          <summary class="tool__label">{c.photo}</summary>
+          <p class="lab__small">{c.photoHint}</p>
+          <label class="btn btn--sm btn--ghost lab__file"><Icon name="image" size={16} />{c.photoBtn}<input type="file" accept="image/*" data-lab-photo class="sr-only" /></label>
+          <div data-lab-photo-out hidden>
+            <span class="tool__label">{c.photoResult}</span>
+            <div class="lab__extract" data-lab-extract></div>
+          </div>
+        </details>
+        <div class="lab__block lab__request">
+          <p class="lab__small">{c.requestText}</p>
+          <a class="btn btn--red" href={`${url('contact', lang)}?type=colorlab#formulaire`} data-lab-request>{c.request}<Icon name="arrow" class="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lab-head__row { display: grid; gap: 1rem 3rem; align-items: end; }
+  @media (min-width: 1024px) { .lab-head__row { grid-template-columns: auto 1fr; } }
+  .lab { display: grid; gap: 0; background: var(--carbon); color: var(--mineral); margin-bottom: var(--section); }
+  @media (min-width: 1024px) { .lab { grid-template-columns: minmax(0, 1fr) 420px; min-height: calc(100vh - 80px); } }
+  .lab__stage { display: grid; align-content: start; padding: clamp(.5rem, .3rem + 1vw, 1.5rem); gap: 1rem; min-width: 0; }
+  @media (min-width: 1024px) { .lab__stage { position: sticky; top: 72px; align-self: start; } }
+  .lab__view { position: relative; aspect-ratio: 16 / 10; background: #222; overflow: hidden; }
+  .lab__canvas, .lab__car { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .lab__car { background: radial-gradient(ellipse at 50% 70%, #3A3936 0%, #1E1E1D 70%); touch-action: none; cursor: grab; }
+  .lab__status { position: absolute; left: 1rem; bottom: 1rem; margin: 0; color: #DDD6CC; }
+  .lab__noscript { position: absolute; inset: auto 1rem 1rem; background: var(--white); color: var(--carbon); padding: .8rem; }
+  .lab__tag { position: absolute; top: .8rem; background: var(--carbon); color: var(--white); padding: .3rem .6rem; }
+  .lab__tag--a { left: .8rem; } .lab__tag--b { right: .8rem; }
+  .lab__readout { display: grid; grid-template-columns: auto 1fr; gap: 1rem 1.5rem; align-items: center; }
+  .lab__chip { width: clamp(64px, 8vw, 112px); aspect-ratio: 1; background: var(--c); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); grid-row: span 2; }
+  .lab__refs { display: flex; flex-wrap: wrap; gap: .6rem 2rem; margin: 0; }
+  .lab__refs dt { color: #A39C92; }
+  .lab__refs dd { margin: 0; font-size: clamp(1.1rem, 1rem + .8vw, 1.8rem); font-weight: 700; font-stretch: 85%; font-variant-numeric: tabular-nums; }
+  .lab__copy { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .lab__disclaimer { font-size: .85rem; color: #CFC8BD; max-width: 80ch; margin: 0; border-left: 3px solid var(--pigment); padding-left: .8rem; }
+  .lab__disclaimer strong { color: var(--white); font-weight: 650; }
+  .lab__panel { background: var(--mineral); color: var(--carbon); min-width: 0; }
+  .lab__toggle { display: flex; width: 100%; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 var(--margin); border: 0; background: var(--stone); font-weight: 650; color: inherit; }
+  .lab__toggle[aria-expanded='true'] :global(svg) { transform: rotate(180deg); }
+  @media (min-width: 1024px) { .lab__toggle { display: none; } .lab__controls { display: grid !important; } }
+  .lab__controls { display: grid; gap: 0; }
+  .lab__block { padding: 1.2rem var(--margin); border-bottom: 1px solid var(--line); display: grid; gap: .8rem; min-width: 0; }
+  @media (min-width: 1024px) { .lab__block { padding-inline: 1.5rem; } }
+  .lab__acc > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+  .lab__acc > summary::after { content: '+'; font-family: var(--font-mono); }
+  .lab__acc[open] > summary::after { content: '−'; }
+  .lab__acc[open] > summary { margin-bottom: .8rem; }
+  .lab__small { font-size: .82rem; color: var(--ink-mute); margin: 0; }
+  .lab__mine-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; }
+  .lab__mine { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 0; margin: 0; list-style: none; }
+  .lab__mine:empty { display: none; }
+  .lab__mine li { position: relative; }
+  .lab__sw { width: 100%; aspect-ratio: 1; border: 0; background: var(--c); color: var(--ink); display: flex; align-items: end; padding: .3rem; font-family: var(--font-mono); font-size: .66rem; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+  .lab__rm { position: absolute; top: 2px; right: 2px; width: 28px; height: 28px; border: 0; background: rgba(23,23,23,.82); color: #fff; display: grid; place-items: center; }
+  .lab__mine-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .lab__cmp { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .lab__range { width: 100%; accent-color: var(--pigment); }
+  .lab__file { position: relative; justify-self: start; cursor: pointer; }
+  .lab__file:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .lab__extract { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+  .lab__extract button { aspect-ratio: 1; border: 0; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+  .lab__request .btn { justify-self: start; }
+</style>
+
+<script>
+  import { renderSurface, fitCanvas, normHex, hexToRgb, hexToHsl, inkFor, rgbToHex, type Scene, type Finish } from '../scripts/surfaces';
+  import { getSelection, setSelection, type SelItem } from '../scripts/selection';
+  import type { CarState, CarFinish } from '../scripts/car';
+
+  const KEY = 'fillistorf:palette:v1';
+  const root = document.querySelector<HTMLElement>('[data-lab]');
+  if (root) {
+    const T = JSON.parse(root.dataset.i18n || '{}');
+    const q = <E extends Element = HTMLElement>(s: string) => root.querySelector<E>(s) as E;
+    const cv = q<HTMLCanvasElement>('[data-lab-canvas]');
+    const carCv = q<HTMLCanvasElement>('[data-lab-car]');
+    const status = q('[data-lab-status]');
+    const sp = q('[data-swatch-picker]');
+    const range = q<HTMLInputElement>('[data-lab-range]');
+    const selA = q<HTMLSelectElement>('[data-lab-cmp-a]'), selB = q<HTMLSelectElement>('[data-lab-cmp-b]');
+    const tagA = q('[data-lab-tag-a]'), tagB = q('[data-lab-tag-b]');
+    const st = { surface: 'wall', finish: { wall: 'matte', facade: 'matte', car: 'gloss', metal: 'painted', wood: 'stain' } as Record<string, string>, color: '#617465', split: .5 };
+    let palette: string[] = [];
+    try { palette = (JSON.parse(localStorage.getItem(KEY) || '[]') as string[]).filter((h) => normHex(h)).slice(0, 8); } catch { palette = []; }
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(palette)); } catch { /* stockage indisponible */ } };
+
+    /* --- références --- */
+    const refs = (h: string) => { const [r, g, b] = hexToRgb(h); const [hh, s, l] = hexToHsl(h); return { hex: h, rgb: `${r}, ${g}, ${b}`, hsl: `${Math.round(hh)}°, ${Math.round(s)} %, ${Math.round(l)} %` }; };
+    const readout = () => {
+      const r = refs(st.color);
+      q('[data-lab-chip]').style.setProperty('--c', st.color);
+      q('[data-ref-hex]').textContent = r.hex; q('[data-ref-rgb]').textContent = r.rgb; q('[data-ref-hsl]').textContent = r.hsl;
+    };
+
+    /* --- comparaison --- */
+    const cmp = () => { const a = selA.value, b = selB.value; return a && b ? { a, b } : null; };
+
+    /* --- rendu 2D --- */
+    let pending = false;
+    const draw = () => {
+      if (pending) return; pending = true;
+      requestAnimationFrame(async () => {
+        pending = false;
+        const c = cmp();
+        tagA.hidden = tagB.hidden = !c; range.hidden = !c;
+        if (st.surface === 'car') { car(); return; }
+        fitCanvas(cv, 1.5);
+        const scene = st.surface as Scene, finish = st.finish[st.surface] as Finish;
+        if (scene === 'wood') {
+          if (c) {
+            const w = cv.width, h = cv.height, mk = () => Object.assign(document.createElement('canvas'), { width: w, height: h });
+            const A = mk(), B = mk();
+            await renderSurface(A, { scene, finish: 'stain', color: c.a, split: 0 }); await renderSurface(B, { scene, finish: 'stain', color: c.b, split: 0 });
+            const x = cv.getContext('2d')!; x.drawImage(A, 0, 0); x.save(); x.beginPath(); x.rect(w * st.split, 0, w, h); x.clip(); x.drawImage(B, 0, 0); x.restore(); x.fillStyle = '#fff'; x.fillRect(w * st.split - 1, 0, 2, h);
+          } else await renderSurface(cv, { scene, finish: 'stain', color: st.color, split: 0 });
+          return;
+        }
+        await renderSurface(cv, c ? { scene, finish, color: c.a, compare: c.b, split: st.split } : { scene, finish, color: st.color });
+      });
+    };
+
+    /* --- carrosserie (Three.js chargé à la demande) --- */
+    let carApi: { set(s: CarState): void; compare(a: CarState | null): void; reset(): void; dispose(): void } | null = null, carLoading = false;
+    const hasGL = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
+    const car = async () => {
+      const c = cmp(); const finish = st.finish.car as CarFinish;
+      if (!hasGL) { status.textContent = T.carFallback; return; }
+      if (!carApi) {
+        if (carLoading) return; carLoading = true; status.textContent = T.carLoading;
+        try { const { createCar } = await import('../scripts/car'); carApi = createCar(carCv, { color: c ? c.b : st.color, finish }); status.textContent = ''; window.addEventListener('pagehide', () => carApi?.dispose(), { once: true }); }
+        catch (e) { console.warn(e); status.textContent = T.carFallback; carLoading = false; return; }
+      }
+      carApi.set({ color: c ? c.b : st.color, finish });
+      carApi.compare(c ? { color: c.a, finish } : null);
+    };
+
+    /* --- surfaces & finitions --- */
+    root.querySelectorAll<HTMLButtonElement>('[data-lab-surface] button').forEach((b) => b.addEventListener('click', () => {
+      root.querySelectorAll('[data-lab-surface] button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      st.surface = b.dataset.v!;
+      root.querySelectorAll<HTMLElement>('[data-lab-finish]').forEach((g) => { g.hidden = g.dataset.labFinish !== st.surface; });
+      const isCar = st.surface === 'car'; carCv.hidden = !isCar; cv.hidden = isCar; status.textContent = '';
+      cv.setAttribute('aria-label', b.textContent || '');
+      range.hidden = isCar || !cmp(); draw();
+    }));
+    root.querySelectorAll<HTMLElement>('[data-lab-finish]').forEach((g) => g.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => {
+      g.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); st.finish[g.dataset.labFinish!] = b.dataset.v!; draw();
+    })));
+    sp.addEventListener('color', (e) => { st.color = (e as CustomEvent).detail; readout(); draw(); });
+    range.addEventListener('input', () => { st.split = +range.value / 100; draw(); });
+
+    /* --- ma palette --- */
+    const mine = q('[data-lab-mine]'), msg = q('[data-lab-mine-msg]'), count = q('[data-lab-count]'), add = q<HTMLButtonElement>('[data-lab-add]');
+    const renderPalette = () => {
+      mine.innerHTML = '';
+      palette.forEach((h, i) => {
+        const li = document.createElement('li');
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'lab__sw'; b.style.setProperty('--c', h); b.style.color = inkFor(h); b.textContent = h; b.setAttribute('aria-label', h);
+        b.addEventListener('click', () => { st.color = h; (sp as any).setColor?.(h); readout(); draw(); });
+        const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'lab__rm'; rm.innerHTML = '<span aria-hidden="true">×</span>'; rm.setAttribute('aria-label', `${T.remove} ${h}`);
+        rm.addEventListener('click', () => { palette.splice(i, 1); save(); renderPalette(); syncSelects(); draw(); });
+        li.append(b, rm); mine.append(li);
+      });
+      count.textContent = `${palette.length}/8`;
+      msg.textContent = palette.length >= 8 ? T.full : palette.length === 0 ? T.empty : T.saved;
+      add.disabled = palette.length >= 8;
+    };
+    const syncSelects = () => {
+      for (const [s, i] of [[selA, 0], [selB, 1]] as const) {
+        const v = s.value; s.innerHTML = '<option value="">—</option>' + palette.map((h) => `<option value="${h}">${h}</option>`).join('');
+        s.value = palette.includes(v) ? v : (palette.length >= 2 && !v ? '' : '');
+        void i;
+      }
+    };
+    add.addEventListener('click', () => { if (palette.length < 8 && !palette.includes(st.color)) { palette.push(st.color); save(); renderPalette(); syncSelects(); } });
+    selA.addEventListener('change', draw); selB.addEventListener('change', draw);
+
+    /* --- copie --- */
+    const copy = async (txt: string, btn: HTMLElement) => {
+      try { await navigator.clipboard.writeText(txt); } catch { const ta = document.createElement('textarea'); ta.value = txt; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+      const old = btn.lastChild!.textContent; btn.lastChild!.textContent = T.copied; setTimeout(() => { btn.lastChild!.textContent = old; }, 1600);
+    };
+    root.querySelectorAll<HTMLButtonElement>('[data-lab-copy]').forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.labCopy; const r = refs(st.color);
+      const txt = k === 'hex' ? r.hex : k === 'rgb' ? `rgb(${r.rgb})` : (palette.length ? palette : [st.color]).map((h) => { const x = refs(h); return `${x.hex}  rgb(${x.rgb})  hsl(${x.hsl})`; }).join('\n');
+      copy(txt, b);
+    }));
+
+    /* --- extraction de couleurs d'une photo (100 % local) --- */
+    const photo = q<HTMLInputElement>('[data-lab-photo]');
+    photo.addEventListener('change', () => {
+      const f = photo.files?.[0]; if (!f || !f.type.startsWith('image/')) return;
+      const img = new Image(); const u = URL.createObjectURL(f);
+      img.onload = () => {
+        const s = 96, k = 6; const c = document.createElement('canvas'); const r = Math.min(s / img.width, s / img.height, 1);
+        c.width = Math.max(1, Math.round(img.width * r)); c.height = Math.max(1, Math.round(img.height * r));
+        const x = c.getContext('2d', { willReadFrequently: true })!; x.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+        const px = x.getImageData(0, 0, c.width, c.height).data; const pts: number[][] = [];
+        for (let i = 0; i < px.length; i += 4) if (px[i + 3] > 200) pts.push([px[i], px[i + 1], px[i + 2]]);
+        if (!pts.length) return;
+        // k-means simple, centres initialisés sur des quantiles de luminosité
+        pts.sort((a, b) => (a[0] + a[1] + a[2]) - (b[0] + b[1] + b[2]));
+        let cent = Array.from({ length: k }, (_, i) => [...pts[Math.floor((i + .5) / k * pts.length)]]);
+        let sizes = new Array(k).fill(0);
+        for (let it = 0; it < 10; it++) {
+          const sum = cent.map(() => [0, 0, 0]); sizes = new Array(k).fill(0);
+          for (const p of pts) { let bi = 0, bd = Infinity; cent.forEach((c2, j) => { const dd = (p[0] - c2[0]) ** 2 + (p[1] - c2[1]) ** 2 + (p[2] - c2[2]) ** 2; if (dd < bd) { bd = dd; bi = j; } }); sum[bi][0] += p[0]; sum[bi][1] += p[1]; sum[bi][2] += p[2]; sizes[bi]++; }
+          cent = cent.map((c2, j) => sizes[j] ? sum[j].map((v) => v / sizes[j]) : c2);
+        }
+        const out = q('[data-lab-extract]'); out.innerHTML = '';
+        cent.map((c2, j) => ({ h: rgbToHex(c2[0], c2[1], c2[2]), n: sizes[j] })).sort((a, b) => b.n - a.n).forEach(({ h }) => {
+          const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', h); b.title = h; b.setAttribute('aria-label', h);
+          b.addEventListener('click', () => { st.color = h; (sp as any).setColor?.(h); readout(); draw(); });
+          out.append(b);
+        });
+        q('[data-lab-photo-out]').hidden = false;
+      };
+      img.onerror = () => URL.revokeObjectURL(u);
+      img.src = u;
+    });
+
+    /* --- demande de conseil : la palette rejoint la sélection --- */
+    q('[data-lab-request]').addEventListener('click', () => {
+      const cols = palette.length ? palette : [st.color];
+      const sel = getSelection().filter((i) => i.type !== 'color');
+      const items: SelItem[] = cols.map((h) => ({ type: 'color', id: h, label: h, meta: `rgb(${refs(h).rgb})` }));
+      setSelection([...sel, ...items]);
+    });
+
+    /* --- panneau repliable (mobile) --- */
+    const tog = q<HTMLButtonElement>('[data-lab-toggle]'), ctr = q('#lab-controls'), tl = q('[data-lab-toggle-label]');
+    tog.addEventListener('click', () => { const o = tog.getAttribute('aria-expanded') !== 'true'; tog.setAttribute('aria-expanded', String(o)); ctr.style.display = o ? '' : 'none'; tl.textContent = o ? tog.dataset.close! : tog.dataset.open!; });
+
+    readout(); renderPalette(); syncSelects();
+    new ResizeObserver(() => draw()).observe(cv.parentElement!);
+    draw();
+  }
+</script>

@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import StoreMap from '../components/StoreMap.astro';
+import HoursTable from '../components/HoursTable.astro';
+import { type Lang, url } from '../lib/routes';
+import { t, L } from '../lib/i18n';
+import { directions } from '../lib/directions';
+import { inkOn } from '../lib/color';
+import stores from '../data/stores.json';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const s = d.stores;
+---
+<Base lang={lang} title={s.title} description={s.description} routeKey="stores">
+  <header class="page-head wrap">
+    <Breadcrumbs lang={lang} items={[{ label: d.nav.stores }]} />
+    <h1 class="h1">{s.h1}</h1>
+    <p class="lead">{s.lead}</p>
+  </header>
+
+  <section class="section section--dark stmap" aria-label={s.map}>
+    <div class="wrap"><StoreMap lang={lang} dark /></div>
+  </section>
+
+  <section class="wrap stl" aria-labelledby="stl-h">
+    <h2 class="sr-only" id="stl-h">{s.list}</h2>
+    <ol class="stl__list">
+      {stores.stores.map((st, i) => (
+        <li class="stl__item" id={st.id} style={`--c:${st.color};--ci:${inkOn(st.color)}`} data-store-row={st.id}>
+          <div class="stl__id">
+            <span class="stl__n mono">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="stl__name"><a href={url('store', lang, st.id)}>{st.shortName ?? st.name}</a></h3>
+            <p class="mono stl__kind">{L(st.kind, lang)}</p>
+          </div>
+          <div class="stl__info">
+            <address>{st.street}<br />{st.zip} {st.city}</address>
+            <p><a href={`tel:${st.phone}`}>{st.phoneDisplay}</a><br /><a href={`mailto:${st.email}`}>{st.email}</a></p>
+          </div>
+          <div class="stl__hours"><HoursTable lang={lang} hours={st.hours} compact /></div>
+          <div class="stl__act">
+            <a class="btn btn--sm" href={url('store', lang, st.id)}>{s.seeStore}<Icon name="arrow" class="arrow" size={16} /></a>
+            <a class="btn btn--sm btn--ghost" href={`tel:${st.phone}`}><Icon name="phone" size={16} />{d.common.call}</a>
+            <a class="btn btn--sm btn--ghost" href={directions(st).google} rel="noopener noreferrer" target="_blank"><Icon name="route" size={16} />{d.common.directions}<span class="sr-only"> {d.common.external}</span></a>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>
+<style>
+  .stmap { padding-block: clamp(2rem, 1rem + 3vw, 4rem); }
+  .stl { padding-block: var(--section); }
+  .stl__list { list-style: none; margin: 0; padding: 0; }
+  .stl__item { display: grid; gap: 1.2rem var(--gutter); padding: 2rem 0; border-top: 2px solid var(--carbon); position: relative; scroll-margin-top: 96px; }
+  .stl__item::before { content: ''; position: absolute; left: 0; top: -2px; width: 4rem; height: 6px; background: var(--c); }
+  .stl__n { color: var(--ink-mute); }
+  .stl__name { font-size: clamp(2.4rem, 1.4rem + 4vw, 5.5rem); font-weight: 820; font-stretch: 64%; line-height: .85; letter-spacing: -.02em; text-transform: uppercase; margin: .3rem 0; }
+  .stl__name a { text-decoration: none; }
+  .stl__name a:hover { color: var(--pigment-deep); }
+  .stl__kind { color: var(--ink-soft); }
+  .stl__info address { font-style: normal; margin-bottom: .6rem; }
+  .stl__info a { font-weight: 600; }
+  .stl__act { display: flex; flex-wrap: wrap; gap: .5rem; align-content: start; }
+  @media (min-width: 1024px) {
+    .stl__item { grid-template-columns: 4fr 2.5fr 3.5fr 2fr; align-items: start; }
+    .stl__act { flex-direction: column; align-items: stretch; }
+  }
+  .stl__note { margin-top: 2rem; color: var(--ink-mute); text-transform: none; letter-spacing: 0; }
+</style>
