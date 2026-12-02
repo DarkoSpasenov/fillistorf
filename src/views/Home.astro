@@ -22,10 +22,8 @@ const wave = 'M0 120V40c80 0 120 30 190 30s70-48 150-48 90 74 170 74 60-60 140-6
   <section class="hero on-dark" data-hero aria-labelledby="hero-title">
     <div class="hero__media" aria-hidden="true">
       <Texture name="peinture-liquide" class="hero__poster" eager sizes="100vw" />
-      <canvas class="hero__canvas" data-paint></canvas>
       <div class="hero__veil"></div>
     </div>
-    <p class="sr-only">{h.hero.sceneLabel}</p>
     <div class="hero__content">
       <span></span>
       <h1 class="hero__title" id="hero-title">
@@ -37,7 +35,7 @@ const wave = 'M0 120V40c80 0 120 30 190 30s70-48 150-48 90 74 170 74 60-60 140-6
         <p class="hero__sub">{h.hero.sub}</p>
         <a class="btn btn--red" href={url('universes', lang)}>{h.hero.cta1}<Icon name="arrow" class="arrow" /></a>
       </div>
-      <button type="button" class="hero__toggle" data-paint-toggle hidden data-pause={h.hero.pause} data-play={h.hero.play} aria-label={h.hero.pause}>
+      <button type="button" class="hero__toggle" data-paint-toggle data-pause={h.hero.pause} data-play={h.hero.play} aria-label={h.hero.pause}>
         <Icon name="pause" size={16} />
       </button>
     </div>
@@ -117,27 +115,21 @@ const wave = 'M0 120V40c80 0 120 30 190 30s70-48 150-48 90 74 170 74 60-60 140-6
 </Base>
 
 <script>
-  import { canRunPaint, startPaint } from '../scripts/paint';
   import { renderSurface, fitCanvas } from '../scripts/surfaces';
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Hero : la scène WebGL ne bloque jamais le titre ni le CTA (chargée après le premier rendu) */
-  const canvas = document.querySelector<HTMLCanvasElement>('[data-paint]');
+  /* Hero : la matière dérive lentement ; le bouton met le mouvement en pause */
+  const heroEl = document.querySelector<HTMLElement>('[data-hero]');
   const toggle = document.querySelector<HTMLButtonElement>('[data-paint-toggle]');
-  const boot = () => {
-    if (!canvas || !canRunPaint()) return;
-    const hero = document.querySelector<HTMLElement>('[data-hero]')!;
-    const scene = startPaint(canvas, { scrollTarget: hero, onReady: () => canvas.classList.add('is-ready') });
-    if (!scene || !toggle) return;
-    if (!reduce) toggle.hidden = false;
+  if (toggle && heroEl) {
+    if (reduce) toggle.hidden = true;
     toggle.addEventListener('click', () => {
-      if (scene.running) { scene.pause(); toggle.setAttribute('aria-label', toggle.dataset.play!); toggle.classList.add('is-paused'); }
-      else { scene.play(); toggle.setAttribute('aria-label', toggle.dataset.pause!); toggle.classList.remove('is-paused'); }
+      const paused = heroEl.classList.toggle('is-paused');
+      toggle.setAttribute('aria-label', paused ? toggle.dataset.play! : toggle.dataset.pause!);
+      toggle.classList.toggle('is-paused', paused);
     });
-    window.addEventListener('pagehide', () => scene.dispose(), { once: true });
-  };
-  if ('requestIdleCallback' in window) (window as any).requestIdleCallback(boot, { timeout: 600 }); else setTimeout(boot, 120);
+  }
 
   /* Coulures : la peinture descend quand la section entre à l'écran */
   const dio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); dio.unobserve(e.target); } }), { rootMargin: '0px 0px -15% 0px' });
@@ -181,9 +173,10 @@ const wave = 'M0 120V40c80 0 120 30 190 30s70-48 150-48 90 74 170 74 60-60 140-6
   /* ============ HERO ============ */
   .hero { position: relative; min-height: 100svh; display: grid; background: #121212; color: var(--white); overflow: hidden; isolation: isolate; }
   .hero__media { position: absolute; inset: 0; z-index: -1; }
-  :global(.hero__poster) :global(img), .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hero__canvas { opacity: 0; transition: opacity 1.4s var(--ease-out); }
-  .hero__canvas.is-ready { opacity: 1; }
+  :global(.hero__poster) :global(img) { position: absolute; inset: -6%; width: 112%; height: 112%; max-width: none; object-fit: cover; animation: heroDrift 26s ease-in-out infinite alternate; }
+  .hero.is-paused :global(.hero__poster) :global(img) { animation-play-state: paused; }
+  @keyframes heroDrift { from { transform: scale(1) translate(0, 0) rotate(0deg); } to { transform: scale(1.12) translate(-2%, 1.5%); } }
+  @media (prefers-reduced-motion: reduce) { :global(.hero__poster) :global(img) { animation: none; } }
   .hero__veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,10,.72) 0%, rgba(10,10,10,.35) 48%, rgba(10,10,10,0) 75%), linear-gradient(0deg, rgba(10,10,10,.6), rgba(10,10,10,0) 40%); }
   .hero__content { position: relative; display: grid; grid-template-rows: auto 1fr auto; padding: calc(var(--header-h) + clamp(1rem, 3vh, 3rem)) var(--margin) calc(clamp(1.5rem, 4vh, 3rem) + 90px); max-width: 1920px; width: 100%; margin-inline: auto; }
   .hero__title { align-self: center; font-size: clamp(3.4rem, 1rem + 11.5vw, 15.5rem); font-weight: 820; font-stretch: 68%; line-height: .8; letter-spacing: -.035em; text-transform: uppercase; display: grid; margin: 2rem 0; text-shadow: 0 2px 30px rgba(0,0,0,.25); }
