@@ -6,6 +6,7 @@ import FieldLines from '../components/FieldLines.astro';
 import StoreMap from '../components/StoreMap.astro';
 import { type Lang, url } from '../lib/routes';
 import { t, L, formatDate } from '../lib/i18n';
+import { inkOn } from '../lib/color';
 import universes from '../data/universes.json';
 import products from '../data/products.json';
 import services from '../data/services.json';
@@ -23,6 +24,7 @@ const sport = own.filter((p) => p.family === 'fillsport');
 const articles = [...news.articles].sort((a, b) => (b.date || '0').localeCompare(a.date || '0')).slice(0, 3);
 const fabTex = ['beton-mineral', 'pigments-poudre', 'toile-lin', 'peinture-liquide', 'carrosserie-metal', 'bois-chene'];
 const cats: Record<string, { fr: string; de: string }> = news.categories;
+const tape = `${h.hero.l1} ${h.hero.l2} ${h.hero.l3}`;
 const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 === 0).slice(0, 12);
 ---
 <Base lang={lang} title={h.title} description={h.description} routeKey="home" theme="dark" bodyClass="page-home">
@@ -64,6 +66,10 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
   <!-- 02 — L'ENTREPRISE -->
   <section class="company section" id="entreprise" aria-labelledby="company-title">
     <svg class="company__drip" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V40c80 0 120 30 190 30s70-48 150-48 90 74 170 74 60-60 140-60 100 38 190 38 70-52 150-52 110 44 190 44 80-30 140-30 90 20 120 20v84Z" /></svg>
+    <div class="tapes" aria-hidden="true">
+      <div class="tape tape--a"><div class="tape__track">{[0, 1].map(() => <span>{tape} <i></i> The science of color <i></i> Tentlingen FR <i></i> {tape} <i></i> The science of color <i></i></span>)}</div></div>
+      <div class="tape tape--b"><div class="tape__track">{[0, 1].map(() => <span>{[...d.fabrication.steps, ...d.fabrication.steps].map((st) => <>{st.t.replace(/^(La|Le|Die|Der|Das) /, '')} <i></i> </>)}</span>)}</div></div>
+    </div>
     <div class="wrap grid">
       <p class="index company__idx" data-reveal>{h.company.index}</p>
       <h2 class="h2 company__title" id="company-title" data-reveal="mask">{h.company.title}</h2>
@@ -110,6 +116,7 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
 
   <!-- 04 — COLOR LAB -->
   <section class="minilab section" aria-labelledby="lab-title" data-minilab>
+    <span class="pdrip" style="--dc:var(--carbon)" aria-hidden="true"></span>
     <div class="wrap grid minilab__grid">
       <div class="minilab__view">
         <div class="minilab__frame">
@@ -181,6 +188,7 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
 
   <!-- 06 — FABRICATION SUISSE -->
   <section class="fab section section--dark on-dark" aria-labelledby="fab-title">
+    <span class="pdrip" style="--dc:var(--white)" aria-hidden="true"></span>
     <div class="wrap grid fab__grid">
       <div class="fab__sticky">
         <div class="fab__media" data-fab-media>
@@ -208,12 +216,13 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
 
   <!-- 07 — SERVICES -->
   <section class="svc section" aria-labelledby="svc-title">
+    <span class="pdrip" style="--dc:var(--carbon)" aria-hidden="true"></span>
     <div class="wrap">
       <p class="index">{h.services.index}</p>
       <h2 class="h2 svc__title" id="svc-title" data-reveal="mask">{h.services.title}</h2>
       <ul class="svc__list">
         {services.services.map((s, i) => (
-          <li style={`--c:${s.color}`} data-reveal data-delay={i * 60}>
+          <li style={`--c:${s.color};--ci:${inkOn(s.color)}`} data-reveal data-delay={i * 60}>
             <a href={`${url('services', lang)}#${s.id}`} class="svc__row">
               <span class="svc__idx mono">{s.index}</span>
               <span class="svc__name">{L(s.title, lang)}</span>
@@ -247,12 +256,12 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
   </section>
 
   <!-- 09 — IMPLANTATIONS -->
-  <section class="locs section section--stone" aria-labelledby="locs-title">
+  <section class="locs section section--dark on-dark" aria-labelledby="locs-title">
     <div class="wrap">
       <p class="index">{h.stores.index}</p>
       <h2 class="h2 locs__title" id="locs-title" data-reveal="mask">{h.stores.title}</h2>
       <div class="locs__grid">
-        <StoreMap lang={lang} />
+        <StoreMap lang={lang} dark />
         <ul class="locs__list">
           {stores.stores.map((s) => (
             <li class="loc" data-store-row={s.id}>
@@ -273,6 +282,7 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
 
   <!-- 10 — ACTUALITÉS -->
   <section class="journal section" aria-labelledby="journal-title">
+    <span class="pdrip" style="--dc:var(--carbon)" aria-hidden="true"></span>
     <div class="wrap">
       <div class="journal__head">
         <p class="index">{h.news.index}</p>
@@ -299,6 +309,12 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
 
   <!-- 11 — CONTACT -->
   <section class="outro on-dark" aria-labelledby="outro-title">
+    <span class="pdrip" style="--dc:var(--paper)" aria-hidden="true"></span>
+    <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><path id="badge-c" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0" /></defs>
+      <text><textPath href="#badge-c">THE SCIENCE OF COLOR · LA COULEUR SANS LIMITES · </textPath></text>
+      <circle cx="100" cy="100" r="34" />
+    </svg>
     <div class="wrap outro__grid">
       <p class="index">{h.contact.index}</p>
       <h2 class="mega outro__title" id="outro-title">{h.contact.title}</h2>
@@ -316,6 +332,11 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
   import { canRunPaint, startPaint } from '../scripts/paint';
   import { renderSurface, fitCanvas, normHex } from '../scripts/surfaces';
   import { initField } from '../scripts/field';
+
+  /* Coulures : la peinture descend quand la section entre à l'écran */
+  const dio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); dio.unobserve(e.target); } }), { rootMargin: '0px 0px -15% 0px' });
+  document.querySelectorAll('.pdrip').forEach((el) => dio.observe(el));
+
 
   /* Hero : la scène WebGL ne bloque jamais le titre ni les CTA (chargée après le premier rendu) */
   const canvas = document.querySelector<HTMLCanvasElement>('[data-paint]');
@@ -626,4 +647,57 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
   .outro__ctas { border-top: 1px solid rgba(255,255,255,.5); margin-top: 1rem; }
   .outro__cta { display: grid; grid-template-columns: 3rem 1fr auto; align-items: center; gap: 1rem; min-height: 80px; border-bottom: 1px solid rgba(255,255,255,.5); text-decoration: none; font-size: clamp(1.3rem, 1rem + 1.4vw, 2.2rem); font-weight: 720; font-stretch: 85%; transition: padding var(--t-med) var(--ease-out), background var(--t-med); }
   .outro__cta:hover, .outro__cta:focus-visible { padding-inline: 1rem; background: var(--carbon); }
+
+  /* ——— Direction graphique : rubans, coulures, blocs couleur ——— */
+  .company, .minilab, .fab, .svc, .journal, .outro, .locs, .prods { position: relative; }
+  .pdrip { position: absolute; left: 0; right: 0; top: -1px; height: clamp(90px, 11vw, 190px); background: var(--dc); -webkit-mask: url('/media/ui/drip.svg') repeat-x top left / clamp(380px, 42vw, 640px) 100%; mask: url('/media/ui/drip.svg') repeat-x top left / clamp(380px, 42vw, 640px) 100%; pointer-events: none; z-index: 0; }
+  .pdrip ~ * { position: relative; z-index: 1; }
+  .minilab, .fab, .svc, .journal { padding-top: calc(var(--section) + clamp(50px, 6vw, 90px)); }
+  .outro { padding-top: calc(var(--section) + clamp(50px, 6vw, 90px)); }
+  .js .pdrip { transform-origin: top; transform: scaleY(.35); transition: transform 1.6s var(--ease-paint); }
+  .js .pdrip.is-in { transform: none; }
+
+  .tapes { position: relative; height: clamp(130px, 14vw, 230px); margin: calc(var(--section) * -.4) 0 clamp(2rem, 4vw, 5rem); overflow: hidden; pointer-events: none; }
+  .tape { position: absolute; left: -5%; right: -5%; top: 50%; overflow: hidden; white-space: nowrap; padding: .55em 0; font-size: clamp(1.4rem, .9rem + 2.4vw, 3.4rem); font-weight: 820; font-stretch: 64%; text-transform: uppercase; line-height: 1; letter-spacing: -.01em; }
+  .tape--a { background: var(--pigment); color: var(--white); transform: translateY(-50%) rotate(-3.5deg); z-index: 2; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+  .tape--b { background: var(--carbon); color: var(--mineral); transform: translateY(-50%) rotate(2.5deg); }
+  .tape__track { display: inline-flex; animation: tape 38s linear infinite; }
+  .tape--b .tape__track { animation-direction: reverse; animation-duration: 46s; }
+  .tape span { display: inline-flex; align-items: center; gap: .5em; padding-right: .5em; }
+  .tape i { display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: #EABF38; }
+  .tape--b i { background: var(--pigment); border-radius: 0; rotate: 45deg; }
+  @keyframes tape { to { transform: translateX(-50%); } }
+
+  .company__facts { border-top: 0 !important; gap: 4px; }
+  .fact { background: var(--fc); color: var(--fi); padding: 1.25rem !important; border: 0 !important; min-height: 13rem; align-content: space-between; transition: transform .6s var(--ease-paint); }
+  .fact:nth-child(1) { --fc: #D10F1E; --fi: #fff; } .fact:nth-child(2) { --fc: #EABF38; --fi: #171717; }
+  .fact:nth-child(3) { --fc: #173E98; --fi: #fff; } .fact:nth-child(4) { --fc: #2F6B3A; --fi: #fff; }
+  .fact:nth-child(odd):hover { transform: rotate(-2deg) translateY(-6px); } .fact:nth-child(even):hover { transform: rotate(2deg) translateY(-6px); }
+  .fact__k { color: inherit !important; font-size: clamp(3.6rem, 2rem + 5vw, 8rem) !important; }
+  .fact dd { color: inherit !important; opacity: .82; }
+
+  .spec:nth-child(5n+1) { --bg: #D10F1E; } .spec:nth-child(5n+2) { --bg: #173E98; } .spec:nth-child(5n+3) { --bg: #EABF38; } .spec:nth-child(5n+4) { --bg: #2F6B3A; } .spec:nth-child(5n) { --bg: #171717; }
+  .spec__swatch { background: var(--bg) !important; }
+  .spec__drip { background: var(--mineral) !important; }
+  .spec__link { background: var(--white) !important; box-shadow: inset 0 0 0 1px var(--line); }
+  .spec__name { font-size: 1.9rem !important; text-transform: uppercase; }
+
+  .svc__idx { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; background: var(--c); color: var(--ci) !important; align-self: center; transition: transform .5s var(--ease-paint); }
+  .svc__row { align-items: center !important; }
+  .svc__row:hover .svc__idx { transform: rotate(-8deg) scale(1.1); background: var(--carbon); color: #fff !important; }
+
+  .locs .locs__list { border-top-color: rgba(255,255,255,.5); }
+  .locs .loc { border-bottom-color: rgba(255,255,255,.18); }
+  .locs .loc__addr, .locs .loc__kind { color: #BDB6AC; }
+  .locs .link-arrow { color: var(--white); }
+  .locs__title { font-size: clamp(2.6rem, 1rem + 6vw, 7rem) !important; text-transform: uppercase; font-stretch: 64%; line-height: .95; }
+
+  .journal__title { font-size: clamp(5rem, 1rem + 17vw, 22rem) !important; line-height: .78; background: url('/media/matieres/pigments-poudre.webp') center / cover, var(--pigment); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .outro .badge { position: absolute; right: clamp(1rem, 4vw, 5rem); top: clamp(4rem, 9vw, 9rem); width: clamp(120px, 14vw, 220px); z-index: 2; animation: spin 24s linear infinite; }
+  .badge text { font-family: var(--font-mono); font-size: 15.5px; letter-spacing: .14em; fill: #fff; }
+  .badge circle { fill: #EABF38; }
+  @keyframes spin { to { rotate: 360deg; } }
+  @media (max-width: 1023px) { .badge { width: 96px; top: 5rem; } .badge text { font-size: 15px; } .tapes { margin-bottom: 1rem; height: 160px; } .tape--a { transform: translateY(-70%) rotate(-5deg); } .tape--b { transform: translateY(-10%) rotate(4deg); } .fact { min-height: 9rem; } }
+  @media (prefers-reduced-motion: reduce) { .tape__track, .badge { animation: none; } .js .pdrip { transform: none; } }
 </style>
