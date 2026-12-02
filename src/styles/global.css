@@ -80,7 +80,7 @@
   /* Espacements (échelle 4 px) */
   --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem;
   --s6: 2rem; --s7: 3rem; --s8: 4rem; --s9: 6rem; --s10: 8rem;
-  --section: clamp(4.5rem, 3rem + 7vw, 11rem);
+  --section: clamp(3rem, 1.5rem + 8vw, 11rem);
 
   /* Grille éditoriale suisse : 12 colonnes, marges fixes */
   --gutter: clamp(1rem, .6rem + 1.6vw, 2rem);

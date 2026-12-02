@@ -113,6 +113,14 @@ const tex = ['beton-mineral', 'pigments-poudre', 'toile-lin', 'peinture-liquide'
   .fstep__body { padding: clamp(1.5rem, 1rem + 3vw, 4rem) var(--margin); display: grid; align-content: center; gap: .8rem; }
   .fstep__body p { max-width: 42ch; color: var(--ink-soft); font-size: var(--fs-lead); line-height: 1.38; }
   .fstep__n { font-size: clamp(4rem, 2rem + 8vw, 11rem); font-weight: 820; font-stretch: 62%; line-height: .8; color: var(--pigment); }
+  @media (max-width: 1023px) {
+    .fstep__media { display: none; }
+    .fstep__body { padding: 1.2rem var(--margin); grid-template-columns: auto 1fr; column-gap: 1rem; align-items: baseline; }
+    .fstep__n { font-size: 2.6rem; grid-row: span 2; }
+    .fstep__body p { font-size: 1rem; margin: 0; }
+    .fab-video__slot { min-height: 180px; }
+    .fab-steps__list { margin-top: 1.5rem; }
+  }
   @media (min-width: 1024px) {
     .fstep { grid-template-columns: 1fr 1fr; min-height: 60vh; }
     .fstep__media { aspect-ratio: auto; }

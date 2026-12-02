@@ -148,3 +148,11 @@ document.addEventListener('click', async (e) => {
   if (!b) return;
   try { await navigator.clipboard.writeText(b.dataset.copy!); const o = b.textContent; b.textContent = b.dataset.copied || '✓'; setTimeout(() => (b.textContent = o), 1400); } catch { /* refus du navigateur */ }
 });
+
+/* Repliables : ouverts sur grand écran, fermés sur mobile (moins à faire défiler) */
+if (matchMedia('(min-width: 1024px)').matches) {
+  document.querySelectorAll<HTMLDetailsElement>('details[data-wide-open]').forEach((el) => { el.open = true; });
+}
+if (/[?&](u|m|s|i)=/.test(location.search)) {
+  document.querySelectorAll<HTMLDetailsElement>('.cat__more').forEach((el) => { el.open = true; });
+}

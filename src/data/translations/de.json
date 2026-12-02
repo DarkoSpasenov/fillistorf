@@ -141,7 +141,7 @@
     "company": {
       "index": "01 — Das Unternehmen",
       "title": "Farbenhersteller seit fünf Jahrzehnten, im Herzen des Kantons Freiburg.",
-      "text": "Fillistorf entwickelt, produziert und vertreibt Farben, Lacke und Beschichtungen für Profis aus Bau, Carrosserie, Industrie, Holz und Kunst. In der Fabrik in Tentlingen stellt das Unternehmen eigene Farben und Dispersionen her; in den Filialen wird jeder Farbton gemischt und jedes Handwerk beraten.",
+      "text": "Farben, Lacke und Beschichtungen für Bau, Carrosserie, Industrie, Holz und Kunst. Hergestellt in Tentlingen, gemischt und beraten in unseren Filialen.",
       "facts": [
         {
           "k": "50+",
@@ -174,7 +174,7 @@
     "lab": {
       "index": "03 — Color Lab",
       "title": "Farbe wählen. An der Wand sehen.",
-      "text": "Ein Vorgeschmack auf das Fillistorf Color Lab: Wählen Sie einen Farbton oder geben Sie einen HEX-Code ein – die Fläche wird mit Licht und Schatten aktualisiert.",
+      "text": "Farbton wählen, die Fläche passt sich an.",
       "cta": "Ganzes Color Lab öffnen",
       "hexLabel": "HEX-Code",
       "surface": "Innenwand, Tageslicht"
@@ -182,13 +182,13 @@
     "products": {
       "index": "04 — Produkte",
       "title": "Entwickelt und hergestellt in Tentlingen.",
-      "text": "Sechzehn Produkte von Fillistorf, von den FILLACRYL-Dispersionen bis zu den FILLSPORT-Markierfarben. Die offiziellen Verpackungsfotos werden nach Freigabe integriert.",
+      "text": "Sechzehn Produkte aus eigener Herstellung.",
       "cta": "Ganzen Katalog ansehen"
     },
     "fab": {
       "index": "05 — Schweizer Produktion",
       "title": "Vom Rohstoff zur Oberfläche.",
-      "text": "Eine Erzählung in sechs Schritten, von Relief vorgeschlagen, um die Farbe zu erzählen. Sie illustriert den Geist der Produktion und ist keine zertifizierte Beschreibung des industriellen Verfahrens von Fillistorf.",
+      "text": "Sechs Schritte, illustriert von Relief (Erzählung, keine zertifizierte Verfahrensbeschreibung).",
       "cta": "Die Fabrik betreten"
     },
     "services": {
@@ -199,7 +199,7 @@
     "sport": {
       "index": "07 — FILLSPORT",
       "title": "Das Spielfeld, mit Farbe gezeichnet.",
-      "text": "FILLSPORT GOLD, CLASSIC und LINE V-08: drei Markierfarben von Fillistorf. Laut Unternehmen wird die Linie in der obersten Schweizer Fussball-Liga eingesetzt.",
+      "text": "Drei Markierfarben von Fillistorf. Laut Unternehmen in der obersten Schweizer Fussball-Liga im Einsatz.",
       "cta": "FILLSPORT entdecken"
     },
     "stores": {
@@ -215,7 +215,7 @@
     "contact": {
       "index": "10 — Kontakt",
       "title": "Reden wir über Farbe.",
-      "text": "Ein Projekt, ein Farbton, ein passendes System: Unsere Spezialisten und Filialen sind für Sie da.",
+      "text": "Unsere Spezialisten und Filialen sind für Sie da.",
       "cta1": "Spezialist kontaktieren",
       "cta2": "Filiale finden",
       "cta3": "Farbton vorbereiten"

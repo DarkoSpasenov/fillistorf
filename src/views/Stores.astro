@@ -39,7 +39,7 @@ const s = d.stores;
             <address>{st.street}<br />{st.zip} {st.city}</address>
             <p><a href={`tel:${st.phone}`}>{st.phoneDisplay}</a><br /><a href={`mailto:${st.email}`}>{st.email}</a></p>
           </div>
-          <div class="stl__hours"><HoursTable lang={lang} hours={st.hours} compact /></div>
+          <details class="stl__hours" data-wide-open><summary class="mono"><Icon name="clock" size={16} />{d.common.hours}</summary><HoursTable lang={lang} hours={st.hours} compact /></details>
           <div class="stl__act">
             <a class="btn btn--sm" href={url('store', lang, st.id)}>{s.seeStore}<Icon name="arrow" class="arrow" size={16} /></a>
             <a class="btn btn--sm btn--ghost" href={`tel:${st.phone}`}><Icon name="phone" size={16} />{d.common.call}</a>
@@ -67,6 +67,13 @@ const s = d.stores;
   @media (min-width: 1024px) {
     .stl__item { grid-template-columns: 4fr 2.5fr 3.5fr 2fr; align-items: start; }
     .stl__act { flex-direction: column; align-items: stretch; }
+  }
+  .stl__hours summary { display: inline-flex; gap: .4rem; align-items: center; min-height: 44px; cursor: pointer; }
+  @media (min-width: 1024px) { .stl__hours summary { display: none; } }
+  @media (max-width: 1023px) {
+    .stl { padding-block: 1.5rem var(--section); }
+    .stl__item { padding: 1.2rem 0; gap: .6rem; }
+    .stl__name { font-size: 2.2rem; }
   }
   .stl__note { margin-top: 2rem; color: var(--ink-mute); text-transform: none; letter-spacing: 0; }
 </style>

@@ -39,6 +39,7 @@ const brandStores = (id: string) => stores.stores.filter((s) => (s.brands as str
       </label>
       <p class="mono cat__count" aria-live="polite"><span data-cat-n>{list.length}</span> {p.results}</p>
     </div>
+    <details class="cat__more" data-wide-open><summary class="cat__sum mono"><Icon name="plus" size={16} />{p.filters}</summary>
     <div class="cat__filters" data-cat-filters>
       <fieldset class="cat__f"><legend class="mono">{p.fUniverse}</legend>
         <div class="cat__chips">
@@ -67,6 +68,7 @@ const brandStores = (id: string) => stores.stores.filter((s) => (s.brands as str
       </fieldset>
       <button type="button" class="btn btn--sm btn--ghost cat__reset" data-cat-reset>{p.reset}</button>
     </div>
+    </details>
 
     <ol class="plist" data-cat-list>
       {list.map((x, i) => {
@@ -103,8 +105,8 @@ const brandStores = (id: string) => stores.stores.filter((s) => (s.brands as str
       <p class="lead muted">{p.brandsLead}</p>
       <div class="brands__grid">
         {brands.sectors.map((s, i) => (
-          <section class="brands__sector" aria-labelledby={`bs-${s.id}`}>
-            <h3 class="brands__h mono" id={`bs-${s.id}`}>{String(i + 1).padStart(2, '0')} — {L(s.label, lang)}</h3>
+          <details class="brands__sector" data-wide-open>
+            <summary class="brands__h mono"><span id={`bs-${s.id}`}>{String(i + 1).padStart(2, '0')} — {L(s.label, lang)}</span><span class="brands__count">{s.brands.length}</span></summary>
             <ul>
               {s.brands.map((b) => {
                 const br = brandMap[b]; const st = brandStores(b);
@@ -119,7 +121,7 @@ const brandStores = (id: string) => stores.stores.filter((s) => (s.brands as str
                 );
               })}
             </ul>
-          </section>
+          </details>
         ))}
       </div>
     </div>
@@ -160,6 +162,23 @@ const brandStores = (id: string) => stores.stores.filter((s) => (s.brands as str
     .prow__colors { margin: 0 0 .3rem; }
   }
   .cat__none { margin-top: 2rem; }
+  .cat__sum { display: inline-flex; gap: .5rem; align-items: center; min-height: 48px; cursor: pointer; list-style: none; }
+  .cat__sum::-webkit-details-marker, .brands__h::-webkit-details-marker { display: none; }
+  .cat__more[open] .cat__sum :global(svg), .brands__sector[open] .brands__h::after { rotate: 45deg; }
+  .brands__h { display: flex; justify-content: space-between; align-items: center; gap: 1rem; cursor: pointer; list-style: none; min-height: 44px; }
+  .brands__h::after { content: '+'; font-size: 1.3rem; line-height: 1; transition: rotate var(--t-med); }
+  .brands__count { margin-left: auto; color: var(--ink-mute); }
+  @media (max-width: 1023px) {
+    .prow { padding: 1rem 0; }
+    .prow__sum, .prow__tags, .prow__colors, .prow__act .btn:not([data-select-toggle]) { display: none; }
+    .prow__name { font-size: 1.6rem; }
+    .prow { grid-template-columns: 2rem minmax(0, 1fr) auto; align-items: center; }
+    .prow__act { grid-column: 3; grid-row: 1; }
+    .prow__act [data-select-toggle] { width: 44px; height: 44px; padding: 0; justify-content: center; }
+    .prow__act [data-select-toggle] [data-label] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .brands__grid { gap: 0; margin-top: 1.5rem; }
+    .brands__note { display: none; }
+  }
   .brands__grid { display: grid; gap: 2.5rem var(--gutter); margin-top: 3rem; }
   @media (min-width: 768px) { .brands__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1200px) { .brands__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

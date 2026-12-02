@@ -141,7 +141,7 @@
     "company": {
       "index": "01 — L'entreprise",
       "title": "Fabricant de peinture depuis cinq décennies, au cœur du canton de Fribourg.",
-      "text": "Fillistorf formule, fabrique et distribue des peintures, vernis et revêtements pour les professionnels du bâtiment, de la carrosserie, de l'industrie, du bois et des beaux-arts. Dans sa fabrique de Tentlingen, l'entreprise produit ses propres peintures et dispersions ; dans ses magasins, elle prépare chaque teinte et conseille chaque métier.",
+      "text": "Peintures, vernis et revêtements pour le bâtiment, la carrosserie, l'industrie, le bois et les beaux-arts. Fabriqués à Tentlingen, teintés et conseillés dans nos magasins.",
       "facts": [
         {
           "k": "50+",
@@ -174,7 +174,7 @@
     "lab": {
       "index": "03 — Color Lab",
       "title": "Choisissez une couleur. Voyez-la sur un mur.",
-      "text": "Un aperçu du laboratoire de couleurs Fillistorf : sélectionnez une teinte ou saisissez un code HEX, la surface se met à jour en conservant la lumière et les ombres.",
+      "text": "Choisissez une teinte, la surface se met à jour.",
       "cta": "Ouvrir le Color Lab complet",
       "hexLabel": "Code HEX",
       "surface": "Mur intérieur, lumière naturelle"
@@ -182,13 +182,13 @@
     "products": {
       "index": "04 — Nos produits",
       "title": "Formulé et fabriqué à Tentlingen.",
-      "text": "Seize références conçues par Fillistorf, des dispersions FILLACRYL aux peintures de marquage FILLSPORT. Les photographies officielles des emballages seront intégrées après validation.",
+      "text": "Seize références fabriquées par Fillistorf.",
       "cta": "Voir tout le catalogue"
     },
     "fab": {
       "index": "05 — Fabrication suisse",
       "title": "De la matière à la surface.",
-      "text": "Une narration en six étapes, proposée par Relief pour raconter la couleur. Elle illustre l'esprit de la fabrication et ne constitue pas une description certifiée du procédé industriel de Fillistorf.",
+      "text": "Six étapes illustrées par Relief (narration, pas une description certifiée du procédé).",
       "cta": "Entrer dans la fabrique"
     },
     "services": {
@@ -199,7 +199,7 @@
     "sport": {
       "index": "07 — FILLSPORT",
       "title": "Le terrain, tracé à la peinture.",
-      "text": "FILLSPORT GOLD, CLASSIC et LINE V-08 : trois peintures de marquage fabriquées par Fillistorf. Selon l'entreprise, la gamme est utilisée en Super League.",
+      "text": "Trois peintures de marquage fabriquées par Fillistorf. Selon l'entreprise, utilisées en Super League.",
       "cta": "Découvrir FILLSPORT"
     },
     "stores": {
@@ -215,7 +215,7 @@
     "contact": {
       "index": "10 — Contact",
       "title": "Parlons couleur.",
-      "text": "Un projet, une teinte à retrouver, un système à choisir : nos spécialistes et nos magasins vous répondent.",
+      "text": "Nos spécialistes et nos magasins vous répondent.",
       "cta1": "Écrire à un spécialiste",
       "cta2": "Trouver un magasin",
       "cta3": "Préparer une teinte"

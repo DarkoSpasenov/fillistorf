@@ -4,7 +4,6 @@ import Icon from '../components/Icon.astro';
 import Texture from '../components/Texture.astro';
 import FieldLines from '../components/FieldLines.astro';
 import StoreMap from '../components/StoreMap.astro';
-import HoursTable from '../components/HoursTable.astro';
 import { type Lang, url } from '../lib/routes';
 import { t, L, formatDate } from '../lib/i18n';
 import universes from '../data/universes.json';
@@ -21,7 +20,7 @@ const h = d.home;
 const own = products.products.filter((p) => p.maker === 'fillistorf');
 const familyColor: Record<string, string> = { fillacryl: '#D4CFC4', fillsport: '#2F6B3A', filltop: '#B8AF9F', fillplex: '#8C8579', fillplast: '#E7E1D4', filldecor: '#D10F1E', fillcolor: '#173E98', fillaqua: '#0F2347' };
 const sport = own.filter((p) => p.family === 'fillsport');
-const articles = [...news.articles].sort((a, b) => (b.date || '0').localeCompare(a.date || '0')).slice(0, 4);
+const articles = [...news.articles].sort((a, b) => (b.date || '0').localeCompare(a.date || '0')).slice(0, 3);
 const fabTex = ['beton-mineral', 'pigments-poudre', 'toile-lin', 'peinture-liquide', 'carrosserie-metal', 'bois-chene'];
 const cats: Record<string, { fr: string; de: string }> = news.categories;
 const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 === 0).slice(0, 12);
@@ -199,7 +198,6 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
             <li class="fab__item" data-fab-step={s.n}>
               <span class="fab__n mono">{s.n}</span>
               <h3 class="h3">{s.t}</h3>
-              <p>{s.d}</p>
             </li>
           ))}
         </ol>
@@ -264,14 +262,7 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
                 <span class="loc__kind mono">{L(s.kind, lang)}</span>
               </div>
               <p class="loc__addr">{s.street}, {s.zip} {s.city}</p>
-              <details class="loc__hours">
-                <summary><Icon name="clock" size={16} />{d.common.hours}</summary>
-                <HoursTable lang={lang} hours={s.hours} compact />
-              </details>
-              <div class="loc__actions">
-                <a class="btn btn--sm" href={`tel:${s.phone}`}><Icon name="phone" size={16} />{s.phoneDisplay}</a>
-                <a class="btn btn--sm btn--ghost" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${s.street}, ${s.zip} ${s.city}, Suisse`)}`} rel="noopener noreferrer" target="_blank"><Icon name="route" size={16} />{d.common.directions}<span class="sr-only"> {d.common.external}</span></a>
-              </div>
+              <a class="loc__tel" href={`tel:${s.phone}`}><Icon name="phone" size={16} />{s.phoneDisplay}</a>
             </li>
           ))}
         </ul>
@@ -297,7 +288,7 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
                 <time datetime={a.date ?? undefined}>{formatDate(a.date, lang) ?? d.common.dateUnknown}</time>
               </p>
               <h3 class="jitem__title">{L(a.title, lang)}</h3>
-              <p class="jitem__ex">{L(a.excerpt, lang)}</p>
+              {i === 0 && <p class="jitem__ex">{L(a.excerpt, lang)}</p>}
             </a>
           </article>
         ))}
@@ -589,7 +580,24 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
   .loc__kind { color: var(--ink-soft); margin-left: auto; }
   .loc__addr { margin: 0; color: var(--ink-soft); }
   .loc__hours summary { display: inline-flex; gap: .4rem; align-items: center; cursor: pointer; font-weight: 600; font-size: .92rem; min-height: 44px; }
-  .loc__actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .loc { padding: .9rem 0; gap: .3rem; }
+  .loc__tel { display: inline-flex; gap: .4rem; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; justify-self: start; }
+  /* Mobile : version courte (moins à lire, moins à faire défiler) */
+  @media (max-width: 1023px) {
+    .fab__sticky, .sport__pitch, .svc__short, .minilab__pal, .jitem__ex, .company__drip { display: none; }
+    .fab__list { margin: 1.5rem 0; }
+    .fab__item { padding: .8rem 0; }
+    .fab__item .h3 { font-size: 1.15rem; }
+    .fab__item, .fab__item .fab__n { color: var(--white); }
+    .fab__n { color: #FF6B76 !important; }
+    .sport__prods { margin: 1.2rem 0; }
+    .locs__title { margin-bottom: 1.5rem; }
+    .journal__head { margin-bottom: 1.5rem; }
+    .svc__row { padding-block: 1rem !important; }
+    .loc__addr, .loc__kind, .minilab__inputs, .jitem:nth-child(3) { display: none; }
+    .loc { grid-template-columns: 1fr auto; align-items: center; padding: .5rem 0; }
+    .loc__name { font-size: 1.25rem; }
+  }
 
   /* ============ JOURNAL ============ */
   .journal__head { display: grid; gap: 1rem; margin-bottom: 3rem; }
@@ -606,8 +614,8 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
   .jitem__ex { color: var(--ink-soft); margin: 0; }
   .jitem:not(.jitem--lead) { border-bottom: 1px solid var(--line-strong); padding-bottom: 1.5rem; }
   @media (min-width: 1024px) {
-    .journal__grid { grid-template-columns: 1.4fr 1fr; grid-template-rows: repeat(3, auto); }
-    .jitem--lead { grid-row: 1 / 4; padding-right: 2rem; border-right: 1px solid var(--line-strong); }
+    .journal__grid { grid-template-columns: 1.4fr 1fr; grid-template-rows: repeat(2, auto); }
+    .jitem--lead { grid-row: 1 / 3; padding-right: 2rem; border-right: 1px solid var(--line-strong); }
   }
 
   /* ============ OUTRO ============ */
