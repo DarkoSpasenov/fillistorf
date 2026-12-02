@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHero from '../components/PageHero.astro';
 import StoreMap from '../components/StoreMap.astro';
 import HoursTable from '../components/HoursTable.astro';
 import { type Lang, url } from '../lib/routes';
@@ -14,12 +14,8 @@ const { lang } = Astro.props;
 const d = t(lang);
 const s = d.stores;
 ---
-<Base lang={lang} title={s.title} description={s.description} routeKey="stores">
-  <header class="page-head wrap">
-    <Breadcrumbs lang={lang} items={[{ label: d.nav.stores }]} />
-    <h1 class="h1">{s.h1}</h1>
-    <p class="lead">{s.lead}</p>
-  </header>
+<Base lang={lang} title={s.title} description={s.description} routeKey="stores" theme="dark">
+  <PageHero lang={lang} crumbs={[{ label: d.nav.stores }]} title={s.h1} lead={s.lead} texture="beton-mineral" accent="#D10F1E" />
 
   <section class="section section--dark stmap" aria-label={s.map}>
     <div class="wrap"><StoreMap lang={lang} dark /></div>

@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Texture from '../components/Texture.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHero from '../components/PageHero.astro';
 import { type Lang, url } from '../lib/routes';
 import { t, L } from '../lib/i18n';
 import universes from '../data/universes.json';
@@ -10,12 +10,8 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang);
 ---
-<Base lang={lang} title={d.universes.title} description={d.universes.description} routeKey="universes">
-  <header class="page-head wrap">
-    <Breadcrumbs lang={lang} items={[{ label: d.nav.universes }]} />
-    <h1 class="h1">{d.universes.h1}</h1>
-    <p class="lead">{d.universes.lead}</p>
-  </header>
+<Base lang={lang} title={d.universes.title} description={d.universes.description} routeKey="universes" theme="dark">
+  <PageHero lang={lang} crumbs={[{ label: d.nav.universes }]} title={d.universes.h1} lead={d.universes.lead} texture="pigments-poudre" accent="#D10F1E" />
   <ol class="ulist">
     {universes.universes.map((u, i) => (
       <li class={`ulist__item ${i % 2 ? 'is-alt' : ''} ${u.ink === '#FFFFFF' ? 'on-dark' : ''}`} style={`--u:${u.color};--uink:${u.ink}`}>

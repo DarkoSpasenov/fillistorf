@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Texture from '../components/Texture.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHero from '../components/PageHero.astro';
 import { type Lang, url } from '../lib/routes';
 import { t } from '../lib/i18n';
 interface Props { lang: Lang }
@@ -15,12 +15,8 @@ const f = d.form;
 const msg = { errRequired: f.errRequired, errEmail: f.errEmail, errConsent: f.errConsent, errFile: f.errFile, invalid: f.invalid, sending: f.sending, success: f.successApply, disabled: f.disabled, error: f.error, rate: f.rate };
 const tex = ['peinture-liquide', 'pigments-poudre', 'beton-mineral', 'carrosserie-metal', 'toile-lin'];
 ---
-<Base lang={lang} title={c.title} description={c.description} routeKey="careers">
-  <header class="page-head wrap">
-    <Breadcrumbs lang={lang} items={[{ label: d.nav.careers }]} />
-    <h1 class="h1 car-h">{c.h1}</h1>
-    <p class="lead">{c.lead}</p>
-  </header>
+<Base lang={lang} title={c.title} description={c.description} routeKey="careers" theme="dark">
+  <PageHero lang={lang} crumbs={[{ label: d.nav.careers }]} title={c.h1} lead={c.lead} texture="bois-chene" accent="#D10F1E" />
 
   <section class="section section--dark" aria-labelledby="jobs-h">
     <div class="wrap jobs">

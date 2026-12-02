@@ -6,7 +6,7 @@
  */
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHero from '../components/PageHero.astro';
 import SwatchPicker from '../components/SwatchPicker.astro';
 import { type Lang, url } from '../lib/routes';
 import { t } from '../lib/i18n';
@@ -30,14 +30,8 @@ const i18n = {
   compareHint: c.compareHint, saved: c.saved, carLoading: d.tools.car.loading, carFallback: d.tools.car.fallback,
 };
 ---
-<Base lang={lang} title={c.title} description={c.description} routeKey="colorlab" bodyClass="is-lab">
-  <header class="page-head wrap lab-head">
-    <Breadcrumbs lang={lang} items={[{ label: d.nav.colorlab }]} />
-    <div class="lab-head__row">
-      <h1 class="h1">{c.h1}</h1>
-      <p class="lead">{c.lead}</p>
-    </div>
-  </header>
+<Base lang={lang} title={c.title} description={c.description} routeKey="colorlab" theme="dark" bodyClass="is-lab">
+  <PageHero lang={lang} crumbs={[{ label: d.nav.colorlab }]} title={c.h1} lead={c.lead} texture="toile-lin" accent="#EABF38" />
 
   <section class="lab" data-lab data-i18n={JSON.stringify(i18n)} aria-label={c.viewTitle}>
     <div class="lab__stage">

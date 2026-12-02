@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHero from '../components/PageHero.astro';
 import { type Lang, url } from '../lib/routes';
 import { t, L } from '../lib/i18n';
 import stores from '../data/stores.json';
@@ -18,12 +18,8 @@ const msg = { errRequired: f.errRequired, errEmail: f.errEmail, errConsent: f.er
 const people = team.people.filter((p) => (p as any).publish !== false);
 const prodNames = Object.fromEntries(products.products.map((p) => [p.slug, lang === 'fr' ? p.name : p.nameDe]));
 ---
-<Base lang={lang} title={d.contact.title} description={d.contact.description} routeKey="contact">
-  <header class="page-head wrap">
-    <Breadcrumbs lang={lang} items={[{ label: d.nav.contact }]} />
-    <h1 class="h1">{d.contact.h1}</h1>
-    <p class="lead">{d.contact.lead}</p>
-  </header>
+<Base lang={lang} title={d.contact.title} description={d.contact.description} routeKey="contact" theme="dark">
+  <PageHero lang={lang} crumbs={[{ label: d.nav.contact }]} title={d.contact.h1} lead={d.contact.lead} texture="carrosserie-metal" accent="#173E98" />
 
   <div class="wrap ct">
     <form data-forms-off={formsOff ? "1" : undefined} class="ct__form" id="formulaire" action="/api/contact.php" method="post" data-form data-contact data-msg={JSON.stringify(msg)} data-people={JSON.stringify(Object.fromEntries(people.map((p) => [p.id, p.name])))} data-products={JSON.stringify(prodNames)} data-attn-label={`${f.attention} : `} data-rm={f.removeSel}>

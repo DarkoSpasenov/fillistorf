@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHero from '../components/PageHero.astro';
 import { type Lang, url } from '../lib/routes';
 import { t, L } from '../lib/i18n';
 import products from '../data/products.json';
 import brands from '../data/brands.json';
 import universes from '../data/universes.json';
 import stores from '../data/stores.json';
+import { inkOn } from '../lib/color';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang);
@@ -16,6 +17,7 @@ const surf = d.surfaces as Record<string, string>;
 const brandMap = brands.brands as Record<string, { name: string; own?: boolean; url?: string; note?: { fr: string; de: string } }>;
 const uName = (id: string) => { const u = universes.universes.find((x) => x.id === id); return u ? L(u.shortName ?? u.name, lang)! : id; };
 const uColor = (id: string) => universes.universes.find((x) => x.id === id)?.color ?? '#D4CFC4';
+const uAcc = (id: string) => universes.universes.find((x) => x.id === id)?.accent ?? '#D10F1E';
 const list = products.products;
 const usedUniverses = universes.universes.filter((u) => list.some((x) => x.universes.includes(u.id)));
 const makers = [...new Set(list.map((x) => x.maker))];
@@ -23,12 +25,8 @@ const usedSurfaces = [...new Set(list.flatMap((x) => x.surfaces))];
 const useLabel: Record<string, string> = { int: d.common.interior, ext: d.common.exterior };
 const brandStores = (id: string) => stores.stores.filter((s) => (s.brands as string[]).includes(id)).map((s) => s.name);
 ---
-<Base lang={lang} title={p.title} description={p.description} routeKey="products">
-  <header class="page-head wrap">
-    <Breadcrumbs lang={lang} items={[{ label: d.nav.products }]} />
-    <h1 class="h1">{p.h1}</h1>
-    <p class="lead">{p.lead}</p>
-  </header>
+<Base lang={lang} title={p.title} description={p.description} routeKey="products" theme="dark">
+  <PageHero lang={lang} crumbs={[{ label: d.nav.products }]} title={p.h1} lead={p.lead} texture="peinture-liquide" accent="#173E98" />
 
   <section class="cat wrap" data-cat>
     <div class="cat__bar">
@@ -74,7 +72,7 @@ const brandStores = (id: string) => stores.stores.filter((s) => (s.brands as str
       {list.map((x, i) => {
         const name = lang === 'fr' ? x.name : x.nameDe;
         return (
-          <li class="prow" data-u={x.universes.join(' ')} data-m={x.maker} data-s={x.surfaces.join(' ')} data-i={x.use.join(' ')} data-text={`${x.name} ${x.nameDe} ${L(x.type, lang)} ${L(x.summary, lang)} ${(L(x.properties, lang) || []).join(' ')} ${x.surfaces.map((s) => surf[s]).join(' ')} ${brandMap[x.maker]?.name}`.toLowerCase()} style={`--uc:${uColor(x.universes[0])}`}>
+          <li class="prow" data-u={x.universes.join(' ')} data-m={x.maker} data-s={x.surfaces.join(' ')} data-i={x.use.join(' ')} data-text={`${x.name} ${x.nameDe} ${L(x.type, lang)} ${L(x.summary, lang)} ${(L(x.properties, lang) || []).join(' ')} ${x.surfaces.map((s) => surf[s]).join(' ')} ${brandMap[x.maker]?.name}`.toLowerCase()} style={`--uc:${uColor(x.universes[0])};--tc:${x.colors?.[0] ?? uColor(x.universes[0])};--ua:${uAcc(x.universes[0])};--ti:${inkOn(x.colors?.[0] ?? uColor(x.universes[0]))}`}>
             <span class="prow__n mono">{String(i + 1).padStart(2, '0')}</span>
             <div class="prow__main">
               <p class="prow__meta mono">{L(x.type, lang)} · {x.maker === 'fillistorf' ? d.common.madeBy : `${d.common.distributed} — ${brandMap[x.maker]?.name}`}</p>
@@ -141,10 +139,13 @@ const brandStores = (id: string) => stores.stores.filter((s) => (s.brands as str
   .cat__chips { display: flex; flex-wrap: wrap; gap: .4rem; }
   .cat__reset { justify-self: start; }
   .plist { list-style: none; margin: 0; padding: 0; }
-  .prow { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: .5rem 1rem; padding: 1.6rem 0; border-bottom: 1px solid var(--line); position: relative; }
+  .prow { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: .5rem 1rem; padding: 1.6rem 0; border-bottom: 1px solid var(--line); position: relative; }
   .prow::before { content: ''; position: absolute; left: 0; top: -1px; height: 3px; width: 0; background: var(--uc); transition: width var(--t-med) var(--ease-out); }
   .prow:hover::before, .prow:focus-within::before { width: 100%; }
-  .prow__n { color: var(--ink-mute); padding-top: .35rem; }
+  .prow__n { position: relative; width: 100%; aspect-ratio: 1; background: linear-gradient(135deg, var(--tc) 0 66%, var(--ua) 66% 100%); color: var(--ti); display: grid; place-items: end start; padding: .3rem .35rem; font-size: .7rem; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); transition: transform var(--t-med) var(--ease-out); }
+  .prow__n::after { content: ''; position: absolute; left: 22%; top: 100%; width: 18%; height: .7rem; background: var(--tc); border-radius: 0 0 999px 999px; transform-origin: top; transform: scaleY(.4); transition: transform var(--t-med) var(--ease-out); }
+  .prow:hover .prow__n::after, .prow:focus-within .prow__n::after { transform: scaleY(1.6); }
+  .prow:hover .prow__n { transform: rotate(-3deg); }
   .prow__meta { color: var(--ink-mute); margin: 0 0 .35rem; }
   .prow__name { font-size: clamp(1.6rem, 1.1rem + 2.2vw, 3.2rem); font-weight: 800; font-stretch: 70%; line-height: .95; letter-spacing: -.015em; margin: 0; overflow-wrap: anywhere; }
   .prow__name a { text-decoration: none; }
@@ -157,7 +158,7 @@ const brandStores = (id: string) => stores.stores.filter((s) => (s.brands as str
   .prow__colors { display: inline-flex; gap: 2px; margin-right: .5rem; }
   .prow__colors span { width: 18px; height: 18px; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
   @media (min-width: 1024px) {
-    .prow { grid-template-columns: 4rem minmax(0, 1fr) auto; align-items: start; }
+    .prow { grid-template-columns: 5.5rem minmax(0, 1fr) auto; align-items: start; }
     .prow__act { grid-column: 3; flex-direction: column; align-items: stretch; min-width: 220px; }
     .prow__colors { margin: 0 0 .3rem; }
   }
@@ -172,7 +173,7 @@ const brandStores = (id: string) => stores.stores.filter((s) => (s.brands as str
     .prow { padding: 1rem 0; }
     .prow__sum, .prow__tags, .prow__colors, .prow__act .btn:not([data-select-toggle]) { display: none; }
     .prow__name { font-size: 1.6rem; }
-    .prow { grid-template-columns: 2rem minmax(0, 1fr) auto; align-items: center; }
+    .prow { grid-template-columns: 3rem minmax(0, 1fr) auto; align-items: center; }
     .prow__act { grid-column: 3; grid-row: 1; }
     .prow__act [data-select-toggle] { width: 44px; height: 44px; padding: 0; justify-content: center; }
     .prow__act [data-select-toggle] [data-label] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

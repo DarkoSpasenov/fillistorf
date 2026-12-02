@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Texture from '../components/Texture.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageHero from '../components/PageHero.astro';
 import { type Lang, url } from '../lib/routes';
 import { t, L, formatDate } from '../lib/i18n';
 import news from '../data/news.json';
@@ -16,12 +16,8 @@ const list = [...news.articles].sort((a, b) => (b.date ?? '0').localeCompare(a.d
 const used = [...new Set(list.map((a) => a.category))];
 const [first, ...rest] = list;
 ---
-<Base lang={lang} title={n.title} description={n.description} routeKey="news">
-  <header class="page-head wrap">
-    <Breadcrumbs lang={lang} items={[{ label: d.nav.news }]} />
-    <h1 class="h1">{n.h1}</h1>
-    <p class="lead">{n.lead}</p>
-  </header>
+<Base lang={lang} title={n.title} description={n.description} routeKey="news" theme="dark">
+  <PageHero lang={lang} crumbs={[{ label: d.nav.news }]} title={n.h1} lead={n.lead} texture="toile-lin" accent="#0F2347" />
   <div class="wrap jn" data-news>
     <fieldset class="jn__filter">
       <legend class="mono">{n.filter}</legend>
