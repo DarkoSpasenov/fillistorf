@@ -43,6 +43,7 @@ export function initForm(form: HTMLFormElement) {
     let first: HTMLElement | null = null;
     for (const el of fields()) { const m = check(el); setErr(el, m); if (m && !first) first = el; }
     if (first) { show('err', M.invalid); first.focus(); return; }
+    if (form.dataset.formsOff) { show('warn', M.disabled); return; }
     btn.disabled = true; const label = btn.textContent; btn.textContent = M.sending;
     try {
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, credentials: 'same-origin' });

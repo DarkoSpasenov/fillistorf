@@ -8,6 +8,8 @@ import { t } from '../lib/i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang);
+// Hébergement sans PHP (ex. GitHub Pages) : FORMS=off → message « envoi désactivé », aucune requête.
+const formsOff = (import.meta.env.FORMS ?? process.env.FORMS) === 'off';
 const c = d.careers;
 const f = d.form;
 const msg = { errRequired: f.errRequired, errEmail: f.errEmail, errConsent: f.errConsent, errFile: f.errFile, invalid: f.invalid, sending: f.sending, success: f.successApply, disabled: f.disabled, error: f.error, rate: f.rate };
@@ -49,7 +51,7 @@ const tex = ['peinture-liquide', 'pigments-poudre', 'beton-mineral', 'carrosseri
         <h2 class="h2" id="apply-h">{c.formTitle}</h2>
         <p class="lead">{c.formLead}</p>
       </div>
-      <form action="/api/apply.php" method="post" enctype="multipart/form-data" data-form data-apply data-msg={JSON.stringify(msg)} class="apply__form">
+      <form data-forms-off={formsOff ? "1" : undefined} action="/api/apply.php" method="post" enctype="multipart/form-data" data-form data-apply data-msg={JSON.stringify(msg)} class="apply__form">
         <input type="hidden" name="lang" value={lang} />
         <input type="hidden" name="ts" value="" />
         <div class="hp" aria-hidden="true"><label>{f.hp}<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>

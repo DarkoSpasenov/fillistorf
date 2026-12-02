@@ -12,7 +12,17 @@ npm run build                # version de démonstration (noindex)
 npm run build:production     # version indexable
 npm run package              # → ../fillistorf-production/ et ../fillistorf-production.zip
 ```
-Déploiement pas à pas : **DEPLOY-INFOMANIAK.md**. Mise à jour des contenus : **MAINTENANCE.md**.
+Déploiement pas à pas : **DEPLOY-INFOMANIAK.md**.
+
+### Aperçu sur GitHub Pages (démo, sans PHP)
+Version de démonstration publiée sur https://darkospasenov.github.io/fillistorf/ (branche `gh-pages`, noindex,
+formulaires désactivés avec message explicite). Pour la mettre à jour :
+```bash
+FORMS=off SITE_URL=https://darkospasenov.github.io/fillistorf node scripts/build.mjs
+node scripts/pages-base.mjs /fillistorf      # préfixe les chemins, retire api/ et .htaccess
+# puis publier le contenu de dist/ sur la branche gh-pages
+```
+La version de production reste destinée à Infomaniak (formulaires PHP). Mise à jour des contenus : **MAINTENANCE.md**.
 
 ## Documentation
 | Fichier | Contenu |

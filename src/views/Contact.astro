@@ -11,6 +11,8 @@ import products from '../data/products.json';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang);
+// Hébergement sans PHP (ex. GitHub Pages) : FORMS=off → message « envoi désactivé », aucune requête.
+const formsOff = (import.meta.env.FORMS ?? process.env.FORMS) === 'off';
 const f = d.form;
 const msg = { errRequired: f.errRequired, errEmail: f.errEmail, errConsent: f.errConsent, errFile: f.errFile, invalid: f.invalid, sending: f.sending, success: f.success, disabled: f.disabled, error: f.error, rate: f.rate };
 const people = team.people.filter((p) => (p as any).publish !== false);
@@ -24,7 +26,7 @@ const prodNames = Object.fromEntries(products.products.map((p) => [p.slug, lang 
   </header>
 
   <div class="wrap ct">
-    <form class="ct__form" id="formulaire" action="/api/contact.php" method="post" data-form data-contact data-msg={JSON.stringify(msg)} data-people={JSON.stringify(Object.fromEntries(people.map((p) => [p.id, p.name])))} data-products={JSON.stringify(prodNames)} data-attn-label={`${f.attention} : `} data-rm={f.removeSel}>
+    <form data-forms-off={formsOff ? "1" : undefined} class="ct__form" id="formulaire" action="/api/contact.php" method="post" data-form data-contact data-msg={JSON.stringify(msg)} data-people={JSON.stringify(Object.fromEntries(people.map((p) => [p.id, p.name])))} data-products={JSON.stringify(prodNames)} data-attn-label={`${f.attention} : `} data-rm={f.removeSel}>
       <input type="hidden" name="lang" value={lang} />
       <input type="hidden" name="ts" value="" />
       <input type="hidden" name="person" value="" data-person />
