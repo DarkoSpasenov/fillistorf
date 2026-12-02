@@ -31,6 +31,7 @@ const tex = ['beton-mineral', 'pigments-poudre', 'toile-lin', 'peinture-liquide'
     <div class="fab-site__head">
       <p class="index"><span>01</span><span>Tentlingen</span></p>
       <h2 class="h2" id="fab-site">{f.siteTitle}</h2>
+      <p class="fab-site__about">{f.about}</p>
     </div>
     <ol class="fab-site__list">
       {(L(tent.functions, lang) || []).map((fn, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span>{fn}</li>)}
@@ -92,6 +93,7 @@ const tex = ['beton-mineral', 'pigments-poudre', 'toile-lin', 'peinture-liquide'
   .fab-video__play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 88px; height: 88px; display: grid; place-items: center; background: var(--white); color: var(--carbon); border-radius: 50%; opacity: .92; }
   .fab-site { display: grid; gap: 2rem var(--gutter); }
   @media (min-width: 1024px) { .fab-site { grid-template-columns: 5fr 7fr; } }
+  .fab-site__about { margin: 1.2rem 0 0; max-width: 48ch; color: var(--ink-soft); }
   .fab-site__list { list-style: none; margin: 0; padding: 0; counter-reset: x; }
   .fab-site__list li { display: flex; gap: 1.2rem; align-items: baseline; padding: .9rem 0; border-top: 1px solid var(--carbon); font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.6rem); font-weight: 750; font-stretch: 72%; line-height: 1; }
   .fab-site__list .mono { color: var(--pigment-deep); min-width: 2rem; }

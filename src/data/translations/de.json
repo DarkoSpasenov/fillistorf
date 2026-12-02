@@ -129,7 +129,7 @@
       "l1": "Farbe.",
       "l2": "Ohne",
       "l3": "Grenzen.",
-      "sub": "Schweizer Produktion, professionelle Farben und massgeschneiderte Farblösungen für jeden Untergrund und jedes Handwerk.",
+      "sub": "In der Schweiz hergestellte Farben, für jeden Untergrund und jedes Handwerk.",
       "cta1": "Branchen entdecken",
       "cta2": "Filiale finden",
       "coords": "46°46′ N · 7°12′ E — Tentlingen FR",
@@ -168,16 +168,17 @@
     },
     "universes": {
       "index": "02 — Branchen",
-      "title": "Sechs Handwerke. Eine Wissenschaft der Farbe.",
+      "title": "Sechs Branchen.",
       "hint": "Branchen überfahren oder durchblättern"
     },
     "lab": {
       "index": "03 — Color Lab",
-      "title": "Farbe wählen. An der Wand sehen.",
+      "title": "Farbe testen.",
       "text": "Farbton wählen, die Fläche passt sich an.",
-      "cta": "Ganzes Color Lab öffnen",
+      "cta": "Color Lab öffnen",
       "hexLabel": "HEX-Code",
-      "surface": "Innenwand, Tageslicht"
+      "surface": "Innenwand, Tageslicht",
+      "note": "Unverbindliche Simulation · illustrative Palette"
     },
     "products": {
       "index": "04 — Produkte",
@@ -219,6 +220,17 @@
       "cta1": "Spezialist kontaktieren",
       "cta2": "Filiale finden",
       "cta3": "Farbton vorbereiten"
+    },
+    "craft": {
+      "title": "Swiss made.",
+      "text": "Über 50 Jahre Know-how, in unserer Fabrik in Tentlingen.",
+      "cta": "Das Unternehmen entdecken"
+    },
+    "reach": {
+      "title": "Sprechen wir Farbe.",
+      "text": "Eine Fabrik und vier Filialen, von Freiburg bis Lausanne.",
+      "cta1": "Filiale finden",
+      "cta2": "Kontakt"
     }
   },
   "universes": {
@@ -410,7 +422,8 @@
     ],
     "productionNote": "Gemäss den von Fillistorf veröffentlichten Angaben. Details der Produktion werden bestätigt.",
     "siteTitle": "Ein Standort, sechs Funktionen",
-    "visit": "Fabrik besuchen"
+    "visit": "Fabrik besuchen",
+    "about": "Fillistorf entwickelt, produziert und vertreibt Farben, Lacke und Beschichtungen für Profis aus Bau, Carrosserie, Industrie, Holz und Kunst. In Tentlingen stellt das Unternehmen eigene Farben und Dispersionen her; in den Filialen wird jeder Farbton gemischt und jedes Handwerk beraten."
   },
   "services": {
     "title": "Dienstleistungen — Beratung, Mischen, Messen, Spraydosen, Rahmen, Lieferung",

@@ -129,7 +129,7 @@
       "l1": "La couleur.",
       "l2": "Sans",
       "l3": "limites.",
-      "sub": "Fabrication suisse, peintures professionnelles et solutions colorimétriques sur mesure pour chaque surface et chaque métier.",
+      "sub": "Peintures fabriquées en Suisse, pour chaque surface et chaque métier.",
       "cta1": "Explorer nos univers",
       "cta2": "Trouver un magasin",
       "coords": "46°46′ N · 7°12′ E — Tentlingen FR",
@@ -168,16 +168,17 @@
     },
     "universes": {
       "index": "02 — Nos univers",
-      "title": "Six métiers. Une même science de la couleur.",
+      "title": "Six univers.",
       "hint": "Survolez ou parcourez les univers"
     },
     "lab": {
       "index": "03 — Color Lab",
-      "title": "Choisissez une couleur. Voyez-la sur un mur.",
+      "title": "Testez une couleur.",
       "text": "Choisissez une teinte, la surface se met à jour.",
-      "cta": "Ouvrir le Color Lab complet",
+      "cta": "Ouvrir le Color Lab",
       "hexLabel": "Code HEX",
-      "surface": "Mur intérieur, lumière naturelle"
+      "surface": "Mur intérieur, lumière naturelle",
+      "note": "Simulation indicative · palette illustrative"
     },
     "products": {
       "index": "04 — Nos produits",
@@ -219,6 +220,17 @@
       "cta1": "Écrire à un spécialiste",
       "cta2": "Trouver un magasin",
       "cta3": "Préparer une teinte"
+    },
+    "craft": {
+      "title": "Fabriqué en Suisse.",
+      "text": "Plus de 50 ans de savoir-faire, dans notre fabrique de Tentlingen.",
+      "cta": "Découvrir l'entreprise"
+    },
+    "reach": {
+      "title": "Parlons couleur.",
+      "text": "Une fabrique et quatre magasins, de Fribourg à Lausanne.",
+      "cta1": "Trouver un magasin",
+      "cta2": "Nous contacter"
     }
   },
   "universes": {
@@ -410,7 +422,8 @@
     ],
     "productionNote": "Selon les informations publiées par Fillistorf. Le détail de la production est à confirmer.",
     "siteTitle": "Un site, six fonctions",
-    "visit": "Visiter la fabrique"
+    "visit": "Visiter la fabrique",
+    "about": "Fillistorf formule, fabrique et distribue des peintures, vernis et revêtements pour les professionnels du bâtiment, de la carrosserie, de l'industrie, du bois et des beaux-arts. À Tentlingen, l'entreprise produit ses propres peintures et dispersions ; dans ses magasins, elle prépare chaque teinte et conseille chaque métier."
   },
   "services": {
     "title": "Services — Conseil, mélange, mesure, aérosols, encadrement, livraison",

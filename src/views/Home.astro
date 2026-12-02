@@ -2,34 +2,23 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Texture from '../components/Texture.astro';
-import FieldLines from '../components/FieldLines.astro';
 import StoreMap from '../components/StoreMap.astro';
 import { type Lang, url } from '../lib/routes';
-import { t, L, formatDate } from '../lib/i18n';
-import { inkOn } from '../lib/color';
+import { t, L } from '../lib/i18n';
 import universes from '../data/universes.json';
-import products from '../data/products.json';
-import services from '../data/services.json';
-import stores from '../data/stores.json';
-import news from '../data/news.json';
 import palette from '../data/palette.json';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang);
 const h = d.home;
-const own = products.products.filter((p) => p.maker === 'fillistorf');
-const familyColor: Record<string, string> = { fillacryl: '#D4CFC4', fillsport: '#2F6B3A', filltop: '#B8AF9F', fillplex: '#8C8579', fillplast: '#E7E1D4', filldecor: '#D10F1E', fillcolor: '#173E98', fillaqua: '#0F2347' };
-const sport = own.filter((p) => p.family === 'fillsport');
-const articles = [...news.articles].sort((a, b) => (b.date || '0').localeCompare(a.date || '0')).slice(0, 3);
-const fabTex = ['beton-mineral', 'pigments-poudre', 'toile-lin', 'peinture-liquide', 'carrosserie-metal', 'bois-chene'];
-const cats: Record<string, { fr: string; de: string }> = news.categories;
-const tape = `${h.hero.l1} ${h.hero.l2} ${h.hero.l3}`;
+const craftTex = ['pigments-poudre', 'peinture-liquide', 'beton-mineral', 'toile-lin'];
 const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 === 0).slice(0, 12);
+const wave = 'M0 120V40c80 0 120 30 190 30s70-48 150-48 90 74 170 74 60-60 140-60 100 38 190 38 70-52 150-52 110 44 190 44 80-30 140-30 90 20 120 20v84Z';
 ---
 <Base lang={lang} title={h.title} description={h.description} routeKey="home" theme="dark" bodyClass="page-home">
 
-  <!-- 01 — HERO -->
+  <!-- 1 — HERO -->
   <section class="hero on-dark" data-hero aria-labelledby="hero-title">
     <div class="hero__media" aria-hidden="true">
       <Texture name="peinture-liquide" class="hero__poster" eager sizes="100vw" />
@@ -38,7 +27,7 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
     </div>
     <p class="sr-only">{h.hero.sceneLabel}</p>
     <div class="hero__content">
-      <p class="hero__coords mono">{h.hero.coords}</p>
+      <span></span>
       <h1 class="hero__title" id="hero-title">
         <span class="l1">{h.hero.l1}</span>
         <span class="l2">{h.hero.l2}</span>
@@ -46,90 +35,56 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
       </h1>
       <div class="hero__foot">
         <p class="hero__sub">{h.hero.sub}</p>
-        <div class="cluster">
-          <a class="btn btn--red" href={url('universes', lang)}>{h.hero.cta1}<Icon name="arrow" class="arrow" /></a>
-          <a class="btn btn--ghost" href={url('stores', lang)}>{h.hero.cta2}<Icon name="pin" class="arrow" /></a>
-        </div>
+        <a class="btn btn--red" href={url('universes', lang)}>{h.hero.cta1}<Icon name="arrow" class="arrow" /></a>
       </div>
-      <ul class="hero__legend mono" aria-hidden="true">
-        <li><i style="--c:#D10F1E"></i>Pigment 01</li>
-        <li><i style="--c:#173E98"></i>Pigment 02</li>
-        <li><i style="--c:#EABF38"></i>Pigment 03</li>
-      </ul>
       <button type="button" class="hero__toggle" data-paint-toggle hidden data-pause={h.hero.pause} data-play={h.hero.play} aria-label={h.hero.pause}>
         <Icon name="pause" size={16} />
       </button>
-      <a href="#entreprise" class="hero__scroll mono"><Icon name="arrow-down" size={16} />{h.hero.scroll}</a>
     </div>
   </section>
 
-  <!-- 02 — L'ENTREPRISE -->
-  <section class="company section" id="entreprise" aria-labelledby="company-title">
-    <svg class="company__drip" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V40c80 0 120 30 190 30s70-48 150-48 90 74 170 74 60-60 140-60 100 38 190 38 70-52 150-52 110 44 190 44 80-30 140-30 90 20 120 20v84Z" /></svg>
-    <div class="tapes" aria-hidden="true">
-      <div class="tape tape--a"><div class="tape__track">{[0, 1].map(() => <span>{tape} <i></i> The science of color <i></i> Tentlingen FR <i></i> {tape} <i></i> The science of color <i></i></span>)}</div></div>
-      <div class="tape tape--b"><div class="tape__track">{[0, 1].map(() => <span>{[...d.fabrication.steps, ...d.fabrication.steps].map((st) => <>{st.t.replace(/^(La|Le|Die|Der|Das) /, '')} <i></i> </>)}</span>)}</div></div>
-    </div>
-    <div class="wrap grid">
-      <p class="index company__idx" data-reveal>{h.company.index}</p>
-      <h2 class="h2 company__title" id="company-title" data-reveal="mask">{h.company.title}</h2>
-      <div class="company__text" data-reveal data-delay="120">
-        <p class="lead">{h.company.text}</p>
-        <a class="link-arrow u-mt" href={url('fabrication', lang)}>{h.company.cta}<Icon name="arrow" size={16} /></a>
-      </div>
-      <dl class="company__facts">
-        {h.company.facts.map((f, i) => (
-          <div class="fact" data-reveal data-delay={i * 90}>
-            <dt><span class="fact__k">{f.k}</span><span class="fact__l">{f.l}</span></dt>
-            <dd class="mono">{f.d}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  </section>
-
-  <!-- 03 — NOS UNIVERS -->
-  <section class="univ section section--dark on-dark" aria-labelledby="univ-title">
-    <div class="wrap univ__head">
-      <p class="index">{h.universes.index}</p>
-      <h2 class="h2" id="univ-title" data-reveal="mask">{h.universes.title}</h2>
-    </div>
+  <!-- 2 — UNIVERS -->
+  <section class="univ section--dark on-dark" aria-labelledby="univ-title">
+    <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d={wave} /></svg>
+    <h2 class="wrap univ__title" id="univ-title" data-reveal="mask">{h.universes.title}</h2>
     <ul class="univ__panels" data-universe-panels>
       {universes.universes.map((u, i) => (
-        <li class="upanel" style={`--u:${u.color};--uink:${u.ink};--acc:${u.accent}`} data-active={i === 0 ? 'true' : undefined}>
+        <li class="upanel" style={`--u:${u.color};--uink:${u.ink}`} data-active={i === 0 ? 'true' : undefined}>
           <a href={url('universe', lang, u.id)} class="upanel__link">
             <Texture name={u.texture} class="upanel__tex" sizes="(min-width: 1024px) 50vw, 100vw" />
             <span class="upanel__tint" aria-hidden="true"></span>
-            <span class="upanel__num mono">{u.index}</span>
             <span class="upanel__name">{L(u.shortName ?? u.name, lang)}</span>
-            <span class="upanel__body">
-              <span class="upanel__kicker mono">{L(u.kicker, lang)}</span>
-              <span class="upanel__headline">{L(u.headline, lang)}</span>
-              <span class="upanel__cta">{d.common.discover}<Icon name="arrow" size={18} /></span>
-            </span>
           </a>
         </li>
       ))}
     </ul>
-    <p class="wrap univ__note mono">{d.common.generatedVisual}</p>
   </section>
 
-  <!-- 04 — COLOR LAB -->
-  <section class="minilab section" aria-labelledby="lab-title" data-minilab>
-    <span class="pdrip" style="--dc:var(--carbon)" aria-hidden="true"></span>
-    <div class="wrap grid minilab__grid">
-      <div class="minilab__view">
-        <div class="minilab__frame">
-          <canvas class="minilab__canvas" data-minilab-canvas role="img" aria-label={`${h.lab.surface} — ${d.colorlab.viewTitle}`}></canvas>
-          <noscript><Texture name="beton-mineral" /></noscript>
-          <span class="minilab__chip mono" data-minilab-hex>#D10F1E</span>
-        </div>
-        <p class="minilab__caption mono">{h.lab.surface}</p>
+  <!-- 3 — SAVOIR-FAIRE SUISSE -->
+  <section class="craft on-dark" aria-labelledby="craft-title">
+    <div class="craft__media" data-craft aria-hidden="true">
+      {craftTex.map((tx, i) => <Texture name={tx} class={`craft__img ${i === 0 ? 'is-on' : ''}`} sizes="100vw" />)}
+      <span class="craft__veil"></span>
+    </div>
+    <div class="wrap craft__in">
+      <h2 class="craft__title" id="craft-title" data-reveal="mask">{h.craft.title}</h2>
+      <p class="craft__text">{h.craft.text}</p>
+      <a class="btn btn--light" href={url('fabrication', lang)}>{h.craft.cta}<Icon name="arrow" class="arrow" /></a>
+    </div>
+    <p class="craft__note mono">{d.common.generatedVisual}</p>
+  </section>
+
+  <!-- 4 — COLOR LAB -->
+  <section class="minilab" aria-labelledby="lab-title" data-minilab>
+    <span class="pdrip" style="--dc:#121212" aria-hidden="true"></span>
+    <div class="wrap minilab__grid">
+      <div class="minilab__frame">
+        <canvas class="minilab__canvas" data-minilab-canvas role="img" aria-label={`${h.lab.surface} — ${d.colorlab.viewTitle}`}></canvas>
+        <noscript><Texture name="beton-mineral" /></noscript>
+        <span class="minilab__chip mono" data-minilab-hex>#D10F1E</span>
       </div>
       <div class="minilab__ctrl">
-        <p class="index">{h.lab.index}</p>
         <h2 class="h2" id="lab-title" data-reveal="mask">{h.lab.title}</h2>
-        <p class="minilab__text">{h.lab.text}</p>
         <fieldset class="minilab__swatches">
           <legend class="sr-only">{d.colorlab.palette}</legend>
           {swatches.map((s, i) => (
@@ -138,207 +93,36 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
             </button>
           ))}
         </fieldset>
-        <div class="minilab__inputs">
-          <label class="field minilab__hex">
-            <span>{h.lab.hexLabel}</span>
-            <input class="input mono" type="text" inputmode="text" maxlength="7" value="#D10F1E" data-minilab-input spellcheck="false" autocomplete="off" />
-          </label>
-          <label class="minilab__picker">
-            <span class="sr-only">{d.colorlab.picker}</span>
-            <input type="color" value="#d10f1e" data-minilab-picker />
-          </label>
-        </div>
-        <p class="notice">{d.common.simulation}</p>
-        <p class="minilab__pal mono">{d.common.illustrativePalette}</p>
-        <a class="btn u-mt" href={url('colorlab', lang)}>{h.lab.cta}<Icon name="arrow" class="arrow" /></a>
+        <a class="btn" href={url('colorlab', lang)}>{h.lab.cta}<Icon name="arrow" class="arrow" /></a>
+        <p class="minilab__note mono">{h.lab.note}</p>
       </div>
     </div>
   </section>
 
-  <!-- 05 — NOS PRODUITS -->
-  <section class="prods section section--white" aria-labelledby="prods-title">
-    <div class="wrap prods__head">
-      <div>
-        <p class="index">{h.products.index}</p>
-        <h2 class="h2" id="prods-title" data-reveal="mask">{h.products.title}</h2>
-      </div>
-      <p class="prods__text">{h.products.text}</p>
-    </div>
-    <div class="prods__rail" data-rail>
-      <ul class="prods__track" data-rail-track tabindex="0" aria-label={d.nav.products}>
-        {own.map((p) => (
-          <li class="spec" style={`--f:${familyColor[p.family] || '#D4CFC4'}`}>
-            <a href={url('product', lang, p.slug)} class="spec__link">
-              <span class="spec__swatch" aria-hidden="true"><span class="spec__drip"></span></span>
-              <span class="spec__type mono">{L(p.type, lang)}</span>
-              <span class="spec__name">{lang === 'fr' ? p.name : p.nameDe}</span>
-              <span class="spec__props">{(L(p.properties, lang) || []).slice(0, 3).join(' · ')}</span>
-              <span class="spec__more">{d.common.seeProduct}<Icon name="arrow" size={16} /></span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <div class="prods__nav wrap">
-        <button type="button" class="prods__btn" data-rail-prev aria-label="←"><span class="flip"><Icon name="arrow" size={20} /></span></button>
-        <button type="button" class="prods__btn" data-rail-next aria-label="→"><Icon name="arrow" size={20} /></button>
-        <a class="link-arrow" href={url('products', lang)}>{h.products.cta}<Icon name="arrow" size={16} /></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 — FABRICATION SUISSE -->
-  <section class="fab section section--dark on-dark" aria-labelledby="fab-title">
-    <span class="pdrip" style="--dc:var(--white)" aria-hidden="true"></span>
-    <div class="wrap grid fab__grid">
-      <div class="fab__sticky">
-        <div class="fab__media" data-fab-media>
-          {fabTex.map((tx, i) => <Texture name={tx} class={`fab__img ${i === 0 ? 'is-on' : ''}`} sizes="(min-width: 1024px) 50vw, 100vw" />)}
-          <span class="fab__step mono" data-fab-current>01</span>
-        </div>
-        <p class="fab__slot mono">{d.fabrication.videoSlot}</p>
-      </div>
-      <div class="fab__steps">
-        <p class="index">{h.fab.index}</p>
-        <h2 class="h2" id="fab-title" data-reveal="mask">{h.fab.title}</h2>
-        <p class="fab__text">{h.fab.text}</p>
-        <ol class="fab__list">
-          {d.fabrication.steps.map((s) => (
-            <li class="fab__item" data-fab-step={s.n}>
-              <span class="fab__n mono">{s.n}</span>
-              <h3 class="h3">{s.t}</h3>
-            </li>
-          ))}
-        </ol>
-        <a class="btn btn--light" href={url('fabrication', lang)}>{h.fab.cta}<Icon name="arrow" class="arrow" /></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 07 — SERVICES -->
-  <section class="svc section" aria-labelledby="svc-title">
-    <span class="pdrip" style="--dc:var(--carbon)" aria-hidden="true"></span>
-    <div class="wrap">
-      <p class="index">{h.services.index}</p>
-      <h2 class="h2 svc__title" id="svc-title" data-reveal="mask">{h.services.title}</h2>
-      <ul class="svc__list">
-        {services.services.map((s, i) => (
-          <li style={`--c:${s.color};--ci:${inkOn(s.color)}`} data-reveal data-delay={i * 60}>
-            <a href={`${url('services', lang)}#${s.id}`} class="svc__row">
-              <span class="svc__idx mono">{s.index}</span>
-              <span class="svc__name">{L(s.title, lang)}</span>
-              <span class="svc__short">{L(s.short, lang)}</span>
-              <Icon name="arrow" size={22} class="svc__arrow" />
-            </a>
-          </li>
-        ))}
-      </ul>
-      <a class="link-arrow u-mt" href={url('services', lang)}>{h.services.cta}<Icon name="arrow" size={16} /></a>
-    </div>
-  </section>
-
-  <!-- 08 — FILLSPORT -->
-  <section class="sport on-dark" aria-labelledby="sport-title" data-field-host>
-    <Texture name="gazon" class="sport__turf" sizes="100vw" />
-    <div class="sport__inner wrap">
-      <div class="sport__copy">
-        <p class="index">{h.sport.index}</p>
-        <h2 class="h2" id="sport-title">{h.sport.title}</h2>
-        <p class="sport__text">{h.sport.text}</p>
-        <ul class="sport__prods">
-          {sport.map((p) => <li><a href={url('product', lang, p.slug)}><span>{p.name}</span><Icon name="arrow" size={16} /></a></li>)}
-        </ul>
-        <a class="btn btn--light" href={url('universe', lang, 'sport')}>{h.sport.cta}<Icon name="arrow" class="arrow" /></a>
-      </div>
-      <div class="sport__pitch">
-        <FieldLines label={d.tools.field.title} />
-      </div>
-    </div>
-  </section>
-
-  <!-- 09 — IMPLANTATIONS -->
-  <section class="locs section section--dark on-dark" aria-labelledby="locs-title">
-    <div class="wrap">
-      <p class="index">{h.stores.index}</p>
-      <h2 class="h2 locs__title" id="locs-title" data-reveal="mask">{h.stores.title}</h2>
-      <div class="locs__grid">
-        <StoreMap lang={lang} dark />
-        <ul class="locs__list">
-          {stores.stores.map((s) => (
-            <li class="loc" data-store-row={s.id}>
-              <div class="loc__head">
-                <i class="swatch-dot" style={`background:${s.color}`}></i>
-                <h3 class="loc__name"><a href={url('store', lang, s.id)}>{s.name}</a></h3>
-                <span class="loc__kind mono">{L(s.kind, lang)}</span>
-              </div>
-              <p class="loc__addr">{s.street}, {s.zip} {s.city}</p>
-              <a class="loc__tel" href={`tel:${s.phone}`}><Icon name="phone" size={16} />{s.phoneDisplay}</a>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <a class="link-arrow u-mt" href={url('stores', lang)}>{h.stores.cta}<Icon name="arrow" size={16} /></a>
-    </div>
-  </section>
-
-  <!-- 10 — ACTUALITÉS -->
-  <section class="journal section" aria-labelledby="journal-title">
-    <span class="pdrip" style="--dc:var(--carbon)" aria-hidden="true"></span>
-    <div class="wrap">
-      <div class="journal__head">
-        <p class="index">{h.news.index}</p>
-        <h2 class="mega journal__title" id="journal-title">{h.news.title}</h2>
-      </div>
-      <div class="journal__grid">
-        {articles.map((a, i) => (
-          <article class={`jitem ${i === 0 ? 'jitem--lead' : ''}`} data-reveal data-delay={i * 80}>
-            <a href={url('article', lang, a.id)} class="jitem__link">
-              {i === 0 && <Texture name={a.texture} class="jitem__img" sizes="(min-width: 1024px) 50vw, 100vw" />}
-              <p class="jitem__meta mono">
-                <span>{cats[a.category][lang]}</span>
-                <time datetime={a.date ?? undefined}>{formatDate(a.date, lang) ?? d.common.dateUnknown}</time>
-              </p>
-              <h3 class="jitem__title">{L(a.title, lang)}</h3>
-              {i === 0 && <p class="jitem__ex">{L(a.excerpt, lang)}</p>}
-            </a>
-          </article>
-        ))}
-      </div>
-      <a class="link-arrow u-mt" href={url('news', lang)}>{h.news.cta}<Icon name="arrow" size={16} /></a>
-    </div>
-  </section>
-
-  <!-- 11 — CONTACT -->
-  <section class="outro on-dark" aria-labelledby="outro-title">
+  <!-- 5 — MAGASINS / CONTACT -->
+  <section class="reach section--dark on-dark" aria-labelledby="reach-title">
     <span class="pdrip" style="--dc:var(--paper)" aria-hidden="true"></span>
-    <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
-      <defs><path id="badge-c" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0" /></defs>
-      <text><textPath href="#badge-c">THE SCIENCE OF COLOR · LA COULEUR SANS LIMITES · </textPath></text>
-      <circle cx="100" cy="100" r="34" />
-    </svg>
-    <div class="wrap outro__grid">
-      <p class="index">{h.contact.index}</p>
-      <h2 class="mega outro__title" id="outro-title">{h.contact.title}</h2>
-      <p class="outro__text">{h.contact.text}</p>
-      <div class="outro__ctas">
-        <a class="outro__cta" href={url('contact', lang)}><span class="mono">01</span>{h.contact.cta1}<Icon name="arrow" size={28} /></a>
-        <a class="outro__cta" href={url('stores', lang)}><span class="mono">02</span>{h.contact.cta2}<Icon name="arrow" size={28} /></a>
-        <a class="outro__cta" href={url('colorlab', lang)}><span class="mono">03</span>{h.contact.cta3}<Icon name="arrow" size={28} /></a>
+    <div class="wrap reach__grid">
+      <div class="reach__copy">
+        <h2 class="reach__title" id="reach-title" data-reveal="mask">{h.reach.title}</h2>
+        <p class="reach__text">{h.reach.text}</p>
+        <div class="cluster">
+          <a class="btn btn--red" href={url('stores', lang)}><Icon name="pin" size={18} />{h.reach.cta1}</a>
+          <a class="btn btn--light" href={url('contact', lang)}>{h.reach.cta2}<Icon name="arrow" class="arrow" /></a>
+        </div>
       </div>
+      <StoreMap lang={lang} dark />
     </div>
   </section>
 </Base>
 
 <script>
   import { canRunPaint, startPaint } from '../scripts/paint';
-  import { renderSurface, fitCanvas, normHex } from '../scripts/surfaces';
-  import { initField } from '../scripts/field';
+  import { renderSurface, fitCanvas } from '../scripts/surfaces';
 
-  /* Coulures : la peinture descend quand la section entre à l'écran */
-  const dio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); dio.unobserve(e.target); } }), { rootMargin: '0px 0px -15% 0px' });
-  document.querySelectorAll('.pdrip').forEach((el) => dio.observe(el));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-
-  /* Hero : la scène WebGL ne bloque jamais le titre ni les CTA (chargée après le premier rendu) */
+  /* Hero : la scène WebGL ne bloque jamais le titre ni le CTA (chargée après le premier rendu) */
   const canvas = document.querySelector<HTMLCanvasElement>('[data-paint]');
   const toggle = document.querySelector<HTMLButtonElement>('[data-paint-toggle]');
   const boot = () => {
@@ -346,7 +130,7 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
     const hero = document.querySelector<HTMLElement>('[data-hero]')!;
     const scene = startPaint(canvas, { scrollTarget: hero, onReady: () => canvas.classList.add('is-ready') });
     if (!scene || !toggle) return;
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) toggle.hidden = false;
+    if (!reduce) toggle.hidden = false;
     toggle.addEventListener('click', () => {
       if (scene.running) { scene.pause(); toggle.setAttribute('aria-label', toggle.dataset.play!); toggle.classList.add('is-paused'); }
       else { scene.play(); toggle.setAttribute('aria-label', toggle.dataset.pause!); toggle.classList.remove('is-paused'); }
@@ -355,6 +139,10 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
   };
   if ('requestIdleCallback' in window) (window as any).requestIdleCallback(boot, { timeout: 600 }); else setTimeout(boot, 120);
 
+  /* Coulures : la peinture descend quand la section entre à l'écran */
+  const dio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); dio.unobserve(e.target); } }), { rootMargin: '0px 0px -15% 0px' });
+  document.querySelectorAll('.pdrip').forEach((el) => dio.observe(el));
+
   /* Univers : panneau actif au survol / focus */
   const panels = document.querySelectorAll<HTMLElement>('[data-universe-panels] .upanel');
   panels.forEach((p) => {
@@ -362,53 +150,31 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
     p.addEventListener('mouseenter', act); p.addEventListener('focusin', act);
   });
 
+  /* Savoir-faire : les matières se succèdent tant que la section est visible */
+  const craft = document.querySelector<HTMLElement>('[data-craft]');
+  if (craft && !reduce) {
+    const imgs = [...craft.querySelectorAll<HTMLElement>('.craft__img')]; let k = 0; let timer = 0;
+    new IntersectionObserver(([e]) => {
+      clearInterval(timer);
+      if (e.isIntersecting) timer = window.setInterval(() => { imgs[k].classList.remove('is-on'); k = (k + 1) % imgs.length; imgs[k].classList.add('is-on'); }, 3200);
+    }).observe(craft);
+  }
+
   /* Mini Color Lab */
   const lab = document.querySelector<HTMLElement>('[data-minilab]');
   if (lab) {
     const cv = lab.querySelector<HTMLCanvasElement>('[data-minilab-canvas]')!;
-    const input = lab.querySelector<HTMLInputElement>('[data-minilab-input]')!;
-    const picker = lab.querySelector<HTMLInputElement>('[data-minilab-picker]')!;
     const chip = lab.querySelector<HTMLElement>('[data-minilab-hex]')!;
     let color = '#D10F1E'; let pending = false; let started = false;
     const draw = () => { if (pending) return; pending = true; requestAnimationFrame(async () => { pending = false; fitCanvas(cv, 1.5); await renderSurface(cv, { scene: 'wall', color }); }); };
-    const set = (hex: string, from?: string) => {
-      color = hex; chip.textContent = hex;
-      if (from !== 'input') input.value = hex; if (from !== 'picker') picker.value = hex.toLowerCase();
-      lab.querySelectorAll<HTMLButtonElement>('[data-color]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.color === hex)));
+    lab.querySelectorAll<HTMLButtonElement>('[data-color]').forEach((b) => b.addEventListener('click', () => {
+      color = b.dataset.color!; chip.textContent = color;
+      lab.querySelectorAll<HTMLButtonElement>('[data-color]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       draw();
-    };
-    lab.querySelectorAll<HTMLButtonElement>('[data-color]').forEach((b) => b.addEventListener('click', () => set(b.dataset.color!)));
-    input.addEventListener('input', () => { const v = normHex(input.value); input.setAttribute('aria-invalid', String(!v && input.value.length >= 4)); if (v) set(v, 'input'); });
-    picker.addEventListener('input', () => set(picker.value.toUpperCase(), 'picker'));
+    }));
     new IntersectionObserver(([e]) => { if (e.isIntersecting && !started) { started = true; draw(); } }, { rootMargin: '200px' }).observe(cv);
     new ResizeObserver(() => started && draw()).observe(cv);
   }
-
-  /* Rail produits : défilement horizontal natif + boutons */
-  const track = document.querySelector<HTMLElement>('[data-rail-track]');
-  const step = () => (track ? Math.min(track.clientWidth * .8, 520) : 0);
-  document.querySelector('[data-rail-prev]')?.addEventListener('click', () => track?.scrollBy({ left: -step(), behavior: 'smooth' }));
-  document.querySelector('[data-rail-next]')?.addEventListener('click', () => track?.scrollBy({ left: step(), behavior: 'smooth' }));
-
-  /* Fabrication : l'étape visible pilote l'indicateur et la teinte du visuel */
-  const cur = document.querySelector<HTMLElement>('[data-fab-current]');
-  const media = document.querySelector<HTMLElement>('[data-fab-media]');
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return;
-    const n = (e.target as HTMLElement).dataset.fabStep!;
-    document.querySelectorAll('[data-fab-step]').forEach((el) => el.classList.toggle('is-current', el === e.target));
-    if (cur) cur.textContent = n;
-    media?.querySelectorAll('.fab__img').forEach((im, i) => im.classList.toggle('is-on', i === parseInt(n, 10) - 1));
-  }), { rootMargin: '-45% 0px -45% 0px' });
-  document.querySelectorAll('[data-fab-step]').forEach((el) => io.observe(el));
-
-  /* Carte ↔ liste */
-  document.querySelectorAll<HTMLElement>('[data-store-row]').forEach((row) => {
-    const pt = document.querySelector(`[data-store-pt="${row.dataset.storeRow}"]`);
-    row.addEventListener('mouseenter', () => pt?.classList.add('is-hl')); row.addEventListener('mouseleave', () => pt?.classList.remove('is-hl'));
-  });
-
-  initField();
 </script>
 
 <style>
@@ -419,8 +185,7 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
   .hero__canvas { opacity: 0; transition: opacity 1.4s var(--ease-out); }
   .hero__canvas.is-ready { opacity: 1; }
   .hero__veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,10,.72) 0%, rgba(10,10,10,.35) 48%, rgba(10,10,10,0) 75%), linear-gradient(0deg, rgba(10,10,10,.6), rgba(10,10,10,0) 40%); }
-  .hero__content { position: relative; display: grid; grid-template-rows: auto 1fr auto; padding: calc(var(--header-h) + clamp(1rem, 3vh, 3rem)) var(--margin) calc(clamp(1.5rem, 4vh, 3rem) + 80px); max-width: 1920px; width: 100%; margin-inline: auto; }
-  .hero__coords { color: #D6CFC5; }
+  .hero__content { position: relative; display: grid; grid-template-rows: auto 1fr auto; padding: calc(var(--header-h) + clamp(1rem, 3vh, 3rem)) var(--margin) calc(clamp(1.5rem, 4vh, 3rem) + 90px); max-width: 1920px; width: 100%; margin-inline: auto; }
   .hero__title { align-self: center; font-size: clamp(3.4rem, 1rem + 11.5vw, 15.5rem); font-weight: 820; font-stretch: 68%; line-height: .8; letter-spacing: -.035em; text-transform: uppercase; display: grid; margin: 2rem 0; text-shadow: 0 2px 30px rgba(0,0,0,.25); }
   .hero__title span { display: block; }
   .hero__title .l2 { padding-left: 18%; font-stretch: 125%; font-weight: 300; font-size: .62em; line-height: 1; letter-spacing: -.01em; }
@@ -431,51 +196,20 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
   @keyframes heroIn { from { clip-path: inset(0 0 100% 0); transform: translateY(.25em); } to { clip-path: inset(0 0 -10% 0); transform: none; } }
   .hero__foot { display: grid; gap: 1.5rem; align-items: end; }
   .hero__sub { max-width: 44ch; font-size: var(--fs-lead); line-height: 1.38; color: #F1ECE4; margin: 0; }
-  .hero__legend { display: none; }
   .hero__toggle { position: absolute; right: var(--margin); top: calc(var(--header-h) + .5rem); width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); background: rgba(0,0,0,.25); color: #fff; display: grid; place-items: center; }
-  .hero__scroll { display: none; }
   @media (min-width: 900px) {
     .hero__foot { grid-template-columns: minmax(0, 1fr) auto; }
-    .hero__legend { display: grid; gap: .4rem; position: absolute; right: var(--margin); top: calc(var(--header-h) + 2rem); color: #D6CFC5; }
-    .hero__legend li { display: flex; align-items: center; gap: .5rem; }
-    .hero__legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgba(255,255,255,.5); }
-    .hero__scroll { display: inline-flex; gap: .5rem; align-items: center; position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); text-decoration: none; color: #D6CFC5; }
-    .hero__toggle { top: calc(var(--header-h) + 6.5rem); }
-  }
-
-  /* ============ ENTREPRISE ============ */
-  .company { padding-top: calc(var(--section) * .8); }
-  .company__drip { position: absolute; left: 0; right: 0; top: -79px; width: 100%; height: 80px; fill: var(--mineral); pointer-events: none; }
-  .company__idx { grid-column: 1 / -1; margin-bottom: 2rem; }
-  .company__title { grid-column: 1 / -1; max-width: 18ch; }
-  .company__text { grid-column: 1 / -1; margin-top: 2rem; }
-  .company__facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--carbon); margin-top: var(--s9); }
-  .fact { padding: 1.25rem 1rem 1.5rem 0; border-bottom: 1px solid var(--line-strong); display: grid; gap: .75rem; }
-  .fact dt { display: grid; gap: .4rem; }
-  .fact__k { font-size: clamp(3rem, 2rem + 4vw, 6.5rem); font-weight: 800; font-stretch: 65%; line-height: .85; color: var(--pigment); letter-spacing: -.03em; }
-  .fact__l { font-weight: 650; font-size: 1.05rem; }
-  .fact dd { color: var(--ink-mute); }
-  @media (min-width: 1024px) {
-    .company__title { grid-column: 1 / 9; }
-    .company__text { grid-column: 9 / 13; margin-top: .5rem; }
-    .company__facts { grid-template-columns: repeat(4, 1fr); }
-    .fact { border-bottom: 0; border-right: 1px solid var(--line-strong); padding-left: 1.25rem; }
-    .fact:first-child { padding-left: 0; } .fact:last-child { border-right: 0; }
   }
 
   /* ============ UNIVERS ============ */
   .univ { padding-bottom: 3rem; }
-  .univ__head { margin-bottom: 3rem; }
-  .univ__head .h2 { margin-top: 1.5rem; max-width: 16ch; }
   .univ__panels { display: grid; gap: 2px; padding-inline: 0; }
   .upanel { --h: 132px; }
   .upanel__link { position: relative; display: grid; grid-template-columns: auto 1fr; align-content: end; gap: .25rem 1rem; height: var(--h); padding: 1.25rem var(--margin); color: var(--uink); text-decoration: none; overflow: hidden; isolation: isolate; background: var(--u); }
   :global(.upanel__tex) { position: absolute; inset: 0; z-index: -2; }
   :global(.upanel__tex) :global(img) { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 1.6s var(--ease-out); }
   .upanel__tint { position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, color-mix(in srgb, var(--u) 92%, transparent) 0%, color-mix(in srgb, var(--u) 55%, transparent) 100%); transition: opacity var(--t-slow); }
-  .upanel__num { align-self: start; }
   .upanel__name { font-size: clamp(1.8rem, 1.2rem + 2.4vw, 3.4rem); font-weight: 800; font-stretch: 70%; line-height: .9; text-transform: uppercase; }
-  .upanel__body { display: none; }
   .upanel__link:hover :global(.upanel__tex) :global(img), .upanel__link:focus-visible :global(.upanel__tex) :global(img) { transform: scale(1.02); }
   @media (min-width: 1024px) {
     .univ__panels { display: flex; height: min(78vh, 760px); padding-inline: var(--margin); }
@@ -484,220 +218,55 @@ const swatches = palette.groups.flatMap((g) => g.colors).filter((_, i) => i % 2 
     .upanel__link { height: 100%; grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; align-content: stretch; padding: 1.5rem; }
     .upanel__name { writing-mode: vertical-rl; transform: rotate(180deg); align-self: end; justify-self: start; font-size: clamp(2rem, 1rem + 2vw, 3.6rem); transition: opacity var(--t-med); }
     .upanel[data-active='true'] .upanel__name { writing-mode: horizontal-tb; transform: none; font-size: clamp(3rem, 1rem + 4vw, 6.5rem); }
-    .upanel__body { display: grid; gap: 1rem; max-width: 34ch; opacity: 0; transform: translateY(16px); transition: opacity var(--t-med), transform var(--t-slow) var(--ease-out); pointer-events: none; }
-    .upanel[data-active='true'] .upanel__body { opacity: 1; transform: none; transition-delay: .35s; }
     .upanel[data-active='true'] .upanel__tint { opacity: .78; }
-    .upanel__headline { font-size: 1.35rem; font-weight: 600; line-height: 1.2; }
-    .upanel__cta { display: inline-flex; gap: .5rem; align-items: center; font-weight: 650; border-bottom: 1px solid currentColor; justify-self: start; padding-bottom: 2px; }
   }
-  .univ__note { margin-top: 1rem; color: #A39C92; }
 
-  /* ============ MINI LAB ============ */
-  .minilab__grid { row-gap: 2.5rem; align-items: center; }
-  .minilab__view { grid-column: 1 / -1; }
-  .minilab__ctrl { grid-column: 1 / -1; }
+  .univ { position: relative; padding: clamp(3rem, 2rem + 4vw, 7rem) 0 0; }
+  .univ__title { font-size: var(--fs-mega); font-weight: 820; font-stretch: 64%; line-height: .82; letter-spacing: -.035em; text-transform: uppercase; margin: 0 auto clamp(1.5rem, 3vw, 3rem); }
+  .upanel { --h: 168px; }
+  .wave { position: absolute; left: 0; right: 0; bottom: 100%; width: 100%; height: clamp(40px, 5.5vw, 80px); fill: var(--carbon); pointer-events: none; margin-bottom: -1px; }
+  @media (min-width: 1024px) { .univ__panels { height: min(84vh, 820px); padding-inline: 0; } .upanel__link { grid-template-rows: 1fr; } .upanel__name { align-self: end; } }
+  .univ__title, .craft__title, .reach__title, .minilab__ctrl .h2 { padding-top: .14em; }
+
+  /* ============ SAVOIR-FAIRE ============ */
+  .craft { position: relative; isolation: isolate; overflow: hidden; min-height: min(100svh, 980px); display: grid; align-items: end; background: var(--carbon); color: var(--white); }
+  .craft__media { position: absolute; inset: 0; z-index: -1; }
+  :global(.craft__img) { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s var(--ease-out); }
+  :global(.craft__img.is-on) { opacity: 1; }
+  :global(.craft__img) :global(img) { width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); transition: transform 6s linear; }
+  :global(.craft__img.is-on) :global(img) { transform: scale(1.02); }
+  .craft__veil { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,10,10,.78) 0%, rgba(10,10,10,.1) 60%); }
+  .craft__in { padding-block: clamp(4rem, 8vw, 9rem) clamp(5rem, 9vw, 10rem); display: grid; gap: 1.5rem; justify-items: start; }
+  .craft__title { margin: 0; font-size: clamp(3.4rem, .6rem + 12vw, 16rem); font-weight: 820; font-stretch: 64%; line-height: .8; letter-spacing: -.035em; text-transform: uppercase; max-width: 9ch; }
+  .craft__text { margin: 0; font-size: var(--fs-lead); color: #F1ECE4; max-width: 40ch; }
+  .craft__note { position: absolute; right: var(--margin); bottom: 1rem; color: #CFC8BD; text-transform: none; letter-spacing: 0; font-size: .7rem; }
+
+  /* ============ COLOR LAB ============ */
+  .minilab { position: relative; padding-block: calc(var(--section) + clamp(50px, 6vw, 90px)) var(--section); }
+  .minilab__grid { display: grid; gap: 2.5rem var(--gutter); align-items: center; }
+  @media (min-width: 1024px) { .minilab__grid { grid-template-columns: 7fr 4fr; } }
   .minilab__frame { position: relative; aspect-ratio: 16 / 11; background: var(--stone); box-shadow: 0 50px 80px -50px rgba(23,23,23,.55); }
   .minilab__canvas { width: 100%; height: 100%; }
   .minilab__chip { position: absolute; left: 1rem; top: 1rem; padding: .35rem .6rem; background: var(--white); }
-  .minilab__caption { margin-top: .75rem; color: var(--ink-mute); }
-  .minilab__ctrl .h2 { margin: 1.5rem 0 1rem; }
-  .minilab__text { max-width: 46ch; color: var(--ink-soft); }
-  .minilab__swatches { border: 0; padding: 0; margin: 1.5rem 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .minilab__ctrl .h2 { margin: 0; font-size: clamp(2.6rem, 1rem + 4.5vw, 6rem); text-transform: uppercase; font-stretch: 64%; line-height: .85; }
+  .minilab__swatches { border: 0; padding: 0; margin: 2rem 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
   .swatch { aspect-ratio: 1; border: 0; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); position: relative; min-height: 44px; transition: transform var(--t-fast); }
   .swatch:hover { transform: translateY(-3px); }
   .swatch[aria-pressed='true']::after { content: ''; position: absolute; inset: -5px; border: 2px solid var(--carbon); }
-  .minilab__inputs { display: flex; gap: .75rem; align-items: end; margin-bottom: 1.25rem; }
-  .minilab__hex { flex: 1; max-width: 220px; }
-  .minilab__picker input { width: 56px; height: 48px; padding: 0; border: 1px solid var(--line-strong); background: var(--white); cursor: pointer; }
-  .minilab__pal { margin-top: .75rem; color: var(--ink-mute); text-transform: none; letter-spacing: 0; }
-  @media (min-width: 1024px) { .minilab__view { grid-column: 1 / 8; } .minilab__ctrl { grid-column: 9 / 13; } }
+  .minilab__note { margin: 1rem 0 0; color: var(--ink-mute); text-transform: none; letter-spacing: 0; font-size: .72rem; }
 
-  /* ============ PRODUITS ============ */
-  .prods__head { display: grid; gap: 1.5rem; margin-bottom: 3rem; }
-  .prods__head .h2 { margin-top: 1.5rem; max-width: 14ch; }
-  .prods__text { max-width: 44ch; color: var(--ink-soft); align-self: end; }
-  @media (min-width: 1024px) { .prods__head { grid-template-columns: 2fr 1fr; } }
-  .prods__track { display: flex; gap: 2px; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: var(--margin); scroll-padding-inline: var(--margin); scrollbar-width: thin; }
-  .spec { flex: 0 0 min(78vw, 340px); scroll-snap-align: start; }
-  .spec__link { display: grid; grid-template-rows: 240px auto auto 1fr auto; gap: .6rem; height: 100%; padding: 0 0 1.25rem; background: var(--mineral); text-decoration: none; transition: background var(--t-med); }
-  .spec__link:hover { background: #ECE8DF; }
-  .spec__swatch { position: relative; background: color-mix(in srgb, var(--f) 30%, #fff); overflow: hidden; }
-  .spec__drip { position: absolute; inset: 0; background: var(--f); -webkit-mask: url('/media/ui/drip.svg') no-repeat top / 100% 100%; mask: url('/media/ui/drip.svg') no-repeat top / 100% 100%; transform: translateY(-22%); transition: transform 1.3s var(--ease-paint); }
-  .spec__link:hover .spec__drip, .spec__link:focus-visible .spec__drip { transform: translateY(0); }
-  .spec__type, .spec__name, .spec__props, .spec__more { padding-inline: 1.25rem; }
-  .spec__type { margin-top: .75rem; color: var(--ink-mute); }
-  .spec__name { font-size: 1.6rem; font-weight: 800; font-stretch: 72%; line-height: .95; }
-  .spec__props { font-size: .88rem; color: var(--ink-soft); }
-  .spec__more { display: inline-flex; gap: .4rem; align-items: center; font-weight: 600; font-size: .9rem; }
-  .prods__nav { display: flex; align-items: center; gap: .5rem; margin-top: 1.5rem; }
-  .prods__nav .link-arrow { margin-left: auto; }
-  .prods__btn { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--carbon); background: none; }
-  .prods__btn:hover { background: var(--carbon); color: var(--white); }
-  .flip { display: inline-flex; transform: scaleX(-1); }
+  /* ============ MAGASINS / CONTACT ============ */
+  .reach { position: relative; padding-block: calc(var(--section) + clamp(50px, 6vw, 90px)) var(--section); }
+  .reach__grid { display: grid; gap: 3rem var(--gutter); align-items: center; }
+  @media (min-width: 1024px) { .reach__grid { grid-template-columns: 5fr 7fr; } }
+  .reach__copy { display: grid; gap: 1.5rem; justify-items: start; }
+  .reach__title { margin: 0; font-size: clamp(3.4rem, 1rem + 8vw, 10rem); font-weight: 820; font-stretch: 64%; line-height: .8; letter-spacing: -.035em; text-transform: uppercase; }
+  .reach__text { margin: 0; font-size: var(--fs-lead); color: #DDD6CC; max-width: 34ch; }
 
-  /* ============ FABRICATION ============ */
-  .fab__grid { row-gap: 3rem; }
-  .fab__sticky { grid-column: 1 / -1; }
-  .fab__steps { grid-column: 1 / -1; }
-  .fab__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; --hue: 0deg; --zoom: 1.05; }
-  :global(.fab__img) { position: absolute; inset: 0; opacity: 0; transition: opacity 1s var(--ease-out); }
-  :global(.fab__img.is-on) { opacity: 1; }
-  :global(.fab__img) :global(img) { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 2.4s var(--ease-out); }
-  :global(.fab__img.is-on) :global(img) { transform: scale(1); }
-  .fab__step { position: absolute; right: 1rem; bottom: 1rem; font-size: clamp(4rem, 10vw, 9rem) !important; font-family: var(--font-sans) !important; font-weight: 800; font-stretch: 62%; letter-spacing: -.03em !important; line-height: .8; color: #fff; }
-  .fab__slot { margin-top: .75rem; color: #A39C92; text-transform: none; letter-spacing: 0; }
-  .fab__steps .h2 { margin: 1.5rem 0; }
-  .fab__text { color: #CFC8BD; max-width: 52ch; }
-  .fab__list { margin: 3rem 0; }
-  .fab__item { display: grid; grid-template-columns: 3.5rem 1fr; gap: .25rem 1rem; padding: 1.75rem 0; border-top: 1px solid rgba(255,255,255,.16); color: #A39C92; transition: color var(--t-med); }
-  .fab__item p { grid-column: 2; color: #A39C92; margin: 0; transition: color var(--t-med); }
-  .fab__n { color: #A39C92; padding-top: .35rem; }
-  .fab__item.is-current, .no-js .fab__item { color: var(--white); }
-  .fab__item.is-current p, .no-js .fab__item p { color: #DDD6CC; }
-  .fab__item.is-current .fab__n, .no-js .fab__item .fab__n { color: #FF6B76; }
-  @media (min-width: 1024px) {
-    .fab__sticky { grid-column: 1 / 7; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
-    .fab__steps { grid-column: 8 / 13; }
-    .fab__item { padding: 3.5rem 0; }
-  }
-
-  /* ============ SERVICES ============ */
-  .svc__title { margin: 1.5rem 0 3rem; max-width: 16ch; }
-  .svc__list { border-top: 1px solid var(--carbon); }
-  .svc__row { position: relative; display: grid; grid-template-columns: 3rem 1fr auto; gap: .25rem 1rem; align-items: baseline; padding: 1.5rem 0; border-bottom: 1px solid var(--line-strong); text-decoration: none; isolation: isolate; }
-  .svc__row::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--c); transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease-paint); }
-  .svc__row:hover::before, .svc__row:focus-visible::before { transform: scaleX(1); }
-  .svc__row:hover, .svc__row:focus-visible { color: #fff; }
-  .svc__row:hover .svc__short, .svc__row:focus-visible .svc__short { color: #fff; }
-  .svc__name { font-size: clamp(1.6rem, 1rem + 2.4vw, 3.2rem); font-weight: 760; font-stretch: 75%; line-height: 1; }
-  .svc__short { grid-column: 2; color: var(--ink-soft); }
-  .svc__arrow { grid-row: 1; grid-column: 3; transition: transform var(--t-med) var(--ease-out); }
-  .svc__row:hover .svc__arrow { transform: translateX(6px); }
-  .svc__row:hover .svc__idx, .svc__row:focus-visible .svc__idx { color: #fff; }
-  @media (min-width: 1024px) { .svc__row { grid-template-columns: 4rem 1.3fr 1fr auto; padding: 2rem 1rem 2rem 0; } .svc__short { grid-column: 3; } .svc__arrow { grid-column: 4; } }
-
-  /* ============ FILLSPORT ============ */
-  .sport { position: relative; background: var(--turf); color: var(--white); padding-block: var(--section); overflow: hidden; isolation: isolate; }
-  :global(.sport__turf) { position: absolute; inset: 0; z-index: -1; }
-  :global(.sport__turf) :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .sport__inner { display: grid; gap: 3rem; align-items: center; }
-  .sport__copy .h2 { margin: 1.5rem 0; max-width: 12ch; }
-  .sport__text { max-width: 46ch; color: #F0F5EF; }
-  .sport__prods { margin: 2rem 0; border-top: 1px solid rgba(255,255,255,.4); }
-  .sport__prods a { display: flex; justify-content: space-between; align-items: center; min-height: 56px; border-bottom: 1px solid rgba(255,255,255,.4); text-decoration: none; font-weight: 750; font-stretch: 85%; font-size: 1.2rem; }
-  .sport__prods a:hover { padding-left: .5rem; transition: padding var(--t-med); }
-  .sport__pitch { padding: 1rem; }
-  @media (min-width: 1024px) { .sport__inner { grid-template-columns: 5fr 7fr; } }
-
-  /* ============ IMPLANTATIONS ============ */
-  .locs__title { margin: 1.5rem 0 3rem; max-width: 18ch; }
-  .locs__grid { display: grid; gap: 3rem; align-items: start; }
-  @media (min-width: 1024px) { .locs__grid { grid-template-columns: 7fr 5fr; } }
-  .locs__list { border-top: 1px solid var(--carbon); }
-  .loc { padding: 1.25rem 0; border-bottom: 1px solid var(--line-strong); display: grid; gap: .5rem; }
-  .loc__head { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
-  .loc__name { font-size: 1.5rem; font-weight: 760; font-stretch: 80%; }
-  .loc__name a { text-decoration: none; } .loc__name a:hover { text-decoration: underline; }
-  .loc__kind { color: var(--ink-soft); margin-left: auto; }
-  .loc__addr { margin: 0; color: var(--ink-soft); }
-  .loc__hours summary { display: inline-flex; gap: .4rem; align-items: center; cursor: pointer; font-weight: 600; font-size: .92rem; min-height: 44px; }
-  .loc { padding: .9rem 0; gap: .3rem; }
-  .loc__tel { display: inline-flex; gap: .4rem; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; justify-self: start; }
-  /* Mobile : version courte (moins à lire, moins à faire défiler) */
-  @media (max-width: 1023px) {
-    .fab__sticky, .sport__pitch, .svc__short, .minilab__pal, .jitem__ex, .company__drip { display: none; }
-    .fab__list { margin: 1.5rem 0; }
-    .fab__item { padding: .8rem 0; }
-    .fab__item .h3 { font-size: 1.15rem; }
-    .fab__item, .fab__item .fab__n { color: var(--white); }
-    .fab__n { color: #FF6B76 !important; }
-    .sport__prods { margin: 1.2rem 0; }
-    .locs__title { margin-bottom: 1.5rem; }
-    .journal__head { margin-bottom: 1.5rem; }
-    .svc__row { padding-block: 1rem !important; }
-    .loc__addr, .loc__kind, .minilab__inputs, .jitem:nth-child(3) { display: none; }
-    .loc { grid-template-columns: 1fr auto; align-items: center; padding: .5rem 0; }
-    .loc__name { font-size: 1.25rem; }
-  }
-
-  /* ============ JOURNAL ============ */
-  .journal__head { display: grid; gap: 1rem; margin-bottom: 3rem; }
-  .journal__title { font-stretch: 62%; }
-  .journal__grid { display: grid; gap: 2rem var(--gutter); border-top: 1px solid var(--carbon); padding-top: 2rem; }
-  .jitem__link { display: grid; gap: .6rem; text-decoration: none; }
-  :global(.jitem__img) { aspect-ratio: 16 / 10; overflow: hidden; display: block; }
-  :global(.jitem__img) :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
-  .jitem__link:hover :global(.jitem__img) :global(img) { transform: scale(1.04); }
-  .jitem__meta { display: flex; gap: 1rem; color: var(--ink-mute); margin: .5rem 0 0; }
-  .jitem__title { font-size: 1.45rem; font-weight: 720; font-stretch: 85%; line-height: 1.08; }
-  .jitem--lead .jitem__title { font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem); }
-  .jitem__link:hover .jitem__title { text-decoration: underline; text-decoration-thickness: 2px; }
-  .jitem__ex { color: var(--ink-soft); margin: 0; }
-  .jitem:not(.jitem--lead) { border-bottom: 1px solid var(--line-strong); padding-bottom: 1.5rem; }
-  @media (min-width: 1024px) {
-    .journal__grid { grid-template-columns: 1.4fr 1fr; grid-template-rows: repeat(2, auto); }
-    .jitem--lead { grid-row: 1 / 3; padding-right: 2rem; border-right: 1px solid var(--line-strong); }
-  }
-
-  /* ============ OUTRO ============ */
-  .outro { background: var(--pigment); color: var(--white); padding-block: var(--section); position: relative; overflow: hidden; }
-  .outro__grid { display: grid; gap: 2rem; }
-  .outro__title { font-size: clamp(3.6rem, 1rem + 13vw, 18rem); }
-  .outro__text { font-size: var(--fs-lead); max-width: 40ch; }
-  .outro__ctas { border-top: 1px solid rgba(255,255,255,.5); margin-top: 1rem; }
-  .outro__cta { display: grid; grid-template-columns: 3rem 1fr auto; align-items: center; gap: 1rem; min-height: 80px; border-bottom: 1px solid rgba(255,255,255,.5); text-decoration: none; font-size: clamp(1.3rem, 1rem + 1.4vw, 2.2rem); font-weight: 720; font-stretch: 85%; transition: padding var(--t-med) var(--ease-out), background var(--t-med); }
-  .outro__cta:hover, .outro__cta:focus-visible { padding-inline: 1rem; background: var(--carbon); }
-
-  /* ——— Direction graphique : rubans, coulures, blocs couleur ——— */
-  .company, .minilab, .fab, .svc, .journal, .outro, .locs, .prods { position: relative; }
+  /* ============ Coulures ============ */
   .pdrip { position: absolute; left: 0; right: 0; top: -1px; height: clamp(90px, 11vw, 190px); background: var(--dc); -webkit-mask: url('/media/ui/drip.svg') repeat-x top left / clamp(380px, 42vw, 640px) 100%; mask: url('/media/ui/drip.svg') repeat-x top left / clamp(380px, 42vw, 640px) 100%; pointer-events: none; z-index: 0; }
   .pdrip ~ * { position: relative; z-index: 1; }
-  .minilab, .fab, .svc, .journal { padding-top: calc(var(--section) + clamp(50px, 6vw, 90px)); }
-  .outro { padding-top: calc(var(--section) + clamp(50px, 6vw, 90px)); }
   .js .pdrip { transform-origin: top; transform: scaleY(.35); transition: transform 1.6s var(--ease-paint); }
   .js .pdrip.is-in { transform: none; }
-
-  .tapes { position: relative; height: clamp(130px, 14vw, 230px); margin: calc(var(--section) * -.4) 0 clamp(2rem, 4vw, 5rem); overflow: hidden; pointer-events: none; }
-  .tape { position: absolute; left: -5%; right: -5%; top: 50%; overflow: hidden; white-space: nowrap; padding: .55em 0; font-size: clamp(1.4rem, .9rem + 2.4vw, 3.4rem); font-weight: 820; font-stretch: 64%; text-transform: uppercase; line-height: 1; letter-spacing: -.01em; }
-  .tape--a { background: var(--pigment); color: var(--white); transform: translateY(-50%) rotate(-3.5deg); z-index: 2; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
-  .tape--b { background: var(--carbon); color: var(--mineral); transform: translateY(-50%) rotate(2.5deg); }
-  .tape__track { display: inline-flex; animation: tape 38s linear infinite; }
-  .tape--b .tape__track { animation-direction: reverse; animation-duration: 46s; }
-  .tape span { display: inline-flex; align-items: center; gap: .5em; padding-right: .5em; }
-  .tape i { display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: #EABF38; }
-  .tape--b i { background: var(--pigment); border-radius: 0; rotate: 45deg; }
-  @keyframes tape { to { transform: translateX(-50%); } }
-
-  .company__facts { border-top: 0 !important; gap: 4px; }
-  .fact { background: var(--fc); color: var(--fi); padding: 1.25rem !important; border: 0 !important; min-height: 13rem; align-content: space-between; transition: transform .6s var(--ease-paint); }
-  .fact:nth-child(1) { --fc: #D10F1E; --fi: #fff; } .fact:nth-child(2) { --fc: #EABF38; --fi: #171717; }
-  .fact:nth-child(3) { --fc: #173E98; --fi: #fff; } .fact:nth-child(4) { --fc: #2F6B3A; --fi: #fff; }
-  .fact:nth-child(odd):hover { transform: rotate(-2deg) translateY(-6px); } .fact:nth-child(even):hover { transform: rotate(2deg) translateY(-6px); }
-  .fact__k { color: inherit !important; font-size: clamp(3.6rem, 2rem + 5vw, 8rem) !important; }
-  .fact dd { color: inherit !important; opacity: .82; }
-
-  .spec:nth-child(5n+1) { --bg: #D10F1E; } .spec:nth-child(5n+2) { --bg: #173E98; } .spec:nth-child(5n+3) { --bg: #EABF38; } .spec:nth-child(5n+4) { --bg: #2F6B3A; } .spec:nth-child(5n) { --bg: #171717; }
-  .spec__swatch { background: var(--bg) !important; }
-  .spec__drip { background: var(--mineral) !important; }
-  .spec__link { background: var(--white) !important; box-shadow: inset 0 0 0 1px var(--line); }
-  .spec__name { font-size: 1.9rem !important; text-transform: uppercase; }
-
-  .svc__idx { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; background: var(--c); color: var(--ci) !important; align-self: center; transition: transform .5s var(--ease-paint); }
-  .svc__row { align-items: center !important; }
-  .svc__row:hover .svc__idx { transform: rotate(-8deg) scale(1.1); background: var(--carbon); color: #fff !important; }
-
-  .locs .locs__list { border-top-color: rgba(255,255,255,.5); }
-  .locs .loc { border-bottom-color: rgba(255,255,255,.18); }
-  .locs .loc__addr, .locs .loc__kind { color: #BDB6AC; }
-  .locs .link-arrow { color: var(--white); }
-  .locs__title { font-size: clamp(2.6rem, 1rem + 6vw, 7rem) !important; text-transform: uppercase; font-stretch: 64%; line-height: .95; }
-
-  .journal__title { font-size: clamp(5rem, 1rem + 17vw, 22rem) !important; line-height: .78; background: url('/media/matieres/pigments-poudre.webp') center / cover, var(--pigment); -webkit-background-clip: text; background-clip: text; color: transparent; }
-
-  .outro .badge { position: absolute; right: clamp(1rem, 4vw, 5rem); top: clamp(4rem, 9vw, 9rem); width: clamp(120px, 14vw, 220px); z-index: 2; animation: spin 24s linear infinite; }
-  .badge text { font-family: var(--font-mono); font-size: 15.5px; letter-spacing: .14em; fill: #fff; }
-  .badge circle { fill: #EABF38; }
-  @keyframes spin { to { rotate: 360deg; } }
-  @media (max-width: 1023px) { .badge { width: 96px; top: 5rem; } .badge text { font-size: 15px; } .tapes { margin-bottom: 1rem; height: 160px; } .tape--a { transform: translateY(-70%) rotate(-5deg); } .tape--b { transform: translateY(-10%) rotate(4deg); } .fact { min-height: 9rem; } }
-  @media (prefers-reduced-motion: reduce) { .tape__track, .badge { animation: none; } .js .pdrip { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .js .pdrip { transform: none; } }
 </style>
