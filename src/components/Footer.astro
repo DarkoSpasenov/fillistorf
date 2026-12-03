@@ -13,21 +13,23 @@ const d = t(lang);
 const year = new Date().getFullYear();
 ---
 <footer class="ftr on-dark">
+  <ul class="ftr__chips" aria-hidden="true">{['#D10F1E', '#EABF38', '#173E98', '#2F6B3A', '#D4CFC4', '#0F2347', '#D9601F', '#9C6A3C'].map((c, i) => <li style={`--c:${c};--i:${i}`}></li>)}</ul>
+  <div class="ftr__mega wrap" aria-hidden="true"><span>{d.footer.tagline}</span></div>
   <div class="ftr__top wrap">
     <div class="ftr__brand">
       <Logo href={url('home', lang)} label={`Fillistorf — ${d.nav.home}`} class="ftr__logo" />
-      <p class="ftr__tag">{d.footer.tagline}</p>
       <address class="ftr__hq">
-        {company.name[lang]}<br />{company.headquarters.street}<br />{company.headquarters.zip} {company.headquarters.city}<br />
-        <a href={`tel:${company.phone}`}>{company.phoneDisplay}</a><br />
-        <a href={`mailto:${company.email}`}>{company.email}</a>
+        {company.name[lang]} · {company.headquarters.street}, {company.headquarters.zip} {company.headquarters.city}
       </address>
+      <div class="ftr__reach">
+        <a class="ftr__big" href={`tel:${company.phone}`}><Icon name="phone" size={18} />{company.phoneDisplay}</a>
+        <a class="ftr__big" href={`mailto:${company.email}`}><Icon name="mail" size={18} />{company.email}</a>
+      </div>
     </div>
     <nav class="ftr__col" aria-label={d.footer.nav}>
       <p class="mono">{d.footer.nav}</p>
-      <ul>
+      <ul class="ftr__nav">
         <li><a href={url('universes', lang)}>{d.nav.universes}</a></li>
-        {universes.universes.map((u) => <li class="ftr__sub"><a href={url('universe', lang, u.id)}>{L(u.shortName ?? u.name, lang)}</a></li>)}
         <li><a href={url('products', lang)}>{d.nav.products}</a></li>
         <li><a href={url('colorlab', lang)}>{d.nav.colorlab}</a></li>
         <li><a href={url('fabrication', lang)}>{d.nav.fabrication}</a></li>
@@ -37,62 +39,59 @@ const year = new Date().getFullYear();
         <li><a href={url('contact', lang)}>{d.nav.contact}</a></li>
       </ul>
     </nav>
-    <div class="ftr__col ftr__stores">
+    <div class="ftr__col">
       <p class="mono">{d.footer.stores}</p>
-      <ul>
+      <ul class="ftr__stores">
         {stores.stores.map((s) => (
-          <li>
-            <a href={url('store', lang, s.id)} class="ftr__store">{s.name}</a>
-            <span>{s.street}, {s.zip} {s.city}</span>
-            <a href={`tel:${s.phone}`} class="ftr__tel"><Icon name="phone" size={14} />{s.phoneDisplay}</a>
+          <li style={`--c:${s.color}`}>
+            <a href={url('store', lang, s.id)} class="ftr__store">{s.shortName ?? s.city}</a>
+            <a href={`tel:${s.phone}`} class="ftr__tel">{s.phoneDisplay}</a>
           </li>
         ))}
       </ul>
     </div>
-    <div class="ftr__col">
-      <p class="mono">{d.footer.legal}</p>
-      <ul>
-        <li><a href={url('legal', lang)}>{d.legal.h1.replace('.', '')}</a></li>
-        <li><a href={url('privacy', lang)}>{d.privacy.h1.replace('.', '')}</a></li>
-        <li><a href={alt ? alt[lang === 'fr' ? 'de' : 'fr'] : (lang === 'fr' ? '/de/' : '/')} lang={lang === 'fr' ? 'de' : 'fr'}>{d.nav.langSwitch}</a></li>
-      </ul>
-      <p class="mono ftr__follow">{d.footer.follow}</p>
-      <ul class="ftr__social">
-        {company.social.map((s) => <li><a href={s.url} rel="noopener noreferrer" target="_blank">{s.name}<span class="sr-only"> {d.common.external}</span><Icon name="external" size={14} /></a></li>)}
-      </ul>
-    </div>
-  </div>
-  <div class="ftr__mega" aria-hidden="true">
-    <span>{d.footer.tagline}</span>
   </div>
   <div class="ftr__bottom wrap">
-    <p>© {year} {company.name[lang]}. {d.footer.rights}</p>
+    <p>© {year} {company.name[lang]}</p>
+    <a href={url('legal', lang)}>{d.legal.h1.replace('.', '')}</a>
+    <a href={url('privacy', lang)}>{d.privacy.h1.replace('.', '')}</a>
+    <a href={alt ? alt[lang === 'fr' ? 'de' : 'fr'] : (lang === 'fr' ? '/de/' : '/')} lang={lang === 'fr' ? 'de' : 'fr'}>{d.nav.langSwitch}</a>
+    {company.social.map((so) => <a href={so.url} rel="noopener noreferrer" target="_blank">{so.name}<span class="sr-only"> {d.common.external}</span><Icon name="external" size={12} /></a>)}
     <p>{d.footer.emergency}</p>
-    <p>{d.footer.credits}</p>
+    <p class="ftr__credits">{d.footer.credits}</p>
     {!indexable && <p class="ftr__demo">{d.footer.demo}</p>}
   </div>
 </footer>
 
 <style>
-  .ftr { background: var(--carbon); color: #E9E4DB; padding-top: clamp(4rem, 3rem + 4vw, 7rem); overflow: hidden; --logo-red: #FFFFFF; }
+  .ftr { background: var(--carbon); color: #E9E4DB; overflow: hidden; --logo-red: #FFFFFF; }
   .ftr a { text-decoration: none; }
-  .ftr a:hover { color: #FFFFFF; text-decoration: underline; }
-  .ftr__top { display: grid; gap: 3rem var(--gutter); grid-template-columns: 1fr; }
-  @media (min-width: 768px) { .ftr__top { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1200px) { .ftr__top { grid-template-columns: 1.3fr .8fr 1.4fr .8fr; } }
-  .ftr__logo { --logo-w: 168px; }
-  .ftr__tag { font-size: 1.4rem; font-weight: 700; font-stretch: 80%; margin: 1.5rem 0; color: #FFFFFF; }
-  .ftr__hq { font-style: normal; line-height: 1.7; color: #CFC8BD; font-size: .95rem; }
-  .ftr__col .mono { color: #A39C92; margin-bottom: 1rem; }
-  .ftr__col li { padding: .2rem 0; font-size: .95rem; }
-  .ftr__sub { padding-left: .9rem !important; font-size: .88rem !important; color: #CFC8BD; }
-  .ftr__stores li { display: grid; gap: .1rem; padding: .7rem 0 !important; border-bottom: 1px solid rgba(255,255,255,.1); }
-  .ftr__store { font-weight: 650; color: #FFFFFF; }
-  .ftr__stores span { color: #B5AFA6; font-size: .88rem; }
-  .ftr__tel { display: inline-flex; gap: .4rem; align-items: center; font-family: var(--font-mono); font-size: .82rem; }
-  .ftr__follow { margin-top: 2rem; }
-  .ftr__social a { display: inline-flex; gap: .4rem; align-items: center; }
-  .ftr__mega { font-size: clamp(2rem, 9.4vw, 12rem); font-weight: 800; font-stretch: 62%; line-height: .8; letter-spacing: -.02em; text-transform: uppercase; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.22); padding: 4rem var(--margin) 1rem; user-select: none; }
-  .ftr__bottom { display: flex; flex-wrap: wrap; gap: .5rem 2rem; padding-block: 1.5rem 2rem; border-top: 1px solid rgba(255,255,255,.12); font-size: .8rem; color: #B5AFA6; }
+  .ftr a:hover { color: #FFFFFF; }
+  .ftr__chips { list-style: none; margin: 0; padding: 0; display: flex; height: 12px; }
+  .ftr__chips li { flex: 1; background: var(--c); transform-origin: top; transition: transform .6s var(--ease-paint); }
+  .ftr__chips li:nth-child(odd) { height: 26px; border-radius: 0 0 14px 14px; }
+  .ftr__mega { padding-block: clamp(2.5rem, 2rem + 4vw, 6rem) clamp(1.5rem, 1rem + 2vw, 3rem); }
+  .ftr__mega span { display: block; font-size: clamp(3.2rem, 1rem + 10.5vw, 15rem); font-weight: 820; font-stretch: 62%; line-height: .82; letter-spacing: -.035em; text-transform: uppercase; padding-top: .1em; background: url('/media/matieres/peinture-liquide.webp') center / cover, var(--pigment); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
+  .ftr__top { display: grid; gap: 2.5rem var(--gutter); padding-bottom: clamp(2.5rem, 2rem + 3vw, 5rem); }
+  @media (min-width: 900px) { .ftr__top { grid-template-columns: 1.4fr 1fr 1fr; } }
+  .ftr__logo { --logo-w: 150px; }
+  .ftr__hq { font-style: normal; color: #A39C92; font-size: .85rem; margin: 1.2rem 0 1.5rem; }
+  .ftr__reach { display: grid; gap: .5rem; justify-items: start; }
+  .ftr__big { display: inline-flex; gap: .6rem; align-items: center; font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem); font-weight: 760; font-stretch: 78%; color: #fff; border-bottom: 2px solid transparent; transition: border-color var(--t-med); }
+  .ftr__big:hover { border-color: var(--pigment); }
+  .ftr__col .mono { color: #A39C92; margin: 0 0 1rem; }
+  .ftr__nav { display: grid; grid-template-columns: 1fr 1fr; gap: .1rem 1.5rem; }
+  .ftr__nav a { display: inline-block; padding: .35rem 0; font-weight: 600; transition: transform var(--t-med) var(--ease-out), color var(--t-med); }
+  .ftr__nav a:hover { transform: translateX(4px); color: #FF6B76; }
+  .ftr__stores li { display: flex; align-items: center; gap: .7rem; padding: .5rem 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .ftr__stores li::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--c); flex: none; transition: transform var(--t-med); }
+  .ftr__stores li:hover::before { transform: scale(1.5); }
+  .ftr__store { font-weight: 700; color: #fff; }
+  .ftr__tel { margin-left: auto; font-family: var(--font-mono); font-size: .8rem; color: #CFC8BD; min-height: 44px; display: inline-flex; align-items: center; }
+  .ftr__bottom { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.5rem; padding-block: 1.25rem 1.75rem; border-top: 1px solid rgba(255,255,255,.12); font-size: .78rem; color: #B5AFA6; }
+  .ftr__bottom p { margin: 0; }
+  .ftr__bottom a { display: inline-flex; gap: .3rem; align-items: center; min-height: 32px; }
+  .ftr__bottom a:hover { text-decoration: underline; }
+  .ftr__credits { margin-left: auto !important; }
   .ftr__demo { color: #FFB4BA; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .06em; }
 </style>
